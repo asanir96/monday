@@ -44,7 +44,7 @@ export function GroupPreview({ group, idx }) {
                     className={`group-preview${snapshot.isDragging ? ' is-dragging' : ''}`}
                     ref={provided.innerRef}
                     {...provided.draggableProps}
-                    style={{ ...provided.draggableProps.style, '--group-color': group.style?.color || '#c4c4c4' }}
+                    style={getDragStyle({ ...provided.draggableProps.style, '--group-color': group.style?.color || '#c4c4c4' }, snapshot.isDragging)}
                 >
                     <Popover
                         isOpen={isMenuOpen}
@@ -119,6 +119,21 @@ export function GroupPreview({ group, idx }) {
 }
 
 
+const TITLE_STICKY_LEFT = 38 // .cell-title's sticky `left` (GroupList.css)
+
+function getDragStyle(style, isDragging) {
+    if (!isDragging || style.left === undefined) return style
+    const scroller = document.querySelector('.group-list').getBoundingClientRect()
+    const visibleLeft = scroller.left + TITLE_STICKY_LEFT // where the Task cell sits at rest
+    const leftCut = Math.max(0, visibleLeft - style.left)
+    const rightCut = Math.max(0, style.left + style.width - scroller.right)
+    return {
+        ...style,
+        clipPath: `inset(0 ${rightCut}px 0 ${leftCut}px)`,
+        '--title-shift': `${leftCut}px`,
+    }
+}
+
 
 function getDynamicClassName(cmp) {
     const cmpFieldMap = {
@@ -139,7 +154,7 @@ function getDynamicClassName(cmp) {
 function DynamicColumnSummary(props) {
     const cmpMap = {
         'status': <LabelSummary {...props} options={props.statusOptions} />,
-        'priority': <LabelSummary {...props} options={props.priorityOptions}/>,
+        'priority': <LabelSummary {...props} options={props.priorityOptions} />,
         'number': <NumbersSummary {...props} />
     }
     return cmpMap[props.type]

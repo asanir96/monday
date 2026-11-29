@@ -70,6 +70,8 @@ export function TaskPreview({ task, idx, groupId }) {
                     className={`task-row task-preview${snapshot.isDragging ? ' is-dragging' : ''}${snapshot.isDropAnimating ? ' is-dropping' : ''}`}
                     ref={provided.innerRef}
                     {...provided.draggableProps}
+                    style={getDragStyle(provided.draggableProps.style, snapshot.isDragging)}
+
                     {...provided.dragHandleProps}>
 
                     <td className="cell cell-title">
@@ -166,6 +168,20 @@ export function TaskPreview({ task, idx, groupId }) {
     )
 }
 
+const TITLE_STICKY_LEFT = 38 // .cell-title's sticky `left` (GroupList.css)
+
+function getDragStyle(style, isDragging) {
+    if (!isDragging || style.left === undefined) return style
+    const scroller = document.querySelector('.group-list').getBoundingClientRect()
+    const visibleLeft = scroller.left + TITLE_STICKY_LEFT // where the Task cell sits at rest
+    const leftCut = Math.max(0, visibleLeft - style.left)
+    const rightCut = Math.max(0, style.left + style.width - scroller.right)
+    return {
+        ...style,
+        clipPath: `inset(0 ${rightCut}px 0 ${leftCut}px)`,
+        '--title-shift': `${leftCut}px`,
+    }
+}
 function DynamicColumn(props) {
     const cmpMap = {
         'status': <StatusPicker {...props} />,
@@ -174,7 +190,7 @@ function DynamicColumn(props) {
         'date': <DatePicker {...props} />,
         'text': <TaskText {...props} />,
         'files': <TaskFile {...props} />,
-        'number':<NumberPicker {...props}/>,
+        'number': <NumberPicker {...props} />,
         'members': <TaskMembers {...props} />
 
     }
@@ -202,7 +218,7 @@ function getDynamicClassName(cmp) {
         'date': 'date',
         'text': 'status',
         'files': 'status',
-        'number':'status',
+        'number': 'status',
         'members': 'owner'
     }
 
