@@ -56,7 +56,7 @@ export function UploadingDialog() {
         </Tooltip>
         <h3>Uploading files</h3>
 
-        <section style={{ height: 500 }} className="uploading-content">
+        <section className="uploading-content">
             {currUploadingFiles.map((file, idx) => {
                 const isLatestFile = idx === currUploadingFiles.length - 1
 
