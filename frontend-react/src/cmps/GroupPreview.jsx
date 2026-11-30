@@ -119,7 +119,7 @@ export function GroupPreview({ group, idx }) {
 }
 
 
-const TITLE_STICKY_LEFT = 38 // .cell-title's sticky `left` (GroupList.css)
+const TITLE_STICKY_LEFT = 44 // .cell-title's sticky `left` (GroupList.css)
 
 function getDragStyle(style, isDragging) {
     if (!isDragging || style.left === undefined) return style
