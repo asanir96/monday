@@ -9,14 +9,13 @@ import { Popover } from './Popover'
 import { StatusPicker } from './StatusPicker'
 import { PriorityPicker } from './PriorityPicker'
 import { DatePicker } from './DatePicker'
-import { TaskText } from './TaskText'
 import { TaskFile } from './TaskFile'
 import { useSelector } from 'react-redux'
 import { LabelPicker } from './LabelPicker'
 import { boardService, columnTypeOptions } from '../services/board'
 import { NumberPicker } from './NumberPicker'
 import { TaskMembers } from './TaskMembers'
-
+import { TaskText } from './TaskText'
 // One task row. Title is editable, status, priority + due date have pickers; owner is display-only for now (picker comes later)
 // idx: the task's place in its group - the drag and drop needs it
 export function TaskPreview({ task, idx, groupId }) {
@@ -138,7 +137,7 @@ export function TaskPreview({ task, idx, groupId }) {
                     </td>
 
                     <td className="cell cell-status">
-                        <StatusPicker value={task.status} onChange={statusId => onUpdateTaskField('status', statusId)} />
+                        <TaskFile value={task.files} onChange={files => onUpdateTaskField('files', files)} />
                     </td>
 
                     <td className="cell cell-priority">

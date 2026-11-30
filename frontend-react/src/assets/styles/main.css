@@ -20,6 +20,7 @@
 @import "cmps/MainSidebar";
 @import "cmps/Popover";
 @import "cmps/BoardDetails";
+@import "cmps/UploadingDialog";
 @import "cmps/BoardHeader";
 @import "cmps/BoardInfo";
 @import "cmps/BoardMembers";

@@ -14,7 +14,6 @@ import { useEffect, useRef } from 'react'
 // Nothing animates on close, same as monday.
 export function Popover({ isOpen, onClose, trigger, children, className = '', animation = '' }) {
     const wrapperRef = useRef(null)
-
     useEffect(() => {
         if (!isOpen) return
 

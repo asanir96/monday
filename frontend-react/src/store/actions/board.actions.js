@@ -96,6 +96,14 @@ export async function updateBoardOptimistic(board) {
     }
 }
 
+export async function addFileToBoard(board,file) {
+    try {
+
+    } catch (err) {
+
+    }
+}
+
 // ---- Group & task CRUD ----
 // All of these work on the open board (boardModule.board): build an updated copy
 // of the board and hand it to updateBoardOptimistic (instant UI, save in background, rollback on error).

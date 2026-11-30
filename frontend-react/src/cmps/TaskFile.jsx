@@ -1,11 +1,19 @@
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, useReducer } from "react"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPlus, faFileCsv, faFileWord, faX, faFilePdf, faFileImage } from '@fortawesome/free-solid-svg-icons'
 import { faFile } from '@fortawesome/free-regular-svg-icons'
 import { EmptyCellTrigger } from "./EmptyCellTrigger"
 import { Tooltip } from "@mui/material"
+import { useFileUpload } from "../customHooks/useFileUpload"
+import { showErrorMsg } from "../services/event-bus.service"
+import { useDispatch } from "react-redux"
+import { SET_FILE_UPLOAD_PROGRESS, SET_CURR_UPLOADING_FILE } from "../store/reducers/board.reducer"
+import { useSelector } from "react-redux"
+import { Icon } from "./Icon"
 
 export function TaskFile({ value, onChange }) {
+    const dispatch = useDispatch()
+    const progress = useSelector(storedState => storedState.boardModule.fileUploadProgress)
     const [filesToEdit, setFilesToEdit] = useState(value || [])
     const inputRef = useRef(null)
 
@@ -13,14 +21,30 @@ export function TaskFile({ value, onChange }) {
         onChange(filesToEdit)
     }, [filesToEdit])
 
-    function handleChange(ev) {
+    async function handleChange(ev) {
         const { files } = ev.target
-        const selectedFile = { name: files[0].name, type: files[0].type }
-        setFilesToEdit(prev => [...prev, selectedFile])
+        const file = files[0]
+        dispatch({ type: SET_FILE_UPLOAD_PROGRESS, fileUploadProgress: 0 })
+        console.log('file', file)
+        const selectedFile = { name: file.name, type: file.type, size: file.size }
+
+        try {
+            dispatch({ type: SET_CURR_UPLOADING_FILE, currUploadingFile: selectedFile })
+            const result = await useFileUpload(file, (progress) => dispatch({ type: SET_FILE_UPLOAD_PROGRESS, fileUploadProgress: progress }))
+            selectedFile.url = result.secure_url
+            setFilesToEdit(prev => [...prev, selectedFile])
+        } catch (err) {
+            console.log('err', err)
+            showErrorMsg('Could not upload file')
+        } finally {
+            // dispatch({ type: SET_FILE_UPLOAD_PROGRESS, fileUploadProgress: 0 })
+            // dispatch({ type: SET_FILE_UPLOAD_PROGRESS, currUploadingFile: null })
+        }
+
     }
 
     function onStartEdit() {
-            inputRef.current?.click()
+        inputRef.current?.click()
     }
 
     function onStopEditing(ev) {
@@ -32,7 +56,7 @@ export function TaskFile({ value, onChange }) {
     function getFileIcons(fileType) {
         switch (fileType) {
             case 'application/pdf':
-                return <FontAwesomeIcon style={{ color: 'red' }} className="file-input-icon" icon={faFilePdf} />
+                return <Icon section="fileIcons" name="pdf" />
             case 'image/png':
                 return <FontAwesomeIcon style={{ color: '#8E44AD' }} className="file-input-icon" icon={faFileImage} />
             case 'text/csv':

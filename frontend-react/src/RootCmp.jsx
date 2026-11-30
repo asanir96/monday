@@ -18,6 +18,7 @@ import { AppHeader } from './cmps/AppHeader'
 // import { SideBar } from './cmps/SideBar'
 // import { AppFooter } from './cmps/AppFooter'
 import { UserMsg } from './cmps/UserMsg.jsx'
+import { UploadingDialog } from './cmps/UploadingDialog.jsx'
 // import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 
 
@@ -25,6 +26,7 @@ export function RootCmp() {
     return (
         <>
             <UserMsg />
+            <UploadingDialog />
 
             <Routes>
                 {/* The home page (landing page) - full screen, outside the app's header and sidebars */}
@@ -41,7 +43,7 @@ export function RootCmp() {
                     {/* <Route path="about" element={<AboutUs />}>
                         <Route path="team" element={<AboutTeam />} />
                         <Route path="vision" element={<AboutVision />} />
-                    </Route> */}
+                        </Route> */}
                     {/* <Route path="car/:carId" element={<CarDetails />} /> */}
                     {/* <Route path="user/:id" element={<UserDetails />} /> */}
                     {/* <Route path="review" element={<ReviewIndex />} /> */}
