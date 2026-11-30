@@ -452,12 +452,26 @@
 .task-list .column-header {
     cursor: grab;
 
+    .btn-icon {
+        opacity: 0;
+        transition: 0.2s ease;
+    }
+
     /* The dragged column's place stays, outlined (monday's .column-header.dragging) */
     &.is-drag-source {
         outline: 1px dashed #d0d4e4;
         outline-offset: -1px;
         background-color: #f5f6f8;
     }
+}
+
+.task-list .column-header:hover {
+    background-color: #f5f6f8;
+
+    .btn-icon {
+        opacity: 1;
+    }
+
 }
 
 /* While a column is dragged: no text selection, the grabbing cursor everywhere */
