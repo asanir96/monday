@@ -73,6 +73,25 @@ export function TaskPreview({ task, idx, groupId }) {
 
                     {...provided.dragHandleProps}>
 
+                    <td className="cell cell-actions">
+                        <Popover
+                            isOpen={isMenuOpen}
+                            onClose={() => setIsMenuOpen(false)}
+                            className="task-menu"
+                            animation="expand"
+                            trigger={
+                                <button className="btn-icon" title="Item actions" onClick={() => setIsMenuOpen(isOpen => !isOpen)}>⋯</button>
+                            }
+                        >
+
+                            <button className="menu-item danger" onClick={onRemoveTask}>Delete item</button>
+                            {columnTypeOptions.map(option => {
+                                return <button className="menu-item danger" onClick={() => onAddColumn(option)}>{`Add ${option} column`}</button>
+
+                            })}
+                        </Popover>
+                    </td>
+
                     <td className="cell cell-title">
                         <div className="task-title-wrap">
                             <InlineEdit className="task-title" value={task.title} placeholder="Item name" onSave={onRenameTask} />
@@ -97,72 +116,9 @@ export function TaskPreview({ task, idx, groupId }) {
                         </td>
                     })}
 
-                    <td className="cell cell-actions">
-                        <Popover
-                            isOpen={isMenuOpen}
-                            onClose={() => setIsMenuOpen(false)}
-                            className="task-menu"
-                            animation="expand"
-                            trigger={
-                                <button className="btn-icon" title="Item actions" onClick={() => setIsMenuOpen(isOpen => !isOpen)}>⋯</button>
-                            }
-                        >
-
-                            <button className="menu-item danger" onClick={onRemoveTask}>Delete item</button>
-                            {columnTypeOptions.map(option => {
-                                return <button className="menu-item danger" onClick={() => onAddColumn(option)}>{`Add ${option} column`}</button>
-
-                            })}
-                        </Popover>
-                    </td>
+                    <td></td>
                 </tr>
             )}
-            {/* {(provided, snapshot) => (
-                <tr
-                    className={`task-row task-preview${snapshot.isDragging ? ' is-dragging' : ''}${snapshot.isDropAnimating ? ' is-dropping' : ''}`}
-                    ref={provided.innerRef}
-                    {...provided.draggableProps}
-                    {...provided.dragHandleProps}
-                >
-                    <td className="cell cell-title">
-                        <InlineEdit className="task-title" value={task.title} placeholder="Item name" onSave={onRenameTask} />
-                    </td>
-
-                    <td className="cell cell-owner">
-                        {!owners.length && <span className="avatar avatar-placeholder" title="No owner">?</span>}
-                        {owners.slice(0, MAX_AVATARS).map(member => (
-                            member.imgUrl ? <img key={member._id} className="avatar" src={member.imgUrl} alt={member.fullname} title={member.fullname} /> : <span key={member._id} className="avatar avatar-placeholder" title={member.fullname}>{getInitials(member.fullname)}</span>
-                        ))}
-                        {owners.length > MAX_AVATARS && <span className="avatar avatar-more">+{owners.length - MAX_AVATARS}</span>}
-                    </td>
-
-                    <td className="cell cell-status">
-                        <TaskFile value={task.files} onChange={files => onUpdateTaskField('files', files)} />
-                    </td>
-
-                    <td className="cell cell-priority">
-                        <PriorityPicker value={task.priority} onChange={priorityId => onUpdateTaskField('priority', priorityId)} />
-                    </td>
-
-                    <td className="cell cell-date">
-                        <DatePicker value={task.dueDate} onChange={dueDate => onUpdateTaskField('dueDate', dueDate)} />
-                    </td>
-
-                    <td className="cell cell-actions">
-                        <Popover
-                            isOpen={isMenuOpen}
-                            onClose={() => setIsMenuOpen(false)}
-                            className="task-menu"
-                            animation="expand"
-                            trigger={
-                                <button className="btn-icon" title="Item actions" onClick={() => setIsMenuOpen(isOpen => !isOpen)}>⋯</button>
-                            }
-                        >
-                            <button className="menu-item danger" onClick={onRemoveTask}>Delete item</button>
-                        </Popover>
-                    </td>
-                </tr>
-            )} */}
         </Draggable>
     )
 }

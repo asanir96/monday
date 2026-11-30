@@ -69,107 +69,114 @@ export function TaskList({ group }) {
 
     return (
         <>
-        {columnDrag && <ColumnDragCard drag={columnDrag} />}
-        <table className="task-list">
-            {/* The columns' widths (from the same classes as the cells) */}
-            <colgroup>
-                <col className="cell-title" />
-                {shownColumns.map(column => (
-                    <col key={column.id} className={`cell-${getDynamicClassName(column.type)}`} />
-                ))}
-                <col className="cell-actions" />
-            </colgroup>
+            {columnDrag && <ColumnDragCard drag={columnDrag} />}
+            <table className="task-list">
+                {/* The columns' widths (from the same classes as the cells) */}
+                <colgroup>
+                    <col className="cell-actions" />
+                    <col className="cell-title" />
+                    {shownColumns.map(column => (
+                        <col key={column.id} className={`cell-${getDynamicClassName(column.type)}`} />
+                    ))}
+                    <col />
+                </colgroup>
 
-            <thead>
-                {/* A column header can be dragged to move the whole column (useColumnDrag) - for every group.
+                <thead>
+                    {/* A column header can be dragged to move the whole column (useColumnDrag) - for every group.
                     Task stays in place: it isn't one of the board's columns */}
-                <tr className="task-row task-list-header">
+                    <tr className="task-row task-list-header">
+                        <th className="cell cell-actions" />
 
-                    <th className="cell cell-title">Task</th>
+                        <th className="cell cell-title">Task</th>
 
-                    {shownColumns.map((column, idx) => {
-                        const { type, id: columnId, title } = column
-                        return (
-                            <th
-                                key={columnId}
-                                className={`cell cell-${getDynamicClassName(type)} position-relative column-header${columnId === columnDrag?.columnId ? ' is-drag-source' : ''}`}
-                                data-title={title}
-                                onPointerDown={ev => onColumnPointerDown(ev, columnId)}
-                            >
-                                {title}
-                                <Popover
-                                    isOpen={cmpIdxMenuOpen === idx}
-                                    onClose={() => setCmpIdxMenuOpen(null)}
-                                    className="task-menu"
-                                    animation="expand"
-                                    trigger={
-                                        <button className="btn-icon" title="Item actions" onClick={() => setCmpIdxMenuOpen(idx)}>⋯</button>
-                                    }
+                        {shownColumns.map((column, idx) => {
+                            const { type, id: columnId, title } = column
+                            return (
+                                <th
+                                    key={columnId}
+                                    className={`cell cell-${getDynamicClassName(type)} position-relative column-header${columnId === columnDrag?.columnId ? ' is-drag-source' : ''}`}
+                                    data-title={title}
+                                    onPointerDown={ev => onColumnPointerDown(ev, columnId)}
                                 >
-                                    <button className="menu-item danger" onClick={() => onRemoveColumn(columnId)}>Delete column</button>
-                                </Popover>
-                            </th>
-                        )
-                    })}
+                                    {title}
+                                    <Popover
+                                        isOpen={cmpIdxMenuOpen === idx}
+                                        onClose={() => setCmpIdxMenuOpen(null)}
+                                        className="task-menu"
+                                        animation="expand"
+                                        trigger={
+                                            <button className="btn-icon" title="Item actions" onClick={() => setCmpIdxMenuOpen(idx)}>⋯</button>
+                                        }
+                                    >
+                                        <button className="menu-item danger" onClick={() => onRemoveColumn(columnId)}>Delete column</button>
+                                    </Popover>
+                                </th>
+                            )
+                        })}
+                        <th></th>
 
-                    <th className="cell cell-actions" />
+                    </tr>
+                </thead>
 
-                </tr>
-            </thead>
+                {/* Tasks can be dropped here from this group or any other (the list id is the group id) */}
+                <Droppable droppableId={group.id} type="TASK">
+                    {provided => (
+                        <tbody ref={provided.innerRef} {...provided.droppableProps}>
+                            {group.tasks.map((task, idx) => (
+                                <TaskPreview
+                                    key={task.id}
+                                    task={task}
+                                    idx={idx}
+                                    groupId={group.id} />
+                            ))}
+                            {provided.placeholder}
 
-            {/* Tasks can be dropped here from this group or any other (the list id is the group id) */}
-            <Droppable droppableId={group.id} type="TASK">
-                {provided => (
-                    <tbody ref={provided.innerRef} {...provided.droppableProps}>
-                        {group.tasks.map((task, idx) => (
-                            <TaskPreview
-                                key={task.id}
-                                task={task}
-                                idx={idx}
-                                groupId={group.id} />
-                        ))}
-                        {provided.placeholder}
+                            <tr className="task-row add-task-row">
+                                {/* The input sits in the sticky Task column; the other columns are one empty cell */}
+                                <td className="cell cell-actions" />
 
-                        <tr className="task-row add-task-row">
-                            {/* The input sits in the sticky Task column; the other columns are one empty cell */}
-                            <td className="cell cell-title">
-                                <form onSubmit={onAddTask}>
-                                    <input
-                                        className="add-task-input"
-                                        value={newTaskTitle}
-                                        placeholder="+ Add item"
-                                        onChange={ev => setNewTaskTitle(ev.target.value)}
-                                        onBlur={onAddTask}
-                                    />
-                                </form>
+                                <td className="cell cell-title">
+                                    <form onSubmit={onAddTask}>
+                                        <input
+                                            className="add-task-input"
+                                            value={newTaskTitle}
+                                            placeholder="+ Add item"
+                                            onChange={ev => setNewTaskTitle(ev.target.value)}
+                                            onBlur={onAddTask}
+                                        />
+                                    </form>
+                                </td>
+                                <td className="cell cell-filler" colSpan={shownColumns.length + 1} />
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    )}
+                </Droppable>
+
+                {/* monday's summary row under the group: progress bars under Status and Priority */}
+                <tfoot>
+                    <tr className="task-row summary-row">
+                        <td className="cell cell-actions" />
+
+                        <td className="cell cell-title" />
+
+                        {columns.map(column => {
+                            const type = column.type
+                            return getDynamicClassName(type) && <td className={`cell cell-${getDynamicClassName(type)}`}>
+                                <DynamicColumnSummary
+                                    type={type}
+                                    tasks={group.tasks}
+                                    columnId={column.id}
+                                    priorityOptions={priorityOptions}
+                                    statusOptions={statusOptions}
+
+                                />
                             </td>
-                            <td className="cell cell-filler" colSpan={shownColumns.length + 1} />
-                        </tr>
-                    </tbody>
-                )}
-            </Droppable>
-
-            {/* monday's summary row under the group: progress bars under Status and Priority */}
-            <tfoot>
-                <tr className="task-row summary-row">
-                    <td className="cell cell-title" />
-
-                    {columns.map(column => {
-                        const type = column.type
-                        return getDynamicClassName(type) && <td className={`cell cell-${getDynamicClassName(type)}`}>
-                            <DynamicColumnSummary
-                                type={type}
-                                tasks={group.tasks}
-                                columnId={column.id}
-                                priorityOptions={priorityOptions}
-                                statusOptions={statusOptions}
-
-                            />
-                        </td>
-                    })}
-                </tr>
-            </tfoot>
-        </table>
+                        })}
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
         </>
     )
 }

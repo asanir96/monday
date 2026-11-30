@@ -184,8 +184,8 @@
     }
 
     >.popover-wrapper {
-        height: 100%;
-        grid-row: 1/3;
+        /* height: 100%; */
+        grid-row: 1;
         position: sticky;
         left: 0;
         opacity: 1;
@@ -239,8 +239,8 @@
         text-align: start;
         border-inline-start: 6px solid var(--group-color);
         position: sticky;
-        left: 38px;
-        z-index: 1;
+        left: 44px;
+        z-index: 2;
         /* Opaque, so the columns scrolling under it don't show through */
         background-color: var(--primary-background-color);
     }
@@ -265,6 +265,11 @@
     }
 
     .cell-actions {
+        position: sticky;
+        left: 0;
+        z-index: 4;
+        background-color: var(--primary-background-color);
+        border: 0;
         width: 2.75rem;
         padding: 0;
         border-inline-end: none;
@@ -274,14 +279,28 @@
             place-items: center;
         }
 
+        .btn-icon{
+            opacity: 0;
+        }
+
         /* Last column - open the menu towards the left so it stays on screen */
         .popover {
-            inset-inline-start: auto;
+            inset-inline-start: 0;
             inset-inline-end: 0;
+            z-index: 4;
+
+            >* {
+                z-index: 4;
+
+            }
         }
     }
 
-    & thead .cell {
+    .cell-actions:has(.popover) {
+        z-index: 6
+    }
+
+    & thead .cell:not(.cell-actions) {
         border-top: 1px solid #e6e9ef;
         color: #676879;
         font-size: .85rem;
@@ -295,9 +314,7 @@
         border-end-start-radius: 6px;
     }
 
-    .task-preview:hover .cell:not(.cell-status) {
-        background-color: #f5f6f8;
-    }
+
 
     /* Owner avatars */
     .avatar {
@@ -544,6 +561,18 @@ body.is-dragging-column {
     }
 }
 
-.task-preview:hover .btn-open-task {
-    visibility: visible;
+.task-preview:hover {
+    .btn-open-task {
+        visibility: visible;
+    }
+
+    .cell:not(.cell-status, .cell-actions) {
+        background-color: #f5f6f8;
+    }
+
+    .cell-actions{
+        .btn-icon{
+            opacity: 1;
+        }
+    }
 }
