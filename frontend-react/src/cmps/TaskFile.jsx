@@ -7,13 +7,14 @@ import { Tooltip } from "@mui/material"
 import { useFileUpload } from "../customHooks/useFileUpload"
 import { showErrorMsg } from "../services/event-bus.service"
 import { useDispatch } from "react-redux"
-import { SET_FILE_UPLOAD_PROGRESS, SET_CURR_UPLOADING_FILE } from "../store/reducers/board.reducer"
+import { SET_FILE_UPLOAD_PROGRESS, SET_CURR_UPLOADING_FILES } from "../store/reducers/board.reducer"
 import { useSelector } from "react-redux"
 import { Icon } from "./Icon"
 
 export function TaskFile({ value, onChange }) {
     const dispatch = useDispatch()
     const progress = useSelector(storedState => storedState.boardModule.fileUploadProgress)
+    const currUploadingFiles = useSelector(storedState => storedState.boardModule.currUploadingFiles)
     const [filesToEdit, setFilesToEdit] = useState(value || [])
     const inputRef = useRef(null)
 
@@ -29,7 +30,7 @@ export function TaskFile({ value, onChange }) {
         const selectedFile = { name: file.name, type: file.type, size: file.size }
 
         try {
-            dispatch({ type: SET_CURR_UPLOADING_FILE, currUploadingFile: selectedFile })
+            dispatch({ type: SET_CURR_UPLOADING_FILES, currUploadingFiles: [...currUploadingFiles, selectedFile] })
             const result = await useFileUpload(file, (progress) => dispatch({ type: SET_FILE_UPLOAD_PROGRESS, fileUploadProgress: progress }))
             selectedFile.url = result.secure_url
             setFilesToEdit(prev => [...prev, selectedFile])

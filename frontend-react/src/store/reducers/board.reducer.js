@@ -7,22 +7,22 @@ export const ADD_BOARD_MSG = 'ADD_BOARD_MSG'
 export const SET_IS_ADDING_BOARD = 'SET_IS_ADDING_BOARD'
 export const SET_SIDEBAR_VIEW = ' SET_SIDEBAR_VIEW'
 export const SET_FILE_UPLOAD_PROGRESS = 'SET_FILE_UPLOAD_PROGRESS'
-export const SET_CURR_UPLOADING_FILE = 'SET_CURR_UPLOADING_FILE'
+export const SET_CURR_UPLOADING_FILES = 'SET_CURR_UPLOADING_FILES'
 const initialState = {
     boards: [],
     board: null,
     isAddingBoard: false,
     sidebarView: 'workspace',
     fileUploadProgress: null,
-    currUploadingFile: null
+    currUploadingFiles: []
 }
 
 export function boardReducer(state = initialState, action) {
     var newState = state
     var boards
     switch (action.type) {
-        case SET_CURR_UPLOADING_FILE:
-            newState = { ...state, currUploadingFile: action.currUploadingFile }
+        case SET_CURR_UPLOADING_FILES:
+            newState = { ...state, currUploadingFiles:  action.currUploadingFiles }
             break
         case SET_IS_ADDING_BOARD:
             newState = { ...state, isAddingBoard: action.isAddingBoard }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 
-import { SET_CURR_UPLOADING_FILE, SET_FILE_UPLOAD_PROGRESS } from "../store/reducers/board.reducer";
+import { SET_CURR_UPLOADING_FILES, SET_FILE_UPLOAD_PROGRESS } from "../store/reducers/board.reducer";
 import { Popover } from "./Popover"
 import LinearProgress from '@mui/material/LinearProgress';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -13,13 +13,13 @@ import { Tooltip } from "@mui/material";
 
 export function UploadingDialog() {
     const progress = useSelector(storedState => storedState.boardModule.fileUploadProgress)
-    const currUploadingFile = useSelector(storedState => storedState.boardModule.currUploadingFile)
+    const currUploadingFiles = useSelector(storedState => storedState.boardModule.currUploadingFiles)
     const [isOpen, setIsOpen] = useState(false)
     const dispatch = useDispatch()
 
     useEffect(() => {
-        if (currUploadingFile) setIsOpen(true)
-    }, [currUploadingFile])
+        if (currUploadingFiles.length) setIsOpen(true)
+    }, [currUploadingFiles])
 
     function getFileIcons(fileType) {
         switch (fileType) {
@@ -39,7 +39,7 @@ export function UploadingDialog() {
     }
 
     function onCloseUploadingDialog() {
-        dispatch({ type: SET_CURR_UPLOADING_FILE, currUploadingFile: null })
+        dispatch({ type: SET_CURR_UPLOADING_FILES, currUploadingFiles: [] })
         dispatch({ type: SET_FILE_UPLOAD_PROGRESS, fileUploadProgress: 0 })
         setIsOpen(false)
     }
@@ -48,7 +48,7 @@ export function UploadingDialog() {
 
     return <Popover
         isOpen={isOpen}
-        onClose={()=>{}}
+        onClose={() => { }}
         className="uploading-dialog"
     >
         <Tooltip title="Close" style={{ zIndex: 1001 }}>
@@ -57,31 +57,36 @@ export function UploadingDialog() {
         <h3>Uploading files</h3>
 
         <section style={{ height: 500 }} className="uploading-content">
+            {currUploadingFiles.map((file, idx) => {
+                const isLatestFile = idx === currUploadingFiles.length - 1
 
-            <div className="file">
-                <div className="file-info">
-                    <div className="file-title">{`${currUploadingFile && currUploadingFile.name}`}</div>
-                    <div className="file-size">{getCalculatedFileSize(currUploadingFile && currUploadingFile.size)}</div>
-                </div>
+                return <div className="file">
+                    <div className="file-info">
+                        <div className="file-title">{`${file && file.name}`}</div>
+                        <div className="file-size">{getCalculatedFileSize(file && file.size)}</div>
+                    </div>
 
-                <div className="file-icon">
-                    {currUploadingFile && getFileIcons(currUploadingFile.type)}
-                </div>
+                    <div className="file-icon">
+                        {file && getFileIcons(file.type)}
+                    </div>
 
-                <div className="file-progress-text">
-                    {progress < 100 ?
-                        `Uploading... ${progress}%` :
-                        'Uploaded successfully!'}
-                </div>
+                    <div className="file-progress-text">
+                        {isLatestFile && progress < 100 ?
+                            `Uploading... ${progress}%` :
+                            'Uploaded successfully!'}
+                    </div>
 
-                <div className="file-progress-bar">
-                    {progress < 100 && < LinearProgress
-                        variant="determinate"
-                        value={progress}
-                        aria-label="Export data"
-                    />}
+                    {isLatestFile && <div className="file-progress-bar">
+                        {progress < 100 && < LinearProgress
+                            variant="determinate"
+                            value={progress}
+                            aria-label="Export data"
+                        />}
+                    </div>
+                    }
                 </div>
-            </div>
+            })}
+
         </section>
     </Popover>
 }
@@ -99,6 +104,6 @@ function getCalculatedFileSize(size) {
         fileSize.unit = 'gb'
     }
 
-    return `${Math.round(fileSize.size)}${fileSize.unit}`
+    return `${Math.round(fileSize.size, 2)}${fileSize.unit}`
 
 }
