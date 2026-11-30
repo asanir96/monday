@@ -41,17 +41,6 @@ export function TaskPreview({ task, idx, groupId }) {
         }
     }
 
-    async function onAddColumn(type) {
-        try {
-            setIsMenuOpen(false)
-            const boardToUpdate = boardService.addColumnToBoard(board, { type })
-            await updateBoardOptimistic(boardToUpdate)
-        } catch (err) {
-            console.log(err)
-            showErrorMsg(`Cannot add column`)
-        }
-    }
-
     async function onRemoveTask() {
         setIsMenuOpen(false)
         try {
@@ -85,10 +74,6 @@ export function TaskPreview({ task, idx, groupId }) {
                         >
 
                             <button className="menu-item danger" onClick={onRemoveTask}>Delete item</button>
-                            {columnTypeOptions.map(option => {
-                                return <button className="menu-item danger" onClick={() => onAddColumn(option)}>{`Add ${option} column`}</button>
-
-                            })}
                         </Popover>
                     </td>
 
@@ -116,7 +101,7 @@ export function TaskPreview({ task, idx, groupId }) {
                         </td>
                     })}
 
-                    <td></td>
+                    <td className='cell col-actions'></td>
                 </tr>
             )}
         </Draggable>

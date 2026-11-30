@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Droppable } from '@hello-pangea/dnd'
 import { createPortal } from 'react-dom'
 
-import { boardService, statusOptions, priorityOptions, getShownColumns } from '../services/board'
+import { boardService, statusOptions, priorityOptions, getShownColumns, columnTypeOptions } from '../services/board'
 import { addTask } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { TaskPreview } from './TaskPreview'
@@ -16,6 +16,7 @@ import { NumbersSummary } from './NumbersSummary'
 export function TaskList({ group }) {
     const [newTaskTitle, setNewTaskTitle] = useState('')
     const [cmpIdxMenuOpen, setCmpIdxMenuOpen] = useState(null)
+    const [isAddColDialogOpen, setIsAddColDialogOpen] = useState(null)
     const columns = useSelector(storedState => storedState.boardModule.board.columns)
     const board = useSelector(storedState => storedState.boardModule.board)
     const shownColumns = getShownColumns(columns)
@@ -32,6 +33,17 @@ export function TaskList({ group }) {
             }
         });
     };
+
+    async function onAddColumn(type) {
+        try {
+            setIsAddColDialogOpen(false)
+            const boardToUpdate = boardService.addColumnToBoard(board, { type })
+            await updateBoardOptimistic(boardToUpdate)
+        } catch (err) {
+            console.log(err)
+            showErrorMsg(`Cannot add column`)
+        }
+    }
 
     // Runs on Enter (form submit) and when the input loses focus
     async function onAddTask(ev) {
@@ -78,7 +90,7 @@ export function TaskList({ group }) {
                     {shownColumns.map(column => (
                         <col key={column.id} className={`cell-${getDynamicClassName(column.type)}`} />
                     ))}
-                    <col />
+                    <col className='col-actions' />
                 </colgroup>
 
                 <thead>
@@ -113,8 +125,22 @@ export function TaskList({ group }) {
                                 </th>
                             )
                         })}
-                        <th></th>
+                        <th className='cell col-actions position-relative column-header'>
+                            <Popover
+                                isOpen={isAddColDialogOpen}
+                                onClose={() => setIsAddColDialogOpen(false)}
+                                className="add-col-menu"
+                                animation="expand"
+                                trigger={
+                                    <button className="btn-icon" title="Add a column" onClick={() => setIsAddColDialogOpen(isOpen => !isOpen)}>⋯</button>
+                                }
+                            >
+                                {columnTypeOptions.map(option => {
+                                    return <button className="menu-item danger" onClick={() => onAddColumn(option)}>{`Add ${option} column`}</button>
 
+                                })}
+                            </Popover>
+                        </th>
                     </tr>
                 </thead>
 
@@ -146,7 +172,6 @@ export function TaskList({ group }) {
                                         />
                                     </form>
                                 </td>
-                                <td className="cell cell-filler" colSpan={shownColumns.length + 1} />
                                 <td></td>
                             </tr>
                         </tbody>

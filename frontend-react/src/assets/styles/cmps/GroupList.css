@@ -260,11 +260,16 @@
     .cell-priority,
     .cell-labels,
     .cell-text,
-    .cell-date {
+    .cell-date,
+    .col-actions {
         width: 10rem;
         padding: 0;
     }
 
+    .col-actions .popover {
+        inset-inline-start: -10rem;
+        inset-inline-end: 0;
+    }
 
     .cell-date {
         /* width: 8rem; */
