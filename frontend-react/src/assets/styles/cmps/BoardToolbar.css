@@ -275,3 +275,26 @@
         }
     }
 }
+
+/* Same, when the board is narrow because an open task panel takes its room (container: BoardDetails.css) */
+@container board-header (max-width: 780px) {
+    .board-toolbar .btn-toolbar-item .item-title {
+        display: none;
+    }
+}
+
+@container board-header (max-width: 560px) {
+    /* The row scrolls sideways instead of running into the collapse button (like on phones) */
+    .board-toolbar {
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        > * {
+            flex-shrink: 0;
+        }
+
+        .btn-collapse-header {
+            display: none;
+        }
+    }
+}

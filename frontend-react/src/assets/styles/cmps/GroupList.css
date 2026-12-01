@@ -157,9 +157,9 @@
     }
 }
 
+/* As wide as the board's scroll area (.group-list-groups), so the table's last column can run to its edge */
 .group-preview {
     position: sticky;
-    width: max-content;
 
 
 
@@ -214,21 +214,32 @@
 }
 
 .task-list {
-    /* Every column has a fixed width, and the table is exactly their sum (a fixed table never gets
-       narrower than its columns) - so on a narrow screen it overflows and scrolls instead of squeezing */
+    /* The grey of a hovered row (and of a row whose name is being edited) */
+    --task-row-hover-color: #e9ebf1;
+
+    /* Every column has a fixed width except the last (.cell-filler), which takes the rest of the board's width.
+       A fixed table never gets narrower than its columns - so on a narrow screen it overflows and scrolls instead of squeezing.
+       min-width, not width: a 100% width would make the board's max-content scroll area endlessly wide */
     width: 0;
+    min-width: 100%;
     border-collapse: separate;
     border-spacing: 0;
     table-layout: fixed;
 
     /* overflow: hidden; */
+    /* Every row is monday's 36px, the header row too (the height includes the borders) */
     .cell {
-        height: 2.25rem;
+        height: 36px;
         padding: 0 .5rem;
         border-bottom: 1px solid #e6e9ef;
         border-inline-end: 1px solid #e6e9ef;
         text-align: center;
         font-weight: 400;
+    }
+
+    /* The table's last column has no line on its outer edge */
+    .task-row > .cell:last-child {
+        border-inline-end: none;
     }
 
     th {
@@ -252,28 +263,65 @@
         background-color: var(--primary-background-color);
     }
 
-    .cell-owner {
-        width: 9rem;
+    /* Each column type is as wide as what it shows: label buttons need room, a date or a few avatars don't */
+    .cell-members {
+        width: 110px;
     }
 
     .cell-status,
     .cell-priority,
-    .cell-labels,
-    .cell-text,
-    .cell-date,
-    .col-actions {
-        width: 10rem;
+    .cell-labels {
+        width: 140px;
         padding: 0;
     }
 
+    .cell-text {
+        width: 160px;
+        padding: 0;
+    }
+
+    .cell-date,
+    .cell-files {
+        width: 120px;
+        padding: 0;
+    }
+
+    .cell-number {
+        width: 100px;
+        padding: 0;
+    }
+
+    /* The row's end: a fixed column (always there, for the "+" that adds a column) and one with no width that
+       takes whatever is left. Each row has one cell across both, so its line runs on to the board's right edge */
+    .col-actions {
+        width: 72px;
+        padding: 0;
+        text-align: start;
+    }
+
+    .cell-filler {
+        padding: 0;
+    }
+
+    /* The "+" sits at the start of the endless part, always shown (not only on hover like the column menus) */
+    th.col-actions .popover-wrapper {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 0 0 0 var(--spacing-small);
+        vertical-align: middle;
+    }
+
+    /* Its menu opens towards the left, so it stays on screen when the table is wider than the board */
     .col-actions .popover {
-        inset-inline-start: -10rem;
+        inset-inline-start: auto;
         inset-inline-end: 0;
     }
 
-    .cell-date {
-        /* width: 8rem; */
-        padding: 0;
+    .btn-add-column {
+        font-size: 1.25rem;
+        font-weight: 300;
+        line-height: 1;
     }
 
     .cell-actions {
@@ -320,6 +368,11 @@
 
     & thead .cell-title {
         border-start-start-radius: 6px;
+    }
+
+    /* The first column's title ("Task") is centered, like the other columns' titles */
+    &:not(.collapsed) thead .cell-title {
+        text-align: center;
     }
 
     & tbody tr:last-child .cell-title {
@@ -369,6 +422,7 @@
         border: 1px solid transparent;
         border-radius: 4px;
         font: inherit;
+        font-size: 14px;
 
         &:hover {
             border-color: #c3c6d4;
@@ -555,12 +609,33 @@ body.is-dragging-column {
     gap: var(--spacing-small);
     min-width: 0;
 
+    /* monday's item name: 14px, the main text color (the input while editing inherits it) */
+    color: var(--primary-text-color);
+    font-size: 14px;
+    line-height: 20px;
+
+    /* The name's edit box spans the whole cell (up to the Open button), like monday's: hovering anywhere in the
+       cell outlines it, and while editing it keeps the outline (blue). Same size in both states, so nothing jumps */
     .task-title {
-        flex: 0 1 auto;
+        flex: 1 1 auto;
         min-width: 0;
+        height: 26px;
+        margin: 0;
+        padding: 2px 6px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        font-size: inherit;
+        line-height: 20px;
+
+        &.editing {
+            width: 100%;
+            background-color: var(--primary-background-color);
+        }
+    }
+
+    &:has(.task-title.editing) .btn-open-task {
+        display: none;
     }
 
     .btn-open-task {
@@ -587,7 +662,7 @@ body.is-dragging-column {
     }
 
     .cell:not(.cell-status, .cell-actions) {
-        background-color: #f5f6f8;
+        background-color: var(--task-row-hover-color);
     }
 
     .cell-actions {
@@ -595,4 +670,15 @@ body.is-dragging-column {
             opacity: 1;
         }
     }
+}
+
+/* While the name is being edited, its row stays highlighted too (even when the mouse leaves it) */
+.task-list .task-preview:has(.task-title.editing) .cell:not(.cell-status, .cell-actions) {
+    background-color: var(--task-row-hover-color);
+}
+
+/* Hovering the name's cell: the box is outlined and filled, on top of the row's grey */
+.task-list .cell-title:hover .task-title:not(.editing) {
+    border-color: #9699a6;
+    background-color: var(--primary-background-color);
 }

@@ -101,7 +101,8 @@ export function TaskPreview({ task, idx, groupId }) {
                         </td>
                     })}
 
-                    <td className='cell col-actions'></td>
+                    {/* The row's line runs on to the board's right edge (TaskList's last two columns) */}
+                    <td className="cell cell-filler" colSpan={2} />
                 </tr>
             )}
         </Draggable>

@@ -273,3 +273,23 @@
         }
     }
 }
+/* The same compact header when the board itself is narrow on a wide screen - an open task panel takes its room.
+   (The header is a size container: BoardDetails.css) */
+@container board-header (max-width: 780px) {
+    .board-header .btn-board-text {
+        width: 32px;
+        padding: 0;
+
+        .btn-label {
+            display: none;
+        }
+    }
+}
+
+/* Narrower still (a wide-open task panel): drop the text buttons and the discussion button, so the title keeps room */
+@container board-header (max-width: 560px) {
+    .board-header .btn-board-text,
+    .board-header .btn-discussion {
+        display: none;
+    }
+}

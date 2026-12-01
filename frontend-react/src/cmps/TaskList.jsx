@@ -83,14 +83,18 @@ export function TaskList({ group }) {
         <>
             {columnDrag && <ColumnDragCard drag={columnDrag} />}
             <table className="task-list">
-                {/* The columns' widths (from the same classes as the cells) */}
+                {/* The columns' widths (from the same classes as the cells) - each type has its own width, sized to
+                    what it shows (GroupList.css). col-actions is the room the "+" (add column) always gets; the last
+                    column has no width and takes the rest, so every row's line runs on to the board's right edge,
+                    like monday's endless table */}
                 <colgroup>
                     <col className="cell-actions" />
                     <col className="cell-title" />
                     {shownColumns.map(column => (
-                        <col key={column.id} className={`cell-${getDynamicClassName(column.type)}`} />
+                        <col key={column.id} className={`cell-${column.type}`} />
                     ))}
                     <col className='col-actions' />
+                    <col className='cell-filler' />
                 </colgroup>
 
                 <thead>
@@ -106,7 +110,7 @@ export function TaskList({ group }) {
                             return (
                                 <th
                                     key={columnId}
-                                    className={`cell cell-${getDynamicClassName(type)} position-relative column-header${columnId === columnDrag?.columnId ? ' is-drag-source' : ''}`}
+                                    className={`cell cell-${type} position-relative column-header${columnId === columnDrag?.columnId ? ' is-drag-source' : ''}`}
                                     data-title={title}
                                     onPointerDown={ev => onColumnPointerDown(ev, columnId)}
                                 >
@@ -125,20 +129,20 @@ export function TaskList({ group }) {
                                 </th>
                             )
                         })}
-                        <th className='cell col-actions position-relative column-header'>
+                        {/* The endless part of the row - starts with monday's "+" to add a column */}
+                        <th className='cell col-actions' colSpan={2}>
                             <Popover
                                 isOpen={isAddColDialogOpen}
                                 onClose={() => setIsAddColDialogOpen(false)}
                                 className="add-col-menu"
                                 animation="expand"
                                 trigger={
-                                    <button className="btn-icon" title="Add a column" onClick={() => setIsAddColDialogOpen(isOpen => !isOpen)}>⋯</button>
+                                    <button className="btn-icon btn-add-column" title="Add a column" aria-label="Add a column" onClick={() => setIsAddColDialogOpen(isOpen => !isOpen)}>+</button>
                                 }
                             >
-                                {columnTypeOptions.map(option => {
-                                    return <button className="menu-item danger" onClick={() => onAddColumn(option)}>{`Add ${option} column`}</button>
-
-                                })}
+                                {columnTypeOptions.map(option => (
+                                    <button key={option} className="menu-item" onClick={() => onAddColumn(option)}>{`Add ${option} column`}</button>
+                                ))}
                             </Popover>
                         </th>
                     </tr>
@@ -172,7 +176,7 @@ export function TaskList({ group }) {
                                         />
                                     </form>
                                 </td>
-                                <td></td>
+                                <td className="cell cell-filler" colSpan={shownColumns.length + 2} />
                             </tr>
                         </tbody>
                     )}
@@ -185,9 +189,9 @@ export function TaskList({ group }) {
 
                         <td className="cell cell-title" />
 
-                        {columns.map(column => {
+                        {shownColumns.map(column => {
                             const type = column.type
-                            return getDynamicClassName(type) && <td className={`cell cell-${getDynamicClassName(type)}`}>
+                            return <td key={column.id} className={`cell cell-${type}`}>
                                 <DynamicColumnSummary
                                     type={type}
                                     tasks={group.tasks}
@@ -198,7 +202,7 @@ export function TaskList({ group }) {
                                 />
                             </td>
                         })}
-                        <td></td>
+                        <td className="cell cell-filler" colSpan={2} />
                     </tr>
                 </tfoot>
             </table>
@@ -224,20 +228,4 @@ function DynamicColumnSummary(props) {
         'number': <NumbersSummary {...props} />
     }
     return cmpMap[props.type]
-}
-
-function getDynamicClassName(cmp) {
-    const cmpFieldMap = {
-        'status': 'status',
-        'labels': 'status',
-        'priority': 'priority',
-        'date': 'date',
-        'text': 'status',
-        'files': 'status',
-        'number': 'status',
-        'members': 'owner'
-    }
-
-    return cmpFieldMap[cmp]
-
 }

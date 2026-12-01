@@ -36,7 +36,7 @@ export function BoardDetails() {
     if (!board || board._id !== boardId) return <div>Loading...</div>
 
     return (
-        <section className="board-details board-details-layout">
+        <section className="board-details">
             <BoardHeader board={board} />
 
             <GroupList board={board} />
