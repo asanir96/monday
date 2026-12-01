@@ -33,6 +33,10 @@ export function BoardIndex() {
         onUpdateBoard({ ...board, title })
     }
 
+    function onToggleStar(board) {
+        onUpdateBoard({ ...board, isStarred: !board.isStarred })
+    }
+
     function onDeleteBoard(board) {
         if (!confirm(`Delete board "${board.title}"?`)) return
         onRemoveBoard(board._id)
@@ -69,7 +73,8 @@ export function BoardIndex() {
                     boards={boardsToShow}
                     emptyMsg={filterTxt ? `No boards match "${filterTxt}"` : 'No boards yet - create your first one.'}
                     onRenameBoard={onRenameBoard}
-                    onDeleteBoard={onDeleteBoard} />
+                    onDeleteBoard={onDeleteBoard}
+                    onToggleStar={onToggleStar} />
             }
 
             {!!boards.length && (

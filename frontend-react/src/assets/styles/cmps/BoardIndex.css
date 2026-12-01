@@ -1,6 +1,6 @@
 /* "Manage your boards" page (/board) - styled after monday's boards page */
+/* No max-width: the table fills the panel, so the space on its left and right is the same (the padding) */
 .board-index {
-    max-width: 64rem;
     padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-large);
     color: var(--primary-text-color);
 
@@ -126,7 +126,92 @@
     }
 
     .col-created-by {
-        width: 14rem;
+        width: 12rem;
+    }
+
+    .col-star {
+        width: 3rem;
+        padding-inline: var(--spacing-small) 0;
+    }
+
+    .col-members {
+        width: 9rem;
+    }
+
+    .col-progress {
+        width: 8rem;
+    }
+
+    .btn-board-star {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        margin: 0;
+        padding: 0;
+        border-radius: var(--border-radius-small);
+        background: none;
+        color: var(--icon-color);
+
+        &:hover {
+            background-color: var(--ui-background-hover-color);
+        }
+
+        &.starred {
+            color: var(--warning-color);
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+        }
+    }
+
+    /* Overlapping avatars, like the task Owner cells */
+    .board-members {
+        display: flex;
+        align-items: center;
+
+        .board-owner-img {
+            border: 2px solid var(--primary-background-color);
+        }
+
+        .board-owner-img + .board-owner-img {
+            margin-inline-start: -8px;
+        }
+    }
+
+    .board-owner-img.board-members-more {
+        background-color: var(--ui-background-color);
+        color: var(--secondary-text-color);
+        font-size: 11px;
+    }
+
+    .board-progress {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-small);
+        font-size: var(--font-size-subtext);
+    }
+
+    .board-progress-bar {
+        flex: 1;
+        height: 6px;
+        overflow: hidden;
+        border-radius: 3px;
+        background-color: var(--ui-background-color);
+
+        > span {
+            display: block;
+            height: 100%;
+            background-color: var(--positive-color);
+        }
+    }
+
+    .board-progress-txt {
+        width: 2.5rem;
+        text-align: end;
+        color: var(--secondary-text-color);
     }
 
     .col-actions {
@@ -242,16 +327,31 @@
     }
 }
 
-/* Phones: less padding, and no Owner / Groups columns */
+/* Narrower screens drop the less important columns first, so the board names keep their room */
+@media (max-width: 1279px) {
+    .board-table .col-members {
+        display: none;
+    }
+}
+
+@media (max-width: 1023px) {
+    .board-table .col-groups {
+        display: none;
+    }
+}
+
+/* Phones: less padding, and only the star, Board, Items and ⋯ columns */
 @media (max-width: 639px) {
     .board-index {
         padding: var(--spacing-medium);
     }
 
-    /* Owner is the 2nd column, Groups the 3rd */
-    .board-table :is(th, td):nth-child(2),
-    .board-table :is(th, td):nth-child(3) {
+    .board-table :is(.col-created-by, .col-progress) {
         display: none;
+    }
+
+    .board-table .col-star {
+        width: 2.5rem;
     }
 
     /* Narrower Items and ⋯ columns, so the board names get more room */
@@ -265,5 +365,12 @@
 
     .board-table :is(th, td) {
         padding-inline: var(--spacing-small);
+    }
+}
+
+/* Phones: the board's icon gives its room to the name */
+@media (max-width: 639px) {
+    .board-table .board-title .board-icon {
+        display: none;
     }
 }

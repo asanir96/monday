@@ -4,15 +4,20 @@ import { Link } from 'react-router-dom'
 import { Icon } from './Icon'
 import { Popover } from './Popover'
 
-// One board in the boards table: open (link), and a ⋯ menu to rename (inline) or delete it
-export function BoardTableRow({ board, onRename, onDelete }) {
+const MAX_AVATARS = 3
+
+// One board in the boards table: open (link), star it, and a ⋯ menu to rename (inline) or delete it
+export function BoardTableRow({ board, onRename, onDelete, onToggleStar }) {
     const [isEditing, setIsEditing] = useState(false)
     const [titleDraft, setTitleDraft] = useState('')
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
     const groups = board.groups || []
-    const taskCount = groups.reduce((sum, group) => sum + (group.tasks?.length || 0), 0)
+    const tasks = groups.flatMap(group => group.tasks || [])
+    const taskCount = tasks.length
     const owner = board.createdBy
+    const members = board.members || []
+    const donePercent = _getDonePercent(board, tasks)
 
     function onStartEdit() {
         setIsMenuOpen(false)
@@ -39,6 +44,16 @@ export function BoardTableRow({ board, onRename, onDelete }) {
 
     return (
         <tr className={`board-table-row${isMenuOpen ? ' menu-open' : ''}`}>
+            <td className="col-star">
+                <button
+                    className={`btn-board-star${board.isStarred ? ' starred' : ''}`}
+                    title={board.isStarred ? 'Remove from favorites' : 'Add to favorites'}
+                    aria-pressed={!!board.isStarred}
+                    onClick={onToggleStar}>
+                    <Icon name={board.isStarred ? 'starFull' : 'starOutline'} section="boardInfo" />
+                </button>
+            </td>
+
             <td className="col-title">
                 <div className="board-title">
                     <Icon name="boardTypeMain" section="boardInfo" className="board-icon" />
@@ -68,8 +83,31 @@ export function BoardTableRow({ board, onRename, onDelete }) {
                     : '-'}
             </td>
 
-            <td className="col-count">{groups.length}</td>
+            <td className="col-members">
+                {members.length
+                    ? <div className="board-members">
+                        {members.slice(0, MAX_AVATARS).map(member => (
+                            member.imgUrl
+                                ? <img key={member._id} className="board-owner-img" src={member.imgUrl} alt={member.fullname} title={member.fullname} />
+                                : <span key={member._id} className="board-owner-img" title={member.fullname}>{member.fullname?.charAt(0)}</span>
+                        ))}
+                        {members.length > MAX_AVATARS && <span className="board-owner-img board-members-more">+{members.length - MAX_AVATARS}</span>}
+                    </div>
+                    : '-'}
+            </td>
+
+            <td className="col-count col-groups">{groups.length}</td>
             <td className="col-count">{taskCount}</td>
+
+            {/* How many of the items are Done (in the board's first Status column) */}
+            <td className="col-progress">
+                {donePercent === null
+                    ? '-'
+                    : <div className="board-progress" title={`${donePercent}% done`}>
+                        <span className="board-progress-bar"><span style={{ width: `${donePercent}%` }} /></span>
+                        <span className="board-progress-txt">{donePercent}%</span>
+                    </div>}
+            </td>
 
             <td className="col-actions">
                 <Popover
@@ -87,4 +125,12 @@ export function BoardTableRow({ board, onRename, onDelete }) {
             </td>
         </tr>
     )
+}
+
+// The % of the board's items whose Status is Done - null when there's nothing to measure
+function _getDonePercent(board, tasks) {
+    const statusColumn = (board.columns || []).find(column => column.type === 'status')
+    if (!statusColumn || !tasks.length) return null
+    const doneCount = tasks.filter(task => task.values?.[statusColumn.id] === 'done').length
+    return Math.round(doneCount / tasks.length * 100)
 }
