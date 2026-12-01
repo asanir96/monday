@@ -71,26 +71,39 @@
         border-radius: 100px;
         background-color: var(--primary-background-hover-color);
 
+        /* Room on both ends, so the icon and the text stay clear of the rounded ends */
+        padding-inline: 14px;
+        gap: var(--spacing-small);
+
         cursor: pointer;
 
         &:hover {
             border-color: var(--ui-border-color);
         }
 
+        /* Block-level svg: no baseline gap, so its middle lines up with the text's middle */
         .search-icon {
+            align-items: center;
             width: 16px;
             height: 16px;
-            margin-inline-start: var(--spacing-small);
             color: var(--icon-color);
+
+            & svg {
+                display: block;
+            }
         }
 
         & input {
             flex: 1;
             min-width: 0;
-            padding: 0 0 0 var(--spacing-xs);
+            height: 100%;
+            margin: 0;
+            padding: 0;
             border: none;
             outline: none;
             background: transparent;
+            /* A search input has its own inner box in Chrome - drop it so the text centers like a normal input */
+            appearance: none;
 
             color: var(--primary-text-color);
             font-family: inherit;
@@ -100,10 +113,13 @@
             &::placeholder {
                 color: var(--secondary-text-color);
             }
+
+            &::-webkit-search-decoration {
+                appearance: none;
+            }
         }
 
         .search-shortcut {
-            margin-inline-end: var(--spacing-xs);
             opacity: 0.6;
 
             color: var(--secondary-text-color);
