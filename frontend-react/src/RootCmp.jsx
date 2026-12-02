@@ -62,28 +62,29 @@ export function RootCmp() {
     )
 }
 
+const SMALL_SCREEN = window.matchMedia('(max-width: 1023px)')
+
 // The app's shell: header, sidebars and the main panel. The matched page renders in <Outlet />
 function AppLayout() {
     // Small screens only: the left pane is a drawer (on desktop it's always shown and this is ignored)
-    const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+    // Open on a wide screen, closed (a drawer) on a small one
+    const [isSidebarOpen, setIsSidebarOpen] = useState(() => !SMALL_SCREEN.matches)
     const location = useLocation()
-    // Picking a board (or any navigation) closes the drawer
+
+    // Shrinking to a small screen closes it
     useEffect(() => {
-        const mediaQuery = window.matchMedia('(max-width: 1023px)')
+        function onScreenChange(ev) {
+            if (ev.matches) setIsSidebarOpen(false)
+        }
+        SMALL_SCREEN.addEventListener('change', onScreenChange)
+        return () => SMALL_SCREEN.removeEventListener('change', onScreenChange)
+    }, [])
 
-        setIsSidebarOpen(true)
-        mediaQuery.addEventListener('change', handleMediaQueryChange)
-        // setIsSidebarOpen(true)
-
-        return () => mediaQuery.removeEventListener('change', handleMediaQueryChange)
-
+    // On a small screen, picking a board (or any navigation) closes the drawer.
+    // On a wide screen navigation leaves it as the user set it - opening a task doesn't reopen a collapsed sidebar
+    useEffect(() => {
+        if (SMALL_SCREEN.matches) setIsSidebarOpen(false)
     }, [location.pathname])
-
-    function handleMediaQueryChange(ev) {
-        if (!ev) return
-        if (ev.matches) setIsSidebarOpen(false)
-        // else setIsSidebarOpen(true)
-    }
 
     return (
         <div className={`app-layout ${isSidebarOpen ? 'sidebar-open' : ''}`}>
