@@ -149,10 +149,8 @@
 }
 
 .group-preview:has(.collapsed) {
-    width: inherit;
-
     .popover-wrapper {
-        width: 44px;
+        width: 38px; /* the gutter left of the table - wider, it would cover the group's colored edge */
         height: 100%;
     }
 }
@@ -301,6 +299,12 @@
 
     .cell-filler {
         padding: 0;
+    }
+
+    /* The header's "+" cell spans both: it must not give the filler a width too, or the table would have no
+       free column and the browser would stretch every column instead */
+    th.col-actions {
+        width: auto;
     }
 
     /* The "+" sits at the start of the endless part, always shown (not only on hover like the column menus) */
@@ -681,4 +685,13 @@ body.is-dragging-column {
 .task-list .cell-title:hover .task-title:not(.editing) {
     border-color: #9699a6;
     background-color: var(--primary-background-color);
+}
+
+
+/* A collapsed group has no row ⋯ column, only the 38px gutter - its table starts where an open group's Task cell does
+   (the 2.75rem column), so the colored edges and the columns line up */
+.task-list.collapsed {
+    --collapsed-shift: calc(2.75rem - 38px);
+    margin-inline-start: var(--collapsed-shift);
+    min-width: calc(100% - var(--collapsed-shift));
 }

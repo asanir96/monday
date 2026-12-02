@@ -9,7 +9,7 @@ import { TaskList } from './TaskList'
 
 import { GroupHeader } from './GroupHeader'
 import { LabelSummary } from './LabelSummary'
-import { statusOptions, priorityOptions } from '../services/board'
+import { statusOptions, priorityOptions, getShownColumns } from '../services/board'
 import { NumbersSummary } from './NumbersSummary'
 
 // idx: the group's place in the board - the drag and drop needs it
@@ -18,6 +18,7 @@ export function GroupPreview({ group, idx }) {
     const [isGroupExpanded, setIsGroupExpanded] = useState(true)
     const taskCount = group.tasks.length
     const columns = useSelector(storedState => storedState.boardModule.board.columns)
+    const shownColumns = getShownColumns(columns)
 
     async function onRenameGroup(title) {
         try {
@@ -75,6 +76,13 @@ export function GroupPreview({ group, idx }) {
                         <TaskList group={group} /> :
 
                         <table className="task-list collapsed">
+                            {/* The same columns as an open group's table (TaskList), so they line up and the row runs on to the right edge */}
+                            <colgroup>
+                                <col className="cell-title" />
+                                {shownColumns.map(column => <col key={column.id} className={`cell-${column.type}`} />)}
+                                <col className="col-actions" />
+                                <col className="cell-filler" />
+                            </colgroup>
                             <thead>
                                 <tr className="task-row task-list-header">
                                     <th className="cell cell-title">
@@ -92,9 +100,9 @@ export function GroupPreview({ group, idx }) {
                                     </th>
 
                                     {/* Like monday: the column's title, and its summary (the progress bar) under it */}
-                                    {columns.map(column => {
+                                    {shownColumns.map(column => {
                                         const type = column.type
-                                        return getDynamicClassName(type) && <th key={column.id} className={`cell cell-${type}`}>
+                                        return <th key={column.id} className={`cell cell-${type}`}>
 
                                             <div className='column-title'>{column.title}</div>
                                             <DynamicColumnSummary
@@ -107,7 +115,7 @@ export function GroupPreview({ group, idx }) {
                                             />
                                         </th>
                                     })}
-                                    <th className="cell cell-filler" />
+                                    <th className="cell cell-filler" colSpan={2} />
                                 </tr>
                             </thead>
                         </table>
@@ -134,22 +142,6 @@ function getDragStyle(style, isDragging) {
     }
 }
 
-
-function getDynamicClassName(cmp) {
-    const cmpFieldMap = {
-        'status': 'status',
-        'labels': 'status',
-        'priority': 'priority',
-        'date': 'date',
-        'text': 'status',
-        'files': 'status',
-        'number': 'status',
-        'members': 'owner'
-    }
-
-    return cmpFieldMap[cmp]
-
-}
 
 function DynamicColumnSummary(props) {
     const cmpMap = {
