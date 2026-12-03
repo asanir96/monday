@@ -150,7 +150,8 @@
 
 .group-preview:has(.collapsed) {
     .popover-wrapper {
-        width: 38px; /* the gutter left of the table - wider, it would cover the group's colored edge */
+        width: 38px;
+        /* the gutter left of the table - wider, it would cover the group's colored edge */
         height: 100%;
     }
 }
@@ -236,7 +237,7 @@
     }
 
     /* The table's last column has no line on its outer edge */
-    .task-row > .cell:last-child {
+    .task-row>.cell:last-child {
         border-inline-end: none;
     }
 
@@ -377,6 +378,20 @@
     /* The first column's title ("Task") is centered, like the other columns' titles */
     &:not(.collapsed) thead .cell-title {
         text-align: center;
+    }
+
+    &:not(.collapsed) thead .cell-title::after {
+        content: '';
+        position: absolute;
+        top: -1px;
+        bottom: -1px;
+        left: -6px;
+        width: 6px;
+        z-index: 4;
+        border-top: 1px solid var(--ui-border-color);
+        border-left: 1px solid var(--ui-border-color);
+        border-top-left-radius: 6px;
+        box-shadow: -10px -5px 5px 7px white;
     }
 
     & tbody tr:last-child .cell-title {
