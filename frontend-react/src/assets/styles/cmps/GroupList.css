@@ -229,8 +229,8 @@
     .cell {
         height: 36px;
         padding: 0 .5rem;
-        border-bottom: 1px solid #e6e9ef;
-        border-inline-end: 1px solid #e6e9ef;
+        border-bottom: 1px solid var(--ui-border-color);
+        border-inline-end: 1px solid var(--ui-border-color);
         text-align: center;
         font-weight: 400;
     }
@@ -365,7 +365,7 @@
     }
 
     & thead .cell:not(.cell-actions) {
-        border-top: 1px solid #e6e9ef;
+        border-top: 1px solid var(--ui-border-color);
         color: #676879;
         font-size: .85rem;
     }
@@ -593,7 +593,7 @@ body.is-dragging-column {
 .column-drag-card-header {
     padding-inline: 8px;
     text-align: center;
-    border-bottom: 1px solid #e6e9ef;
+    border-bottom: 1px solid var(--ui-border-color);
     color: #676879;
     font-size: 13px;
     /* A long title ends with "..." */
@@ -603,7 +603,7 @@ body.is-dragging-column {
 }
 
 .column-drag-card-row {
-    border-bottom: 1px solid #e6e9ef;
+    border-bottom: 1px solid var(--ui-border-color);
 }
 
 /* Task title cell: the title, and an "Open" button (opens the task's side panel) that shows on row hover, like monday */
