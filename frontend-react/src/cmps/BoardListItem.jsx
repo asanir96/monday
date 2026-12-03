@@ -16,7 +16,7 @@ import SpaceDashboardOutlinedIcon from '@mui/icons-material/SpaceDashboardOutlin
 import { Icon } from './Icon';
 
 export function BoardListItem({ board }) {
-    const isActive = !!useMatch(`board/${board._id}`)
+    const isActive = !!useMatch(`board/${board._id}/*`)
     const [isEdit, setIsEdit] = useState(false)
     const [isPopoverOpen, setIsPopoverOpen] = useState(false)
     const { onRemoveBoard, onUpdateBoard } = useBoardCrud()
