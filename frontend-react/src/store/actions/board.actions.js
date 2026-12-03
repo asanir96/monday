@@ -8,13 +8,27 @@ import {
     SET_BOARD,
     UPDATE_BOARD,
     SET_IS_ADDING_BOARD,
-    SET_SIDEBAR_VIEW
+    SET_SIDEBAR_VIEW,
+    SET_INDEX_BOARDS
 } from '../reducers/board.reducer'
 
+// Every board, for the sidebar (boardModule.boards)
 export async function loadBoards(filterBy) {
     try {
         const boards = await boardService.query(filterBy)
         store.dispatch(getCmdSetBoards(boards))
+    } catch (err) {
+        console.log('Cannot load boards', err)
+        throw err
+    }
+}
+
+// The boards page's list (boardModule.indexBoards): the boards that match its filter.
+// filterBy: { txt, isStarred } - the board service sends it to the backend, which does the filtering
+export async function loadIndexBoards(filterBy) {
+    try {
+        const indexBoards = await boardService.query(filterBy)
+        store.dispatch(getCmdSetIndexBoards(indexBoards))
     } catch (err) {
         console.log('Cannot load boards', err)
         throw err
@@ -192,6 +206,12 @@ function getCmdSetBoards(boards) {
     return {
         type: SET_BOARDS,
         boards
+    }
+}
+function getCmdSetIndexBoards(indexBoards) {
+    return {
+        type: SET_INDEX_BOARDS,
+        indexBoards
     }
 }
 function getCmdSetBoard(board) {

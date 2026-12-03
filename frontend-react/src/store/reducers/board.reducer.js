@@ -8,8 +8,13 @@ export const SET_IS_ADDING_BOARD = 'SET_IS_ADDING_BOARD'
 export const SET_SIDEBAR_VIEW = ' SET_SIDEBAR_VIEW'
 export const SET_FILE_UPLOAD_PROGRESS = 'SET_FILE_UPLOAD_PROGRESS'
 export const SET_CURR_UPLOADING_FILES = 'SET_CURR_UPLOADING_FILES'
+export const SET_INDEX_BOARDS = 'SET_INDEX_BOARDS'
 const initialState = {
+    // Every board - the sidebar's list
     boards: [],
+    // The boards page's list: only the boards that match its filter (filtered by the backend in remote mode).
+    // Separate from boards, so searching on the boards page doesn't change the sidebar
+    indexBoards: [],
     board: null,
     isAddingBoard: false,
     sidebarView: 'workspace',
@@ -20,6 +25,7 @@ const initialState = {
 export function boardReducer(state = initialState, action) {
     var newState = state
     var boards
+    var indexBoards
     switch (action.type) {
         case SET_CURR_UPLOADING_FILES:
             newState = { ...state, currUploadingFiles:  action.currUploadingFiles }
@@ -30,6 +36,9 @@ export function boardReducer(state = initialState, action) {
         case SET_SIDEBAR_VIEW:
             newState = { ...state, sidebarView: action.sidebarView }
             break
+        case SET_INDEX_BOARDS:
+            newState = { ...state, indexBoards: action.indexBoards }
+            break
         case SET_BOARDS:
             newState = { ...state, boards: action.boards }
             break
@@ -39,16 +48,19 @@ export function boardReducer(state = initialState, action) {
         case REMOVE_BOARD:
             const lastRemovedboard = state.boards.find(board => board._id === action.boardId)
             boards = state.boards.filter(board => board._id !== action.boardId)
-            newState = { ...state, boards, lastRemovedboard }
+            // Every board change goes to both lists, so the boards page stays in sync with the sidebar
+            indexBoards = state.indexBoards.filter(board => board._id !== action.boardId)
+            newState = { ...state, boards, indexBoards, lastRemovedboard }
             break
         case ADD_BOARD:
-            newState = { ...state, boards: [...state.boards, action.board] }
+            newState = { ...state, boards: [...state.boards, action.board], indexBoards: [...state.indexBoards, action.board] }
             break
         case UPDATE_BOARD:
             boards = state.boards.map(board => (board._id === action.board._id) ? action.board : board)
+            indexBoards = state.indexBoards.map(board => (board._id === action.board._id) ? action.board : board)
             // Also refresh the open board, otherwise BoardDetails keeps showing the old one
             const board = (state.board?._id === action.board._id) ? action.board : state.board
-            newState = { ...state, boards, board }
+            newState = { ...state, boards, indexBoards, board }
             break
         case ADD_BOARD_MSG:
             if (action.msg && state.board) {
