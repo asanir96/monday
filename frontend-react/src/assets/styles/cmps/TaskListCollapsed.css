@@ -10,6 +10,7 @@
 
     & thead tr:last-child .cell-title {
         border-end-start-radius: 6px;
+        box-shadow: -10px 5px 5px 1px white;
     }
 
     .group-header {
@@ -49,11 +50,12 @@
     }
 }
 
-.task-count{
+.task-count {
 
     opacity: 1;
     transition: 0.2s ease-in opacity;
 }
+
 .task-list.collapsed,
 .task-list.collapsed .task-list-header,
 .task-list.collapsed .thead,
