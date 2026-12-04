@@ -17,9 +17,24 @@
     }
 
     input {
+        color:var(--secondary-text-color);
         height: 40px;
+        font-size: 1rem;
         margin-block-end: var(--spacing-large);
+        padding-inline-start: 0.75em;
+        padding-block: 0.53em;
+        padding-inline-end: 0.25em;
+        border:1px solid var(--ui-border-color);
+        border-radius: var(--border-radius-small);
+    }
 
+    input:focus-visible{
+        outline: 0;
+        border-color: var(--primary-color);
+    }
+    input:focus-visible:hover{
+        outline: 0;
+        border-color: var(--primary-text-color);
     }
 
     label {
