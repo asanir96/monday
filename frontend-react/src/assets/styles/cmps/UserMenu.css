@@ -1,0 +1,44 @@
+.popover-wrapper:has(.user-menu-dialog) {
+    color: unset;
+
+    img{
+        width: 32px;
+        height:32px;
+    }
+}
+
+.user-menu-dialog {
+    inset-inline-start: unset;
+    inset-inline-end: 0;
+    color: unset;
+    width: 440px;
+    padding-inline: 0;
+    padding-block: 0;
+
+    .menu-header {
+        padding-block: 0.85714285714em;
+        font-size: 0.875rem;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.85714285714em;
+        height:56px;
+        .icon,
+        .icon>* {
+            color: unset
+        }
+
+        border-block-end:1px solid var(--ui-border-color)
+    }
+
+    .menu-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+
+        button {
+            margin: 0;
+            padding: 0;
+        }
+
+    }
+}

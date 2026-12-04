@@ -1,26 +1,43 @@
+import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
+
+import { logout } from '../store/actions/user.actions'
+
+import { useState } from 'react'
+import { useSelector } from 'react-redux'
 import { NavLink } from 'react-router-dom'
+import { useNavigate } from 'react-router'
+
 import { Icon } from './Icon'
+import { MondayImg } from './MondayImg'
+import { UserMenu } from './UserMenu'
+import { Popover } from './Popover'
 // import { Link } from 'react-router-dom'
-// import { useNavigate } from 'react-router'
-// import { useSelector } from 'react-redux'
-// import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
-// import { logout } from '../store/actions/user.actions'
 
 // Main header - shown on every app page (board index + board details)
 export function AppHeader({ onToggleSidebar }) {
     // Re-enable once userModule is back in the store (store.js)
-    // const user = useSelector(storeState => storeState.userModule.user)
-    // const navigate = useNavigate()
+    const user = useSelector(storeState => storeState.userModule.user)
+    const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
+    const navigate = useNavigate()
 
-    // async function onLogout() {
-    //     try {
-    //         await logout()
-    //         navigate('/')
-    //         showSuccessMsg(`Bye now`)
-    //     } catch (err) {
-    //         showErrorMsg('Cannot logout')
-    //     }
-    // }
+    async function onLogout() {
+        try {
+            await logout()
+            navigate('/')
+            showSuccessMsg(`Bye now`)
+        } catch (err) {
+            console.log(err)
+            showErrorMsg('Cannot logout')
+        }
+    }
+
+    function onOpenUserMenu() {
+        setIsUserMenuOpen(true)
+
+    }
+    function onClose() {
+        setIsUserMenuOpen(false)
+    }
 
     return (
         <header className="app-header">
@@ -75,7 +92,29 @@ export function AppHeader({ onToggleSidebar }) {
                     </div>
                 )} */}
                 {/* No logged-in user yet (userModule is commented out) */}
-                <div className="user-avatar" title="Guest">G</div>
+
+
+                {user ?
+                    <Popover
+                        className='user-menu-dialog'
+                        isOpen={isUserMenuOpen}
+                        onClose={onClose}
+                        trigger={
+                            <button className="btn-header-icon optional"
+                                title={`${user ? user.username : 'user'}'s profile`}
+                                onClick={onOpenUserMenu}>
+                                <MondayImg name="userAvatar" section="appHeader" className="user-avatar-icon"/>
+                            </button>
+                        }>
+
+                        <UserMenu onLogout={onLogout} />
+                    </Popover>
+                    :
+                    <button className="btn-header-icon optional" title="Guest">
+                        <MondayImg name="userAvatar" section="appHeader" className="user-avatar-icon" />
+                    </button>
+
+                }
             </nav>
         </header>
     )
