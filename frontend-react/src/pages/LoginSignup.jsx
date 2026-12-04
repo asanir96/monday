@@ -131,7 +131,7 @@ export function Signup() {
 
         <div className='signup-page-content'>
             <form className="signup-form" onSubmit={onSignup}>
-            <h2>Create your account</h2>
+                <h2>Create your account</h2>
                 <label htmlFor="fullname">Full name</label>
                 <input
                     type="text"
@@ -158,6 +158,10 @@ export function Signup() {
 
                 <button className='signup-form-cta-btn'>Sign Up</button>
             </form>
+            <nav>
+                Already have an account?
+                <NavLink to="/auth/login"> Login</NavLink>
+            </nav>
             <Outlet />
         </div>
     )

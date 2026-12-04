@@ -7,8 +7,8 @@
         background-color: white;
         display: flex;
         align-items: center;
-        gap:0px;
-        
+        gap: 0px;
+
         .login-page-content {
             align-self: center;
             padding-block: auto;
@@ -29,22 +29,24 @@
                 font-weight: 200;
             }
 
-            nav {
-                display: flex;
-                justify-content: center;
 
-                gap: var(--spacing-xs);
 
-                a {
-                    color: var(--primary-color)
-                }
 
-                a:hover {
-                    text-decoration: underline;
-                }
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+
+            gap: var(--spacing-xs);
+
+            a {
+                color: var(--primary-color)
             }
 
-
+            a:hover {
+                text-decoration: underline;
+            }
         }
     }
 }
