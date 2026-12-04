@@ -13,6 +13,7 @@
 @import "cmps/HomePage";
 @import "cmps/UserDetails";
 @import "cmps/LoginSignup";
+@import "pages/LoginSignup";
 @import "cmps/Chat";
 
 @import "cmps/Icon";
@@ -39,6 +40,7 @@
 @import "cmps/TaskListCollapsed";
 @import "cmps/TaskFileInput";
 @import "cmps/EmptyCellTrigger";
+@import "cmps/Login";
 
 @import "cmps/car/CarIndex";
 @import "cmps/car/CarList";

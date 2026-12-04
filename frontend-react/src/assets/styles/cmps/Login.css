@@ -1,0 +1,32 @@
+.login-form {
+    width: 360px;
+    display: grid;
+    margin-block-start: auto;
+    margin-inline: auto;
+
+    .login-form-cta-btn {
+        background-color: var(--primary-color);
+        color: white;
+        margin: 0;
+        height: 48px;
+        font-size: var(--font-size-h4);
+
+        border-radius: var(--border-radius-small);
+
+        margin-bottom: var(--spacing-large);
+    }
+
+    input {
+        height: 40px;
+        margin-block-end: var(--spacing-large);
+
+    }
+
+    label {
+        font-size: 1rem;
+        font-weight: var(--font-weight-bold);
+        text-align: center;
+    }
+
+
+}

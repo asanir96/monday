@@ -6,15 +6,24 @@ import { useState, useEffect } from 'react'
 import { userService } from '../services/user'
 import { login, signup } from '../store/actions/user.actions'
 import { ImgUploader } from '../cmps/ImgUploader'
+import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 
 export function LoginSignup() {
     return (
-        <div className="login-page">
-            <nav>
-                <NavLink to="login">Login</NavLink>
-                <NavLink to="signup">Signup</NavLink>
-            </nav>
-            <Outlet/>
+        <div className="login-page login-signup-layout">
+            <section className='left-pane'>
+                <div className='login-page-content'>
+                    <h1>Login to your account</h1>
+                    <Login />
+                    <nav>
+                        Don't have an account yet?
+                        <NavLink to="signup"> Signup</NavLink>
+                    </nav>
+                    <Outlet />
+                </div>
+
+            </section>
+            <img class="login-split-layout-right-image" src="https://dapulse-res.cloudinary.com/image/upload/uploads/growth-pla/login-page-50-50-ab-test-right-side-image-v2.png" alt="" data-testid="login-split-layout-right-image" />
         </div>
     )
 }
@@ -38,8 +47,15 @@ export function Login() {
         if (ev) ev.preventDefault()
 
         if (!credentials.username) return
-        await login(credentials)
-        navigate('/')
+        try {
+            await login(credentials)
+            navigate('/board')
+            showSuccessMsg('Successfully logged in')
+
+        } catch (err) {
+            console.log(err)
+            showErrorMsg('Could not login')
+        }
     }
 
     function handleChange(ev) {
@@ -47,17 +63,32 @@ export function Login() {
         const value = ev.target.value
         setCredentials({ ...credentials, [field]: value })
     }
-    
+
     return (
         <form className="login-form" onSubmit={onLogin}>
-            <select
+            <label htmlFor="username">Enter your username</label>
+            <input
+                type="text"
+                name="username"
+                value={credentials.username}
+                onChange={handleChange}
+            />
+            
+            <label htmlFor="username">Enter your password</label>
+            <input
+                type="password"
+                name="password"
+                value={credentials.password}
+                onChange={handleChange}
+            />
+            {/* <select
                 name="username"
                 value={credentials.username}
                 onChange={handleChange}>
-                    <option value="">Select User</option>
-                    {users.map(user => <option key={user._id} value={user.username}>{user.fullname}</option>)}
-            </select>
-            <button>Login</button>
+                <option value="">Select User</option>
+                {users.map(user => <option key={user._id} value={user.username}>{user.fullname}</option>)}
+            </select> */}
+            <button className='login-form-cta-btn'>Login</button>
         </form>
     )
 }
@@ -77,7 +108,7 @@ export function Signup() {
         const value = ev.target.value
         setCredentials({ ...credentials, [field]: value })
     }
-    
+
     async function onSignup(ev = null) {
         if (ev) ev.preventDefault()
 
