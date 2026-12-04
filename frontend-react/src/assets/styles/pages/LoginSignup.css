@@ -17,11 +17,12 @@
 
 
             h1 {
+                letter-spacing: -0.5px;
                 margin-inline: auto;
                 color: var(--primary-text-color);
                 font-family: var(--title-font-family);
                 font-size: var(--font-size-h1);
-                font-weight: var(--font-weight-light);
+                font-weight: 200;
             }
 
             nav {
