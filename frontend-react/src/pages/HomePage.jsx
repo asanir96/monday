@@ -34,7 +34,7 @@ export function HomePage() {
 
                 <nav className="home-nav">
                     {/* No login yet - does nothing for now */}
-                    <Link to="/auth" className="home-login">Log in</Link>
+                    <Link to="/auth/login" className="home-login">Log in</Link>
                     {/* <button type="button" className="home-login">Log in</button> */}
                     <Link to="/board" className="btn-home btn-home-primary">Get started →</Link>
                 </nav>

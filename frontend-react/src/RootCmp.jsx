@@ -31,10 +31,11 @@ export function RootCmp() {
             <Routes>
                 {/* The home page (landing page) - full screen, outside the app's header and sidebars */}
                 <Route path="/" element={<HomePage />} />
-                <Route path="auth" element={<LoginSignup />}>
-                    <Route path="login" element={<Login />} />
-                    <Route path="signup" element={<Signup />} />
-                </Route>
+                <Route path="auth/login" element={<LoginSignup />}/>
+                <Route path="auth/signup" element={<LoginSignup />}/>
+                    {/* <Route path="login" element={<Login />} />
+                    <Route path="signup" element={<Signup />} /> */}
+                {/* </Route> */}
                 {/* The app pages: they share the header + sidebars (AppLayout), and render in its <Outlet />.
                     A layout route has no path of its own - it only wraps its children */}
                 <Route element={<AppLayout />}>

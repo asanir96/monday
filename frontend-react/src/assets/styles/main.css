@@ -41,6 +41,7 @@
 @import "cmps/TaskFileInput";
 @import "cmps/EmptyCellTrigger";
 @import "cmps/Login";
+@import "cmps/Signup";
 @import "cmps/UserMenu";
 
 @import "cmps/car/CarIndex";

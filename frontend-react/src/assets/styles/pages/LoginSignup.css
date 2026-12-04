@@ -1,17 +1,21 @@
-.login-page {
+.login-signup-layout {
     min-height: 100vh;
 
     .left-pane {
+        height: 100%;
         width: 100%;
         background-color: white;
-
+        display: flex;
+        align-items: center;
+        gap:0px;
+        
         .login-page-content {
             align-self: center;
-            height: 100%;
+            padding-block: auto;
             /* width: min-content; */
             display: grid;
             grid-auto-rows: min-content;
-            margin-block-start: auto;
+            /* margin-block-start: auto; */
             margin-inline: auto;
 
 
@@ -45,8 +49,8 @@
     }
 }
 
-.login-split-layout-right-image {
-    max-width: auto;
+.icon.login-split-layout-right-image {
+    width: auto;
     height: 100%;
     object-fit: cover;
 
