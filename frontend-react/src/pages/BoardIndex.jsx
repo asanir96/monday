@@ -1,27 +1,31 @@
 import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 
-import { loadBoards } from '../store/actions/board.actions'
+import { loadIndexBoards } from '../store/actions/board.actions'
+import { boardService } from '../services/board'
 import { showErrorMsg } from '../services/event-bus.service'
 import { useBoardCrud } from '../customHooks/useBoardCrud'
 import { BoardTable } from '../cmps/BoardTable'
-import { Icon } from '../cmps/Icon'
+import { BoardFilter } from '../cmps/BoardFilter'
 
-// "Manage your boards" page (/board): list, create, rename, delete and open boards
+// "Manage your boards" page (/board): list, filter, create, rename, delete and open boards
 export function BoardIndex() {
-    const boards = useSelector(storeState => storeState.boardModule.boards)
+    // This page's own list (not the sidebar's boards): only the boards that match filterBy
+    const boards = useSelector(storeState => storeState.boardModule.indexBoards)
     const isAddingBoard = useSelector(storeState => storeState.boardModule.isAddingBoard)
+    // The page owns its filter; BoardFilter changes it, and every change reloads the list
+    const [filterBy, setFilterBy] = useState(boardService.getDefaultFilter())
     const [isLoading, setIsLoading] = useState(true)
-    const [filterTxt, setFilterTxt] = useState('')
     const { onAddEmptyBoard, onUpdateBoard, onRemoveBoard } = useBoardCrud()
 
     useEffect(() => {
-        onLoadBoards()
-    }, [])
+        onLoadBoards(filterBy)
+    }, [filterBy])
 
-    async function onLoadBoards() {
+    // The board service filters (the backend, in remote mode)
+    async function onLoadBoards(filterBy) {
         try {
-            await loadBoards()
+            await loadIndexBoards(filterBy)
         } catch (err) {
             showErrorMsg('Cannot load boards')
         } finally {
@@ -42,8 +46,14 @@ export function BoardIndex() {
         onRemoveBoard(board._id)
     }
 
-    // Only the boards whose title has the search text (not case sensitive) - filtered here, the store keeps them all
-    const boardsToShow = boards.filter(board => board.title.toLowerCase().includes(filterTxt.trim().toLowerCase()))
+    const isFiltered = !!filterBy.txt || filterBy.isStarred
+
+    function getEmptyMsg() {
+        if (filterBy.isStarred && filterBy.txt) return `No starred boards match "${filterBy.txt}"`
+        if (filterBy.isStarred) return 'No starred boards yet - click a board\'s star to add it.'
+        if (filterBy.txt) return `No boards match "${filterBy.txt}"`
+        return 'No boards yet - create your first one.'
+    }
 
     return (
         <section className="board-index">
@@ -57,21 +67,13 @@ export function BoardIndex() {
                 </button>
             </header>
 
-            <label className="board-index-search">
-                <Icon name="search" />
-                <input
-                    type="search"
-                    placeholder="Search boards"
-                    value={filterTxt}
-                    onChange={ev => setFilterTxt(ev.target.value)}
-                />
-            </label>
+            <BoardFilter filterBy={filterBy} setFilterBy={setFilterBy} />
 
             {isLoading && !boards.length
                 ? <p className="board-index-msg">Loading boards...</p>
                 : <BoardTable
-                    boards={boardsToShow}
-                    emptyMsg={filterTxt ? `No boards match "${filterTxt}"` : 'No boards yet - create your first one.'}
+                    boards={boards}
+                    emptyMsg={getEmptyMsg()}
                     onRenameBoard={onRenameBoard}
                     onDeleteBoard={onDeleteBoard}
                     onToggleStar={onToggleStar} />
@@ -79,7 +81,8 @@ export function BoardIndex() {
 
             {!!boards.length && (
                 <p className="board-index-count">
-                    {boardsToShow.length === boards.length ? `${boards.length} boards` : `${boardsToShow.length} of ${boards.length} boards`}
+                    {boards.length === 1 ? '1 board' : `${boards.length} boards`}
+                    {isFiltered && (boards.length === 1 ? ' matches the filter' : ' match the filter')}
                 </p>
             )}
         </section>

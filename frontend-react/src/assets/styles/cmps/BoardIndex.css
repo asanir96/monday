@@ -43,44 +43,6 @@
         }
     }
 
-    /* Search box: an icon + input in one bordered box, blue border while typing */
-    .board-index-search {
-        display: flex;
-        align-items: center;
-        gap: var(--spacing-small);
-        width: min(100%, 18rem);
-        height: 36px;
-        margin-bottom: var(--spacing-medium);
-        padding-inline: var(--spacing-small);
-        border: 1px solid var(--ui-border-color);
-        border-radius: var(--border-radius-small);
-        color: var(--icon-color);
-        cursor: text;
-
-        &:hover {
-            border-color: var(--primary-text-color);
-        }
-
-        &:focus-within {
-            border-color: var(--primary-color);
-        }
-
-        .icon {
-            width: 18px;
-            height: 18px;
-        }
-
-        & input {
-            flex: 1;
-            min-width: 0;
-            border: none;
-            outline: none;
-            background: none;
-            font: inherit;
-            color: var(--primary-text-color);
-        }
-    }
-
     .board-index-msg {
         color: var(--secondary-text-color);
     }

@@ -1,8 +1,6 @@
 
 import { storageService } from '../async-storage.service'
 import { getEmptyBoard } from '.'
-import { makeId } from '../util.service'
-import { userService } from '../user'
 // import demoBoards from '../../assets/data/board.json'
 import demoBoards from '../../assets/data/demo-board.json'
 
@@ -14,13 +12,16 @@ export const boardService = {
     getById,
     save,
     remove,
-    addCarMsg
 }
 window.bs = boardService
 
 
-async function query() {
+// Same filter as the backend: title text (not case sensitive) and starred only
+async function query(filterBy = {}) {
     var boards = await storageService.query(STORAGE_KEY)
+    const txt = (filterBy.txt || '').trim().toLowerCase()
+    if (txt) boards = boards.filter(board => board.title.toLowerCase().includes(txt))
+    if (filterBy.isStarred) boards = boards.filter(board => board.isStarred)
     return boards
 }
 
@@ -41,25 +42,6 @@ async function save(board) {
         savedBoard = await storageService.post(STORAGE_KEY, board)
     }
     return savedBoard
-}
-
-async function updateBoard(){
-
-}
-
-async function addCarMsg(carId, txt) {
-    // Later, this is all done by the backend
-    const car = await getById(carId)
-
-    const msg = {
-        id: makeId(),
-        by: userService.getLoggedinUser(),
-        txt
-    }
-    car.msgs.push(msg)
-    await storageService.put(STORAGE_KEY, car)
-
-    return msg
 }
 
 function _createBoards() {

@@ -1,0 +1,86 @@
+/* The boards page's filter row (BoardIndex): a search box and a Starred toggle */
+.board-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-small);
+
+    margin-bottom: var(--spacing-medium);
+
+    /* Search box: an icon + input in one bordered box, blue border while typing */
+    .search {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-small);
+
+        width: min(100%, 18rem);
+        height: 36px;
+        padding-inline: var(--spacing-small);
+        border: 1px solid var(--ui-border-color);
+        border-radius: var(--border-radius-small);
+
+        color: var(--icon-color);
+        cursor: text;
+
+        &:hover {
+            border-color: var(--primary-text-color);
+        }
+
+        &:focus-within {
+            border-color: var(--primary-color);
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        & input {
+            flex: 1;
+
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: none;
+
+            font: inherit;
+            color: var(--primary-text-color);
+        }
+    }
+
+    /* Starred toggle: same height and border as the search box, blue while on */
+    .btn-starred {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        height: 36px;
+        margin: 0;
+        padding-inline: var(--spacing-small) var(--spacing-medium);
+        border: 1px solid var(--ui-border-color);
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: var(--primary-text-color);
+        font: inherit;
+
+        &:hover {
+            background-color: var(--ui-background-hover-color);
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            color: var(--icon-color);
+        }
+
+        &.active {
+            border-color: var(--primary-color);
+            background-color: var(--primary-selected-color);
+
+            .icon {
+                color: var(--warning-color);
+            }
+        }
+    }
+}
