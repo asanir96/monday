@@ -52,6 +52,12 @@ export function setTaskFilterBy(filterBy) {
     store.dispatch({ type: SET_TASK_FILTER_BY, filterBy })
 }
 
+// Keeps a task shown while the current search would hide it
+export function bringBackTask(taskId) {
+    const { shownTaskIds } = store.getState().boardModule.taskFilterBy
+    setTaskFilterBy({ shownTaskIds: [...shownTaskIds, taskId] })
+}
+
 export async function loadBoard(boardId) {
     try {
         const board = await boardService.getById(boardId)

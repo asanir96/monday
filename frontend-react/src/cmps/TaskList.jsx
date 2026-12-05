@@ -10,6 +10,7 @@ import { useSelector } from 'react-redux'
 import { Popover } from './Popover'
 import { updateBoardOptimistic, moveColumn } from '../store/actions/board.actions'
 import { useColumnDrag } from '../customHooks/useColumnDrag'
+import { useNewTaskMsg } from '../customHooks/useNewTaskMsg'
 import { LabelSummary } from './LabelSummary'
 import { NumbersSummary } from './NumbersSummary'
 
@@ -22,6 +23,7 @@ export function TaskList({ group, tasks = group.tasks }) {
     const board = useSelector(storedState => storedState.boardModule.board)
     const shownColumns = getShownColumns(columns)
     const { drag: columnDrag, onColumnPointerDown } = useColumnDrag(shownColumns, onMoveColumn)
+    const { showNewTaskMsg } = useNewTaskMsg()
 
     const callback = (entries, observer) => {
         entries.forEach((entry) => {
@@ -52,8 +54,10 @@ export function TaskList({ group, tasks = group.tasks }) {
         const title = newTaskTitle.trim()
         if (!title) return
         setNewTaskTitle('')
+        const task = boardService.getEmptyTask(title, board)
         try {
-            await addTask(group.id, boardService.getEmptyTask(title, board))
+            await addTask(group.id, task)
+            showNewTaskMsg(task)
         } catch (err) {
             console.log(err)
             showErrorMsg('Cannot add item')
