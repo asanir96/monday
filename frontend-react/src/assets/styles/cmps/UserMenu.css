@@ -11,7 +11,7 @@
     inset-inline-start: unset;
     inset-inline-end: 0;
     color: unset;
-    width: 440px;
+    /* width: 440px; */
     padding-inline: 0;
     padding-block: 0;
 
@@ -37,7 +37,6 @@
 
     .menu-content {
         display: grid;
-        grid-template-columns: 1fr 1fr;
 
         section {
             padding: 8px
@@ -54,7 +53,7 @@
 
         
 
-        button {
+        .menu-action {
             width: 100%;
             display: flex;
             align-items: center;
@@ -71,7 +70,7 @@
             transition: none;
         }
 
-        button:hover{
+        .menu-action:hover{
             background-color: var(--primary-background-hover-color);
             border-radius: var(--border-radius-small);
         }

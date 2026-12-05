@@ -1,7 +1,7 @@
 import { Icon } from "./Icon"
 import { useSelector } from "react-redux"
 import { NavLink } from "react-router-dom"
-
+import LoginIcon from '@mui/icons-material/Login';
 export function UserMenu({ onLogout }) {
     const user = useSelector(storedState => storedState.userModule.user)
 
@@ -12,31 +12,29 @@ export function UserMenu({ onLogout }) {
                 {user ? user.username : 'Guest'}
             </div>
 
-            {!user && <NavLink to={`/auth/login`}>
-                <Icon name="logout" section="userMenu"></Icon>
-                Login
-            </NavLink>}
         </header>
 
-        {user && <section className="menu-content">
+        <section className="menu-content">
 
             <section >
                 <h5>Account</h5>
                 <ul>
                     <li>
-                        <button onClick={onLogout}>
-                            <Icon name="logout" section="userMenu"></Icon>
-                            Logout
-                        </button>
+                        {user ?
+                            <button className="menu-action" onClick={onLogout}>
+                                <Icon name="logout" section="userMenu"></Icon>
+                                Logout
+                            </button> :
+                            <NavLink className="menu-action" to={`/auth/login`}>
+                                <LoginIcon className="icon"/>
+                                Login
+                            </NavLink>
+                        }
+
                     </li>
                 </ul>
             </section>
-
-            <section >
-                <h5>Explore</h5>
-            </section>
-
-        </section>}
+        </section>
 
     </div>
 }
