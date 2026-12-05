@@ -1,12 +1,13 @@
 import { useState } from 'react'
+import { useSelector } from 'react-redux'
 
 import { boardService } from '../services/board'
-import { addGroup, addTask } from '../store/actions/board.actions'
+import { addGroup, addTask, setTaskFilterBy } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { Icon } from './Icon'
 
 // The row under the view tabs: New task, Search, Person, Filter, Sort, Hide, Group by.
-// New task works; the rest is visual only for now - the functionality comes near the end of the project.
+// New task and Search work; the rest is visual only for now - the functionality comes near the end of the project.
 const FILTER_ITEMS = [
     { icon: 'person', title: 'Person' },
     { icon: 'filter', title: 'Filter' },
@@ -18,6 +19,8 @@ const FILTER_ITEMS = [
 export function BoardToolbar({ board }) {
     // Focused search grows wider and shows its settings button (monday-design-values-4.json -> boardToolbarSearch)
     const [isSearchFocused, setIsSearchFocused] = useState(false)
+    // Search: the open board's task filter (GroupList shows only the tasks that match)
+    const taskFilterBy = useSelector(storeState => storeState.boardModule.taskFilterBy)
 
     // Focus moving to the settings button stays "inside" the search, so it doesn't collapse
     function onSearchBlur(ev) {
@@ -48,12 +51,19 @@ export function BoardToolbar({ board }) {
             </div>
 
             <label
-                className={`toolbar-search${isSearchFocused ? ' is-focused' : ''}`}
+                // Stays wide while it has text, so an active search is never hidden
+                className={`toolbar-search${(isSearchFocused || taskFilterBy.txt) ? ' is-focused' : ''}`}
                 onFocus={() => setIsSearchFocused(true)}
                 onBlur={onSearchBlur}
             >
                 <span className="glyph glyph-search" aria-hidden="true" />
-                <input type="search" placeholder={isSearchFocused ? 'Search this board' : 'Search'} aria-label="Search this board" />
+                <input
+                    type="search"
+                    placeholder={isSearchFocused ? 'Search this board' : 'Search'}
+                    aria-label="Search this board"
+                    value={taskFilterBy.txt}
+                    onChange={ev => setTaskFilterBy({ txt: ev.target.value })}
+                />
                 {isSearchFocused && (
                     <span className="search-settings">
                         <button type="button" className="btn-search-settings" title="Search options">

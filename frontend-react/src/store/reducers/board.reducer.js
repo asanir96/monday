@@ -1,4 +1,4 @@
-import { boardService } from '../../services/board'
+import { boardService, getDefaultTaskFilter } from '../../services/board'
 
 export const SET_BOARDS = 'SET_BOARDS'
 export const SET_BOARD = 'SET_BOARD'
@@ -13,6 +13,7 @@ export const SET_CURR_UPLOADING_FILES = 'SET_CURR_UPLOADING_FILES'
 export const SET_INDEX_BOARDS = 'SET_INDEX_BOARDS'
 export const SET_BOARDS_FILTER_BY = 'SET_BOARDS_FILTER_BY'
 export const SET_INDEX_FILTER_BY = 'SET_INDEX_FILTER_BY'
+export const SET_TASK_FILTER_BY = 'SET_TASK_FILTER_BY'
 
 // Two board lists, each with its own filter. Both filters go to the same backend query (GET /api/board),
 // so filtering one list never changes the other
@@ -23,7 +24,9 @@ const initialState = {
     // The boards page's list (BoardIndex), and its filter
     indexBoards: [],
     indexFilterBy: boardService.getDefaultFilter(),
+    // The open board, and the filter for its tasks (filtered in the frontend - see GroupList)
     board: null,
+    taskFilterBy: getDefaultTaskFilter(),
     isAddingBoard: false,
     sidebarView: 'workspace',
     fileUploadProgress: null,
@@ -53,6 +56,9 @@ export function boardReducer(state = initialState, action) {
             break
         case SET_INDEX_FILTER_BY:
             newState = { ...state, indexFilterBy: { ...state.indexFilterBy, ...action.filterBy } }
+            break
+        case SET_TASK_FILTER_BY:
+            newState = { ...state, taskFilterBy: { ...state.taskFilterBy, ...action.filterBy } }
             break
         case SET_BOARDS:
             newState = { ...state, boards: action.boards }

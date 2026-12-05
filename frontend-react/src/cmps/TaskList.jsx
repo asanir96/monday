@@ -13,7 +13,8 @@ import { useColumnDrag } from '../customHooks/useColumnDrag'
 import { LabelSummary } from './LabelSummary'
 import { NumbersSummary } from './NumbersSummary'
 
-export function TaskList({ group }) {
+// tasks: the rows to show - the board's search may hide some of group.tasks (GroupPreview's tasksToShow)
+export function TaskList({ group, tasks = group.tasks, isDragDisabled = false }) {
     const [newTaskTitle, setNewTaskTitle] = useState('')
     const [cmpIdxMenuOpen, setCmpIdxMenuOpen] = useState(null)
     const [isAddColDialogOpen, setIsAddColDialogOpen] = useState(null)
@@ -152,12 +153,13 @@ export function TaskList({ group }) {
                 <Droppable droppableId={group.id} type="TASK">
                     {provided => (
                         <tbody ref={provided.innerRef} {...provided.droppableProps}>
-                            {group.tasks.map((task, idx) => (
+                            {tasks.map((task, idx) => (
                                 <TaskPreview
                                     key={task.id}
                                     task={task}
                                     idx={idx}
-                                    groupId={group.id} />
+                                    groupId={group.id}
+                                    isDragDisabled={isDragDisabled} />
                             ))}
                             {provided.placeholder}
 
@@ -194,7 +196,7 @@ export function TaskList({ group }) {
                             return <td key={column.id} className={`cell cell-${type}`}>
                                 <DynamicColumnSummary
                                     type={type}
-                                    tasks={group.tasks}
+                                    tasks={tasks}
                                     columnId={column.id}
                                     priorityOptions={priorityOptions}
                                     statusOptions={statusOptions}

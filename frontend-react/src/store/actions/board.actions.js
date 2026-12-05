@@ -11,7 +11,8 @@ import {
     SET_SIDEBAR_VIEW,
     SET_INDEX_BOARDS,
     SET_BOARDS_FILTER_BY,
-    SET_INDEX_FILTER_BY
+    SET_INDEX_FILTER_BY,
+    SET_TASK_FILTER_BY
 } from '../reducers/board.reducer'
 
 // The sidebar's list (boardModule.boards), filtered by boardsFilterBy
@@ -44,6 +45,11 @@ export function setBoardsFilterBy(filterBy) {
 
 export function setIndexFilterBy(filterBy) {
     store.dispatch({ type: SET_INDEX_FILTER_BY, filterBy })
+}
+
+// The open board's task filter - nothing to load, GroupList filters the board that's already in the store
+export function setTaskFilterBy(filterBy) {
+    store.dispatch({ type: SET_TASK_FILTER_BY, filterBy })
 }
 
 export async function loadBoard(boardId) {

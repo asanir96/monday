@@ -125,6 +125,19 @@ export function getShownColumns(columns) {
     return columns.filter(column => SHOWN_COLUMN_TYPES.includes(column.type))
 }
 
+// The open board's task filter (the toolbar's search) - filtered here in the frontend, the board is already loaded
+export function getDefaultTaskFilter() {
+    return { txt: '' }
+}
+
+// The tasks to show for a filter: title contains the search text, not case sensitive.
+// Only for showing - never save its result, the hidden tasks would be lost
+export function filterTasks(tasks, taskFilterBy) {
+    const txt = taskFilterBy.txt.trim().toLowerCase()
+    if (!txt) return tasks
+    return tasks.filter(task => task.title.toLowerCase().includes(txt))
+}
+
 export function getEmptyGroup() {
     return {
         id: 'g' + makeId(),
