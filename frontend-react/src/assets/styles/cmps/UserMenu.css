@@ -1,9 +1,9 @@
 .popover-wrapper:has(.user-menu-dialog) {
     color: unset;
 
-    img{
+    img {
         width: 32px;
-        height:32px;
+        height: 32px;
     }
 }
 
@@ -16,15 +16,19 @@
     padding-block: 0;
 
     .menu-header {
+        padding-inline-start: 1.80em;
         padding-block: 0.85714285714em;
         font-size: 0.875rem;
         display: flex;
         flex-direction: row;
         align-items: center;
         gap: 0.85714285714em;
-        height:56px;
+        height: 56px;
+
         .icon,
         .icon>* {
+            width: 22px;
+            height: 22px;
             color: unset
         }
 
@@ -35,9 +39,41 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
 
+        section {
+            padding: 8px
+        }
+
+        h5 {
+            padding-inline-start: 16px;
+            font-size: var(--font-size-general-label);
+            color: var(--secondary-text-color);
+            margin-block: var(--spacing-small);
+            font-weight: 400;
+
+        }
+
+        
+
         button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap:var(--spacing-small);
+            font-size: 14px;
+            .icon{
+                width: 16px;
+                height:16px;
+                color:#676879;
+            }
             margin: 0;
-            padding: 0;
+            padding-block: var(--spacing-xs);
+            padding-inline-start: 16px;
+            transition: none;
+        }
+
+        button:hover{
+            background-color: var(--primary-background-hover-color);
+            border-radius: var(--border-radius-small);
         }
 
     }

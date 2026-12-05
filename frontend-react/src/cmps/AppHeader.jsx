@@ -94,27 +94,22 @@ export function AppHeader({ onToggleSidebar }) {
                 {/* No logged-in user yet (userModule is commented out) */}
 
 
-                {user ?
-                    <Popover
-                        className='user-menu-dialog'
-                        isOpen={isUserMenuOpen}
-                        onClose={onClose}
-                        trigger={
-                            <button className="btn-header-icon optional"
-                                title={`${user ? user.username : 'user'}'s profile`}
-                                onClick={onOpenUserMenu}>
-                                <MondayImg name="userAvatar" section="appHeader" className="user-avatar-icon"/>
-                            </button>
-                        }>
 
-                        <UserMenu onLogout={onLogout} />
-                    </Popover>
-                    :
-                    <button className="btn-header-icon optional" title="Guest">
-                        <MondayImg name="userAvatar" section="appHeader" className="user-avatar-icon" />
-                    </button>
+                <Popover
+                    className='user-menu-dialog'
+                    isOpen={isUserMenuOpen}
+                    onClose={onClose}
+                    trigger={
+                        <button className="btn-header-icon optional"
+                            title={user ? `${user.username}'s profile` : 'Guest'}
+                            onClick={onOpenUserMenu}>
+                            <MondayImg name="userAvatar" section="appHeader" className="user-avatar-icon" />
+                        </button>
+                    }>
 
-                }
+                    <UserMenu onLogout={onLogout} />
+                </Popover>
+
             </nav>
         </header>
     )
