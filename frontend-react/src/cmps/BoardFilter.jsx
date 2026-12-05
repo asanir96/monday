@@ -4,8 +4,9 @@ import { debounce } from '../services/util.service'
 import { useEffectUpdate } from '../customHooks/useEffectUpdate'
 import { Icon } from './Icon'
 
-// The boards page's filter: a search box and a Starred toggle.
-// BoardIndex holds filterBy; this edits a copy (filterToEdit) and sends it up a moment after the last change,
+// A board list's filter: a search box and a Starred toggle. Reusable - each list passes its own filter from the store
+// (BoardIndex: indexFilterBy + setIndexFilterBy), so the same component can filter the sidebar too.
+// It edits a copy (filterToEdit) and sends it up a moment after the last change,
 // so typing a word sends one request instead of one per letter
 export function BoardFilter({ filterBy, setFilterBy }) {
     const [filterToEdit, setFilterToEdit] = useState(structuredClone(filterBy))
