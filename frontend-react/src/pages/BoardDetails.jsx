@@ -2,7 +2,8 @@ import { useEffect } from 'react'
 import { Outlet, useNavigate, useParams } from 'react-router'
 import { useSelector } from 'react-redux'
 
-import { loadBoard } from '../store/actions/board.actions'
+import { loadBoard, setTaskFilterBy } from '../store/actions/board.actions'
+import { getDefaultTaskFilter } from '../services/board'
 import { showErrorMsg } from '../services/event-bus.service'
 import { BoardHeader } from '../cmps/BoardHeader'
 import { GroupList } from '../cmps/GroupList'
@@ -16,6 +17,8 @@ export function BoardDetails() {
         // Set when the user leaves this board before its load finished - a late failure is then ignored
         let isLeft = false
 
+        // A search belongs to one board - opening another board starts without it
+        setTaskFilterBy(getDefaultTaskFilter())
         onLoadBoard()
 
         async function onLoadBoard() {

@@ -16,6 +16,17 @@ export function getInitials(fullname = '') {
 
 // Returns a copy of the array with one item moved: moveItem(['a', 'b', 'c'], 0, 2) -> ['b', 'c', 'a']
 // Used by the drag and drop (groups, tasks - and later columns)
+// 'YYYY-MM-DD' -> 'Nov 10' (adds the year when it isn't this year)
+export function formatDate(dateStr) {
+    if (!dateStr) return ''
+    const [year, month, day] = dateStr.split('-').map(Number)
+    // Built from parts, so the date isn't shifted by the time zone
+    const date = new Date(year, month - 1, day)
+    const options = { month: 'short', day: 'numeric' }
+    if (year !== new Date().getFullYear()) options.year = 'numeric'
+    return date.toLocaleDateString('en-US', options)
+}
+
 export function moveItem(items, fromIdx, toIdx) {
     const movedItems = [...items]
     const [item] = movedItems.splice(fromIdx, 1)

@@ -9,11 +9,14 @@ import {
     UPDATE_BOARD,
     SET_IS_ADDING_BOARD,
     SET_SIDEBAR_VIEW,
-    SET_INDEX_BOARDS
+    SET_INDEX_BOARDS,
+    SET_BOARDS_FILTER_BY,
+    SET_INDEX_FILTER_BY,
+    SET_TASK_FILTER_BY
 } from '../reducers/board.reducer'
 
-// Every board, for the sidebar (boardModule.boards)
-export async function loadBoards(filterBy) {
+// The sidebar's list (boardModule.boards), filtered by boardsFilterBy
+export async function loadBoards(filterBy = store.getState().boardModule.boardsFilterBy) {
     try {
         const boards = await boardService.query(filterBy)
         store.dispatch(getCmdSetBoards(boards))
@@ -23,9 +26,9 @@ export async function loadBoards(filterBy) {
     }
 }
 
-// The boards page's list (boardModule.indexBoards): the boards that match its filter.
+// The boards page's list (boardModule.indexBoards), filtered by indexFilterBy.
 // filterBy: { txt, isStarred } - the board service sends it to the backend, which does the filtering
-export async function loadIndexBoards(filterBy) {
+export async function loadIndexBoards(filterBy = store.getState().boardModule.indexFilterBy) {
     try {
         const indexBoards = await boardService.query(filterBy)
         store.dispatch(getCmdSetIndexBoards(indexBoards))
@@ -33,6 +36,26 @@ export async function loadIndexBoards(filterBy) {
         console.log('Cannot load boards', err)
         throw err
     }
+}
+
+// Only store the filter; the component that shows the list reloads it when its filter changes
+export function setBoardsFilterBy(filterBy) {
+    store.dispatch({ type: SET_BOARDS_FILTER_BY, filterBy })
+}
+
+export function setIndexFilterBy(filterBy) {
+    store.dispatch({ type: SET_INDEX_FILTER_BY, filterBy })
+}
+
+// The open board's task filter - nothing to load, GroupList filters the board that's already in the store
+export function setTaskFilterBy(filterBy) {
+    store.dispatch({ type: SET_TASK_FILTER_BY, filterBy })
+}
+
+// Keeps a task shown while the current search would hide it
+export function bringBackTask(taskId) {
+    const { shownTaskIds } = store.getState().boardModule.taskFilterBy
+    setTaskFilterBy({ shownTaskIds: [...shownTaskIds, taskId] })
 }
 
 export async function loadBoard(boardId) {

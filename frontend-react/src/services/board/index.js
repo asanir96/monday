@@ -1,6 +1,6 @@
 const { DEV, VITE_LOCAL } = import.meta.env
 
-import { getRandomIntInclusive, makeId } from '../util.service'
+import { formatDate, getRandomIntInclusive, makeId } from '../util.service'
 import { boardService as local } from './board.service.local'
 import { boardService as remote } from './board.service.remote'
 
@@ -123,6 +123,43 @@ export function getNumbersSum(tasks, columnId) {
 // The board's columns that the table shows, in their order - the column drag and drop counts its places in this list
 export function getShownColumns(columns) {
     return columns.filter(column => SHOWN_COLUMN_TYPES.includes(column.type))
+}
+
+// The open board's task filter (the toolbar's search) - filtered here in the frontend, the board is already loaded.
+// shownTaskIds: tasks shown even when they don't match ("Bring it back" on a task added while searching)
+export function getDefaultTaskFilter() {
+    return { txt: '', shownTaskIds: [] }
+}
+
+// Only for showing - never save its result, the hidden tasks would be lost
+export function filterTasks(tasks, taskFilterBy, board) {
+    return tasks.filter(task => isTaskShown(task, taskFilterBy, board))
+}
+
+// Like monday: the search text is looked for in the title and in what every cell shows, not case sensitive
+export function isTaskShown(task, taskFilterBy, board) {
+    const txt = taskFilterBy.txt.trim().toLowerCase()
+    if (!txt || taskFilterBy.shownTaskIds.includes(task.id)) return true
+    return _getTaskTexts(task, board).some(taskTxt => taskTxt.toLowerCase().includes(txt))
+}
+
+function _getTaskTexts(task, board) {
+    const cellTexts = getShownColumns(board.columns)
+        .flatMap(column => _getCellTexts(column.type, task.values[column.id], board))
+    return [task.title, ...cellTexts]
+}
+
+function _getCellTexts(type, value, board) {
+    if (value === undefined || value === null || value === '') return []
+    switch (type) {
+        case 'status': return [getStatusOption(value).title]
+        case 'priority': return [priorityOptions.find(option => option.id === value)?.title || '']
+        case 'labels': return [board.labels.find(label => label.id === value)?.title || '']
+        case 'date': return [formatDate(value)]
+        case 'members': return board.members.filter(member => value.includes(member._id)).map(member => member.fullname)
+        case 'files': return value.map(file => file.name)
+        default: return [String(value)] // text, number
+    }
 }
 
 export function getEmptyGroup() {

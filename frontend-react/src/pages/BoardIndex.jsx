@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 
-import { loadIndexBoards } from '../store/actions/board.actions'
-import { boardService } from '../services/board'
+import { loadIndexBoards, setIndexFilterBy } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { useBoardCrud } from '../customHooks/useBoardCrud'
 import { BoardTable } from '../cmps/BoardTable'
@@ -13,8 +12,9 @@ export function BoardIndex() {
     // This page's own list (not the sidebar's boards): only the boards that match filterBy
     const boards = useSelector(storeState => storeState.boardModule.indexBoards)
     const isAddingBoard = useSelector(storeState => storeState.boardModule.isAddingBoard)
-    // The page owns its filter; BoardFilter changes it, and every change reloads the list
-    const [filterBy, setFilterBy] = useState(boardService.getDefaultFilter())
+    // This page's filter lives in the store (indexFilterBy), so it's still there after leaving the page and coming back.
+    // BoardFilter changes it, and every change reloads the list
+    const filterBy = useSelector(storeState => storeState.boardModule.indexFilterBy)
     const [isLoading, setIsLoading] = useState(true)
     const { onAddEmptyBoard, onUpdateBoard, onRemoveBoard } = useBoardCrud()
 
@@ -67,7 +67,7 @@ export function BoardIndex() {
                 </button>
             </header>
 
-            <BoardFilter filterBy={filterBy} setFilterBy={setFilterBy} />
+            <BoardFilter filterBy={filterBy} setFilterBy={setIndexFilterBy} />
 
             {isLoading && !boards.length
                 ? <p className="board-index-msg">Loading boards...</p>
