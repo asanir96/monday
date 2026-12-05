@@ -162,9 +162,9 @@ function filterBoardsByView(boards, view) {
     }
     return filteredBoards
 }
+// The boards page filter (BoardIndex) - query() in both services takes it
 function getDefaultFilter() {
-    return {
-    }
+    return { txt: '', isStarred: false }
 }
 
 function removeColumnFromBoard(board, colId) {
