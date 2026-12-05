@@ -13,7 +13,9 @@ import { statusOptions, priorityOptions, getShownColumns } from '../services/boa
 import { NumbersSummary } from './NumbersSummary'
 
 // idx: the group's place in the board - the drag and drop needs it
-export function GroupPreview({ group, idx }) {
+// tasksToShow: the tasks that match the board's search (all of them when there's none). Only for showing -
+// everything that saves uses group, so the hidden tasks stay in it
+export function GroupPreview({ group, idx, tasksToShow = group.tasks }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [isGroupExpanded, setIsGroupExpanded] = useState(true)
     const taskCount = group.tasks.length
@@ -73,7 +75,7 @@ export function GroupPreview({ group, idx }) {
                         setIsGroupExpanded={setIsGroupExpanded} />}
 
                     {isGroupExpanded ?
-                        <TaskList group={group} /> :
+                        <TaskList group={group} tasks={tasksToShow} /> :
 
                         <table className="task-list collapsed">
                             {/* The same columns as an open group's table (TaskList), so they line up and the row runs on to the right edge */}
@@ -107,7 +109,7 @@ export function GroupPreview({ group, idx }) {
                                             <div className='column-title'>{column.title}</div>
                                             <DynamicColumnSummary
                                                 type={type}
-                                                tasks={group.tasks}
+                                                tasks={tasksToShow}
                                                 columnId={column.id}
                                                 priorityOptions={priorityOptions}
                                                 statusOptions={statusOptions}

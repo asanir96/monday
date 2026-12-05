@@ -11,10 +11,7 @@ export function UserMsg() {
 	useEffect(() => {
 		const unsubscribe = eventBus.on('show-msg', msg => {
 			setMsg(msg)
-			if (timeoutIdRef.current) {
-				timeoutIdRef.current = null
-				clearTimeout(timeoutIdRef.current)
-			}
+			clearTimeout(timeoutIdRef.current)
 			timeoutIdRef.current = setTimeout(closeMsg, 3000)
 		})
 
@@ -32,6 +29,12 @@ export function UserMsg() {
 		setMsg(null)
 	}
 
+	// msg.btn (optional): { txt, onClick } - an action in the message, e.g. "Bring it back"
+	function onMsgBtnClick() {
+		msg.btn.onClick()
+		closeMsg()
+	}
+
     function msgClass() {
         return msg ? 'visible' : ''
     }
@@ -39,6 +42,7 @@ export function UserMsg() {
 		<section className={`user-msg ${msg?.type} ${msgClass()}`}>
 			<button onClick={closeMsg}>x</button>
 			{msg?.txt}
+			{msg?.btn && <button className="btn-msg-action" onClick={onMsgBtnClick}>{msg.btn.txt}</button>}
 		</section>
 	)
 }

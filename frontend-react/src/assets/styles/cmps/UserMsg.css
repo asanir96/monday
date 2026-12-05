@@ -36,6 +36,16 @@
         border: 0;
         border-radius: 50%;
         color: var(--gray4);
+
+        &.btn-msg-action {
+            margin-inline-start: 1em;
+            padding: .2em .8em;
+            border: 1px solid var(--gray1);
+            border-radius: 4px;
+            background-color: transparent;
+
+            color: var(--gray1);
+        }
     }
 
 }

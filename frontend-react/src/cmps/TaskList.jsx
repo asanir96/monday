@@ -10,10 +10,12 @@ import { useSelector } from 'react-redux'
 import { Popover } from './Popover'
 import { updateBoardOptimistic, moveColumn } from '../store/actions/board.actions'
 import { useColumnDrag } from '../customHooks/useColumnDrag'
+import { useNewTaskMsg } from '../customHooks/useNewTaskMsg'
 import { LabelSummary } from './LabelSummary'
 import { NumbersSummary } from './NumbersSummary'
 
-export function TaskList({ group }) {
+// tasks: the rows to show - the board's search may hide some of group.tasks (GroupPreview's tasksToShow)
+export function TaskList({ group, tasks = group.tasks }) {
     const [newTaskTitle, setNewTaskTitle] = useState('')
     const [cmpIdxMenuOpen, setCmpIdxMenuOpen] = useState(null)
     const [isAddColDialogOpen, setIsAddColDialogOpen] = useState(null)
@@ -21,6 +23,7 @@ export function TaskList({ group }) {
     const board = useSelector(storedState => storedState.boardModule.board)
     const shownColumns = getShownColumns(columns)
     const { drag: columnDrag, onColumnPointerDown } = useColumnDrag(shownColumns, onMoveColumn)
+    const { showNewTaskMsg } = useNewTaskMsg()
 
     const callback = (entries, observer) => {
         entries.forEach((entry) => {
@@ -51,8 +54,10 @@ export function TaskList({ group }) {
         const title = newTaskTitle.trim()
         if (!title) return
         setNewTaskTitle('')
+        const task = boardService.getEmptyTask(title, board)
         try {
-            await addTask(group.id, boardService.getEmptyTask(title, board))
+            await addTask(group.id, task)
+            showNewTaskMsg(task)
         } catch (err) {
             console.log(err)
             showErrorMsg('Cannot add item')
@@ -152,7 +157,7 @@ export function TaskList({ group }) {
                 <Droppable droppableId={group.id} type="TASK">
                     {provided => (
                         <tbody ref={provided.innerRef} {...provided.droppableProps}>
-                            {group.tasks.map((task, idx) => (
+                            {tasks.map((task, idx) => (
                                 <TaskPreview
                                     key={task.id}
                                     task={task}
@@ -194,7 +199,7 @@ export function TaskList({ group }) {
                             return <td key={column.id} className={`cell cell-${type}`}>
                                 <DynamicColumnSummary
                                     type={type}
-                                    tasks={group.tasks}
+                                    tasks={tasks}
                                     columnId={column.id}
                                     priorityOptions={priorityOptions}
                                     statusOptions={statusOptions}
