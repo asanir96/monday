@@ -14,7 +14,7 @@ import { LabelSummary } from './LabelSummary'
 import { NumbersSummary } from './NumbersSummary'
 
 // tasks: the rows to show - the board's search may hide some of group.tasks (GroupPreview's tasksToShow)
-export function TaskList({ group, tasks = group.tasks, isDragDisabled = false }) {
+export function TaskList({ group, tasks = group.tasks }) {
     const [newTaskTitle, setNewTaskTitle] = useState('')
     const [cmpIdxMenuOpen, setCmpIdxMenuOpen] = useState(null)
     const [isAddColDialogOpen, setIsAddColDialogOpen] = useState(null)
@@ -158,8 +158,7 @@ export function TaskList({ group, tasks = group.tasks, isDragDisabled = false })
                                     key={task.id}
                                     task={task}
                                     idx={idx}
-                                    groupId={group.id}
-                                    isDragDisabled={isDragDisabled} />
+                                    groupId={group.id} />
                             ))}
                             {provided.placeholder}
 

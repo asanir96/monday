@@ -18,8 +18,7 @@ import { TaskMembers } from './TaskMembers'
 import { TaskText } from './TaskText'
 // One task row. Title is editable, status, priority + due date have pickers; owner is display-only for now (picker comes later)
 // idx: the task's place in its group - the drag and drop needs it
-// isDragDisabled: true while the board is searched (see GroupList)
-export function TaskPreview({ task, idx, groupId, isDragDisabled = false }) {
+export function TaskPreview({ task, idx, groupId }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const columns = useSelector(storedState => storedState.boardModule.board.columns)
     const board = useSelector(storedState => storedState.boardModule.board)
@@ -52,7 +51,7 @@ export function TaskPreview({ task, idx, groupId, isDragDisabled = false }) {
     }
 
     return (
-        <Draggable draggableId={task.id} index={idx} isDragDisabled={isDragDisabled}>
+        <Draggable draggableId={task.id} index={idx}>
             {(provided, snapshot) => (
 
                 <tr

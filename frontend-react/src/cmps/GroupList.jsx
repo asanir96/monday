@@ -9,17 +9,17 @@ import { GroupPreview } from './GroupPreview'
 
 export function GroupList({ board }) {
     const groups = board.groups || []
-    const { onDragEnd } = useBoardDnd()
 
     // The toolbar's search. Filtering only changes what's shown: each group is passed as it is (renaming or
     // deleting it saves the real group), with the tasks to show next to it.
-    // While searching, groups with no matching task are hidden and dragging is off - a drag sends places in
-    // the shown lists, which aren't the places in the board when some tasks or groups are hidden
+    // While searching, groups with no matching task are hidden. Dragging still works, like in monday:
+    // useBoardDnd turns the places in the shown lists into the board's places
     const taskFilterBy = useSelector(storeState => storeState.boardModule.taskFilterBy)
     const isFiltering = !!taskFilterBy.txt.trim()
     const groupsToShow = groups
         .map(group => ({ group, tasksToShow: filterTasks(group.tasks, taskFilterBy) }))
         .filter(({ tasksToShow }) => !isFiltering || tasksToShow.length)
+    const { onDragEnd } = useBoardDnd(groupsToShow)
 
     async function onAddGroup() {
         try {
@@ -41,8 +41,7 @@ export function GroupList({ board }) {
                                     key={group.id}
                                     group={group}
                                     tasksToShow={tasksToShow}
-                                    idx={idx}
-                                    isDragDisabled={isFiltering} />
+                                    idx={idx} />
                             ))}
                             {provided.placeholder}
                         </div>

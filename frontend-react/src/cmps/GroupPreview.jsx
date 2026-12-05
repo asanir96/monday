@@ -15,8 +15,7 @@ import { NumbersSummary } from './NumbersSummary'
 // idx: the group's place in the board - the drag and drop needs it
 // tasksToShow: the tasks that match the board's search (all of them when there's none). Only for showing -
 // everything that saves uses group, so the hidden tasks stay in it
-// isDragDisabled: true while searching (GroupList explains why)
-export function GroupPreview({ group, idx, tasksToShow = group.tasks, isDragDisabled = false }) {
+export function GroupPreview({ group, idx, tasksToShow = group.tasks }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [isGroupExpanded, setIsGroupExpanded] = useState(true)
     const taskCount = group.tasks.length
@@ -42,7 +41,7 @@ export function GroupPreview({ group, idx, tasksToShow = group.tasks, isDragDisa
     }
 
     return (
-        <Draggable draggableId={group.id} index={idx} isDragDisabled={isDragDisabled}>
+        <Draggable draggableId={group.id} index={idx}>
             {(provided, snapshot) => (
                 <section
                     className={`group-preview${snapshot.isDragging ? ' is-dragging' : ''}`}
@@ -76,7 +75,7 @@ export function GroupPreview({ group, idx, tasksToShow = group.tasks, isDragDisa
                         setIsGroupExpanded={setIsGroupExpanded} />}
 
                     {isGroupExpanded ?
-                        <TaskList group={group} tasks={tasksToShow} isDragDisabled={isDragDisabled} /> :
+                        <TaskList group={group} tasks={tasksToShow} /> :
 
                         <table className="task-list collapsed">
                             {/* The same columns as an open group's table (TaskList), so they line up and the row runs on to the right edge */}
