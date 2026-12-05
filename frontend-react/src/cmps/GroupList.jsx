@@ -17,7 +17,7 @@ export function GroupList({ board }) {
     const taskFilterBy = useSelector(storeState => storeState.boardModule.taskFilterBy)
     const isFiltering = !!taskFilterBy.txt.trim()
     const groupsToShow = groups
-        .map(group => ({ group, tasksToShow: filterTasks(group.tasks, taskFilterBy) }))
+        .map(group => ({ group, tasksToShow: filterTasks(group.tasks, taskFilterBy, board) }))
         .filter(({ tasksToShow }) => !isFiltering || tasksToShow.length)
     const { onDragEnd } = useBoardDnd(groupsToShow)
 

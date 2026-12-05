@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { Popover } from './Popover'
+import { formatDate } from '../services/util.service'
 
 // The task due date cell: shows the date ("Nov 10"), opens a date input under it.
 // value is 'YYYY-MM-DD' or ''. Presentational - the parent decides what to do with the pick:
@@ -71,15 +72,4 @@ export function DatePicker({ value, onChange }) {
 // Typing the year digit by digit gives '0002', '0020'... - only a 4-digit year is a real date
 function isFullDate(dateStr) {
     return !!dateStr && +dateStr.split('-')[0] >= 1000
-}
-
-// 'YYYY-MM-DD' -> 'Nov 10' (adds the year when it isn't this year)
-function formatDate(dateStr) {
-    if (!dateStr) return ''
-    const [year, month, day] = dateStr.split('-').map(Number)
-    // Built from parts, so the date isn't shifted by the time zone
-    const date = new Date(year, month - 1, day)
-    const options = { month: 'short', day: 'numeric' }
-    if (year !== new Date().getFullYear()) options.year = 'numeric'
-    return date.toLocaleDateString('en-US', options)
 }
