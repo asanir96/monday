@@ -1,13 +1,15 @@
 import { Outlet, useNavigate } from 'react-router'
 import { NavLink, useMatch } from 'react-router-dom'
+import CircularProgress from '@mui/material/CircularProgress';
 
 import { useState, useEffect } from 'react'
-
+import { TextField } from '@mui/material'
 import { userService } from '../services/user'
 import { login, signup } from '../store/actions/user.actions'
 import { ImgUploader } from '../cmps/ImgUploader'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { MondayImg } from '../cmps/MondayImg'
+import { Formik, useFormik } from 'formik';
 
 export function LoginSignup() {
     const isSignup = !!useMatch('/auth/signup')
@@ -38,19 +40,16 @@ export function Login() {
         setUsers(users)
     }
 
-    async function onLogin(ev = null) {
+    async function onLogin(credentials, ev) {
         if (ev) ev.preventDefault()
-
-        if (!credentials.username) return
         try {
             await login(credentials)
             navigate('/board')
             showSuccessMsg('Successfully logged in')
-
         } catch (err) {
-            console.log(err)
-            showErrorMsg('Could not login')
+            throw err
         }
+
     }
 
     function handleChange(ev) {
@@ -59,19 +58,91 @@ export function Login() {
         setCredentials({ ...credentials, [field]: value })
     }
 
+
+
     return (
 
         <div className='login-page-content'>
             <h1>Login to your account</h1>
-            <form className="login-form" onSubmit={onLogin}>
-                <label htmlFor="username">Enter your username</label>
-                <input
-                    type="text"
-                    name="username"
-                    value={credentials.username}
-                    onChange={handleChange}
-                />
 
+            <Formik
+                initialValues={{ username: '', password: '' }}
+                validate={values => {
+                    const errors = {};
+                    if (!values.username) {
+                        errors.username = 'Required';
+                    }
+
+                    if (!values.password) {
+                        errors.password = 'Required';
+                    }
+                    return errors;
+                }}
+
+                onSubmit={async (values, { setSubmitting, setErrors }) => {
+                    try {
+                        await onLogin(values)
+                    } catch (err) {
+                        setErrors({
+                            username: 'Incorrect username or password',
+                            password: 'Incorrect username or password'
+                        })
+                    } finally {
+                        setSubmitting(false)
+
+                    }
+                }}
+            >
+                {({
+                    values,
+                    errors,
+                    touched,
+                    handleChange,
+                    handleBlur,
+                    handleSubmit,
+                    isSubmitting,
+                    /* and other goodies */
+                }) => (
+                    <form className='login-form' onSubmit={handleSubmit}>
+                        <label htmlFor="username">Enter your username</label>
+                        <TextField
+                            name="username"
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            error={errors.username && touched.username && errors.username}
+                            id="username"
+                            value={values.username}
+                            helperText={errors.username && touched.username && errors.username}
+                        />
+                        <label htmlFor="username">Enter your password</label>
+
+                        <TextField
+                            type="password"
+                            name="password"
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            error={errors.password && touched.password && errors.password}
+                            id="password"
+                            value={values.password}
+                            helperText={errors.password && touched.password && errors.password}
+
+                        />
+
+                        <button className={`login-form-cta-btn${isSubmitting ? ' submitting' : ''}`} type="submit" disabled={isSubmitting}>
+                            {isSubmitting && <CircularProgress size="30px" aria-label="Loading…" color="white"/>}
+                            Login
+                        </button>
+                    </form>
+                )}
+            </Formik>
+            {/* <form className="login-form" onSubmit={onLogin}>
+                <label htmlFor="username">Enter your username</label>
+
+                <TextField
+                    error
+                    id="username"
+                    defaultValue=""
+                />
                 <label htmlFor="username">Enter your password</label>
                 <input
                     type="password"
@@ -79,15 +150,8 @@ export function Login() {
                     value={credentials.password}
                     onChange={handleChange}
                 />
-                {/* <select
-                name="username"
-                value={credentials.username}
-                onChange={handleChange}>
-                <option value="">Select User</option>
-                {users.map(user => <option key={user._id} value={user.username}>{user.fullname}</option>)}
-            </select> */}
                 <button className='login-form-cta-btn'>Login</button>
-            </form>
+            </form> */}
             <nav>
                 Don't have an account yet?
                 <NavLink to="/auth/signup"> Signup</NavLink>
@@ -123,9 +187,6 @@ export function Signup() {
         navigate('/board')
     }
 
-    function onUploaded(imgUrl) {
-        setCredentials({ ...credentials, imgUrl })
-    }
 
     return (
 

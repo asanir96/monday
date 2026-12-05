@@ -25,7 +25,7 @@ export const httpService = {
 async function ajax(endpoint, method = 'GET', data = null) {
     const url = `${BASE_URL}${endpoint}`
     const params = (method === 'GET') ? data : null
-    
+
     const options = { url, method, data, params }
 
     try {
@@ -34,7 +34,7 @@ async function ajax(endpoint, method = 'GET', data = null) {
     } catch (err) {
         console.log(`Had Issues ${method}ing to the backend, endpoint: ${endpoint}, with data: `, data)
         console.dir(err)
-        if (err.response && err.response.status === 401) {
+        if (err.response && err.response.status === 401 && !endpoint.startsWith('auth/')) {
             sessionStorage.clear()
             window.location.assign('/')
         }
