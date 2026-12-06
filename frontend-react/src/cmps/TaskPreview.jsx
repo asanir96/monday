@@ -5,17 +5,10 @@ import { Link } from 'react-router-dom'
 import { updateTask, removeTask, updateBoardOptimistic } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { InlineEdit } from './InlineEdit'
+import { DynamicColumn } from './DynamicColumn'
 import { Popover } from './Popover'
-import { StatusPicker } from './StatusPicker'
-import { PriorityPicker } from './PriorityPicker'
-import { DatePicker } from './DatePicker'
-import { TaskFile } from './TaskFile'
 import { useSelector } from 'react-redux'
-import { LabelPicker } from './LabelPicker'
 import { boardService, columnTypeOptions } from '../services/board'
-import { NumberPicker } from './NumberPicker'
-import { TaskMembers } from './TaskMembers'
-import { TaskText } from './TaskText'
 // One task row. Title is editable, status, priority + due date have pickers; owner is display-only for now (picker comes later)
 // idx: the task's place in its group - the drag and drop needs it
 export function TaskPreview({ task, idx, groupId }) {
@@ -123,21 +116,6 @@ function getDragStyle(style, isDragging) {
         '--title-shift': `${leftCut}px`,
     }
 }
-function DynamicColumn(props) {
-    const cmpMap = {
-        'status': <StatusPicker {...props} />,
-        'priority': <PriorityPicker {...props} />,
-        'labels': <LabelPicker {...props} />,
-        'date': <DatePicker {...props} />,
-        'text': <TaskText {...props} />,
-        'files': <TaskFile {...props} />,
-        'number': <NumberPicker {...props} />,
-        'members': <TaskMembers {...props} />
-
-    }
-    return cmpMap[props.cmpType]
-}
-
 function getDynamicField(cmp) {
     const cmpFieldMap = {
         'StatusPicker': 'status',

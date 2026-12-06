@@ -58,44 +58,6 @@
             background-color: var(--group-color);
         }
     }
-
-    .task-details-tabs {
-        display: flex;
-        gap: var(--spacing-medium);
-        padding: var(--spacing-medium) var(--spacing-large) 0;
-        border-bottom: 1px solid var(--layout-border-color);
-    }
-
-    .task-details-tab {
-        margin: 0;
-        padding: var(--spacing-small) var(--spacing-xs);
-        border-bottom: 2px solid transparent;
-        border-radius: 0;
-        background: none;
-        color: var(--secondary-text-color);
-
-        &:hover {
-            color: var(--primary-text-color);
-        }
-
-        &.active {
-            border-bottom-color: var(--primary-color);
-            color: var(--primary-text-color);
-        }
-    }
-
-    .task-details-content {
-        flex: 1;
-        overflow: auto;
-        padding: var(--spacing-large);
-        background-color: var(--allgrey-background-color);
-    }
-
-    .task-details-empty {
-        margin: var(--spacing-xl) 0 0;
-        color: var(--secondary-text-color);
-        text-align: center;
-    }
 }
 
 /* Its content slides in from the right edge (the column itself opens at once) */
