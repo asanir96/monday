@@ -19,7 +19,7 @@ const FILTER_ITEMS = [
     { icon: 'groupBy', title: 'Group by' },
 ]
 
-export function BoardToolbar({ board, activeView }) {
+export function BoardToolbar({ board, activeView, onToggleViewSettings }) {
     // Like monday, a Kanban has no New task or Group by
     const isKanban = activeView.type === 'kanban'
     // Focused search grows wider and shows its settings button (monday-design-values-4.json -> boardToolbarSearch)
@@ -115,6 +115,12 @@ export function BoardToolbar({ board, activeView }) {
             <button className="btn-toolbar-more" title="More">
                 <Icon name="moreHorizontal" section="boardToolbar" />
             </button>
+
+            {isKanban && (
+                <button className="btn-toolbar-more btn-view-settings" title="Kanban settings" onClick={onToggleViewSettings}>
+                    <Icon name="searchSettings" section="boardToolbar" />
+                </button>
+            )}
 
             <button className="btn-collapse-header" title="Collapse header">
                 <Icon name="collapseChevronUp" section="boardToolbar" />

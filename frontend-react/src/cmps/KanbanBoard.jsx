@@ -1,11 +1,12 @@
 import { DragDropContext, Droppable } from '@hello-pangea/dnd'
 import { useSelector } from 'react-redux'
 
-import { getKanbanLists, getKanbanSettings } from '../services/board'
+import { getKanbanLists, getKanbanSettings, getLabelOptions } from '../services/board'
 import { moveItem } from '../services/util.service'
 import { moveKanbanTask, updateView } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { KanbanColumn } from './KanbanColumn'
+import { LabelSummary } from './LabelSummary'
 
 // A Kanban view: one column per label of the view's status column (monday's "Kanban Column").
 // It shares the table's search (taskFilterBy)
@@ -22,6 +23,8 @@ export function KanbanBoard({ board, view }) {
     }
 
     const lists = getKanbanLists(board, settings, taskFilterBy)
+    const kanbanColumn = board.columns.find(column => column.id === settings.columnId)
+    const shownTasks = lists.flatMap(({ cards }) => cards.map(({ task }) => task))
 
     async function onDragEnd({ type, draggableId, source, destination }) {
         if (!destination) return
@@ -49,6 +52,13 @@ export function KanbanBoard({ board, view }) {
 
     return (
         <section className="kanban-board">
+            {/* monday's battery: hidden when no card is shown */}
+            {settings.isBatteryShown && !!shownTasks.length && (
+                <div className="kanban-battery">
+                    <LabelSummary tasks={shownTasks} columnId={settings.columnId} options={getLabelOptions(kanbanColumn, board)} />
+                </div>
+            )}
+
             <DragDropContext onDragEnd={onDragEnd}>
                 <Droppable droppableId="kanban-lists" type="COLUMN" direction="horizontal">
                     {provided => (

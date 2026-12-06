@@ -87,9 +87,13 @@ export function getKanbanSettings(view, board) {
         isBatteryShown: true,
         ...view.kanban,
     }
-    const kanbanColumns = board.columns.filter(column => KANBAN_COLUMN_TYPES.includes(column.type))
+    const kanbanColumns = getKanbanColumns(board)
     if (!kanbanColumns.some(column => column.id === settings.columnId)) settings.columnId = kanbanColumns[0]?.id || ''
     return settings
+}
+
+export function getKanbanColumns(board) {
+    return board.columns.filter(column => KANBAN_COLUMN_TYPES.includes(column.type))
 }
 
 export function getLabelOptions(column, board) {

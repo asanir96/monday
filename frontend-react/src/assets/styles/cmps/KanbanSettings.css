@@ -1,0 +1,116 @@
+.kanban-settings {
+    display: flex;
+    flex-direction: column;
+    width: 360px;
+    padding: var(--spacing-medium) var(--spacing-large);
+    border-inline-start: 1px solid var(--layout-border-color);
+    background-color: var(--primary-background-color);
+
+    overflow-y: auto;
+
+    .settings-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        > h3 {
+            margin: 0;
+            font-size: var(--font-size-h4);
+        }
+    }
+
+    .btn-close {
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: var(--icon-color);
+
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-background-hover-color);
+        }
+    }
+
+    .settings-section {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-small);
+        padding-block: var(--spacing-medium);
+        border-block-end: 1px solid var(--layout-border-color);
+
+        > h4 {
+            margin: 0;
+            font-size: 16px;
+        }
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        > select {
+            height: 32px;
+            padding-inline: var(--spacing-small);
+            border: 1px solid var(--ui-border-color);
+            border-radius: var(--border-radius-small);
+        }
+    }
+
+    .checkbox {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-small);
+
+        cursor: pointer;
+    }
+
+    .hint {
+        margin: 0;
+        color: var(--secondary-text-color);
+        font-size: var(--font-size-subtext);
+    }
+
+    .column-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-small);
+    }
+
+    .column-chip {
+        height: 24px;
+        padding-inline: var(--spacing-small);
+        border: 1px dashed var(--ui-border-color);
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: var(--secondary-text-color);
+
+        cursor: pointer;
+
+        &.on-card {
+            border-style: solid;
+            background-color: var(--primary-background-hover-color);
+
+            color: var(--primary-text-color);
+        }
+    }
+
+    .preview-card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-small);
+        padding: var(--spacing-small);
+        border: 1px solid var(--layout-border-color);
+        border-radius: var(--border-radius-medium);
+    }
+
+    .preview-title {
+        margin: 0;
+        color: var(--secondary-text-color);
+    }
+}

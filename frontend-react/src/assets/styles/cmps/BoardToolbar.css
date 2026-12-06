@@ -233,6 +233,14 @@
         }
     }
 
+    .btn-view-settings {
+        margin-inline-start: auto;
+
+        + .btn-collapse-header {
+            margin-inline-start: var(--spacing-small);
+        }
+    }
+
     .btn-collapse-header {
         display: flex;
         align-items: center;

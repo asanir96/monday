@@ -5,10 +5,22 @@
 
     overflow: auto;
 
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+
+    .kanban-battery {
+        align-self: flex-end;
+        width: 140px;
+        height: 24px;
+        margin-inline-end: var(--spacing-medium);
+    }
+
     /* Margins, not gap: the drag and drop measures them */
     .kanban-lists {
         display: flex;
-        height: 100%;
+        flex: 1;
+        min-height: 0;
     }
 
     .no-kanban-msg {

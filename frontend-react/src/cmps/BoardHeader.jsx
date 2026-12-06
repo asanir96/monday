@@ -8,7 +8,7 @@ import { Icon } from './Icon'
 import { Popover } from './Popover'
 
 // Board header - title + actions row, view tabs, toolbar
-export function BoardHeader({ board, activeView }) {
+export function BoardHeader({ board, activeView, onToggleViewSettings }) {
     // The title opens the board-info popup (name editing and the favorite star live there, as in monday)
     const [isInfoOpen, setIsInfoOpen] = useState(false)
 
@@ -63,7 +63,7 @@ export function BoardHeader({ board, activeView }) {
 
             <BoardViewTabs board={board} activeView={activeView} />
 
-            <BoardToolbar board={board} activeView={activeView} />
+            <BoardToolbar board={board} activeView={activeView} onToggleViewSettings={onToggleViewSettings} />
         </header>
     )
 }

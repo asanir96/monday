@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Outlet, useMatch, useNavigate, useParams } from 'react-router'
 import { useSelector } from 'react-redux'
 
@@ -8,6 +8,7 @@ import { showErrorMsg } from '../services/event-bus.service'
 import { BoardHeader } from '../cmps/BoardHeader'
 import { GroupList } from '../cmps/GroupList'
 import { KanbanBoard } from '../cmps/KanbanBoard'
+import { KanbanSettings } from '../cmps/KanbanSettings'
 
 export function BoardDetails() {
     const { boardId } = useParams()
@@ -15,6 +16,11 @@ export function BoardDetails() {
     const board = useSelector(storeState => storeState.boardModule.board)
     // A child route's param - BoardDetails' own useParams doesn't see it
     const viewId = useMatch('/board/:boardId/views/:viewId/*')?.params.viewId
+    const [isViewSettingsOpen, setIsViewSettingsOpen] = useState(false)
+
+    useEffect(() => {
+        setIsViewSettingsOpen(false)
+    }, [boardId, viewId])
 
     useEffect(() => {
         // Set when the user leaves this board before its load finished - a late failure is then ignored
@@ -44,14 +50,22 @@ export function BoardDetails() {
     // An unknown view (deleted, or an old link) shows the first one
     const views = getBoardViews(board)
     const activeView = views.find(view => view.id === viewId) || views[0]
+    const isKanban = activeView.type === 'kanban'
 
     return (
         <section className="board-details">
-            <BoardHeader board={board} activeView={activeView} />
+            <BoardHeader
+                board={board}
+                activeView={activeView}
+                onToggleViewSettings={() => setIsViewSettingsOpen(isOpen => !isOpen)} />
 
-            {activeView.type === 'kanban'
+            {isKanban
                 ? <KanbanBoard board={board} view={activeView} />
                 : <GroupList board={board} />}
+
+            {isKanban && isViewSettingsOpen && (
+                <KanbanSettings board={board} view={activeView} onClose={() => setIsViewSettingsOpen(false)} />
+            )}
 
             {/* The open task's side panel (/board/:boardId/task/:taskId) - empty on the board's own url */}
             <Outlet />
