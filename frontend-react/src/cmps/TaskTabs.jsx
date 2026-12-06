@@ -2,8 +2,8 @@ import { useState } from 'react'
 
 const TABS = [
     { id: 'updates', title: 'Updates' },
-    { id: 'files', title: 'Files' },
     { id: 'activity', title: 'Activity Log' },
+    { id: 'files', title: 'Files' },
 ]
 
 // A task's Updates / Files / Activity Log tabs - in the table's side panel (TaskDetails) and the Kanban's popup (TaskModal).

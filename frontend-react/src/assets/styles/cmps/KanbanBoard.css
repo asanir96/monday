@@ -7,13 +7,24 @@
 
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-small);
 
-    .kanban-battery {
-        align-self: flex-end;
-        width: 140px;
-        height: 24px;
-        margin-inline-end: var(--spacing-medium);
+    /* monday's scrollbar - same values as the table's (GroupList.css) */
+    &::-webkit-scrollbar,
+    .column-body::-webkit-scrollbar {
+        width: 9px;
+        height: 9px;
+    }
+
+    &::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-corner,
+    .column-body::-webkit-scrollbar-track {
+        background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb,
+    .column-body::-webkit-scrollbar-thumb {
+        border-radius: var(--border-radius-small);
+        background-color: var(--scrollbar-color);
     }
 
     /* Margins, not gap: the drag and drop measures them */

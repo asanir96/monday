@@ -12,7 +12,8 @@ export function UserMsg() {
 		const unsubscribe = eventBus.on('show-msg', msg => {
 			setMsg(msg)
 			clearTimeout(timeoutIdRef.current)
-			timeoutIdRef.current = setTimeout(closeMsg, 3000)
+			// A message with a button stays longer, so there's time to click it
+			timeoutIdRef.current = setTimeout(closeMsg, msg.btn ? 8000 : 3000)
 		})
 
 		// socketService.on(SOCKET_EVENT_REVIEW_ABOUT_YOU, review => {

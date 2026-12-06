@@ -8,6 +8,7 @@ import { debounce } from '../services/util.service'
 import { useEffectUpdate } from '../customHooks/useEffectUpdate'
 import { useNewTaskMsg } from '../customHooks/useNewTaskMsg'
 import { Icon } from './Icon'
+import { KanbanBattery } from './KanbanBattery'
 
 // The row under the view tabs: New task, Search, Person, Filter, Sort, Hide, Group by.
 // New task and Search work; the rest is visual only for now - the functionality comes near the end of the project.
@@ -115,6 +116,8 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings }) {
             <button className="btn-toolbar-more" title="More">
                 <Icon name="moreHorizontal" section="boardToolbar" />
             </button>
+
+            {isKanban && <KanbanBattery board={board} view={activeView} />}
 
             {isKanban && (
                 <button className="btn-toolbar-more btn-view-settings" title="Kanban settings" onClick={onToggleViewSettings}>

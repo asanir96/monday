@@ -233,6 +233,17 @@
         }
     }
 
+    /* A Kanban's battery and settings button sit on the right, like monday */
+    .kanban-battery {
+        width: 140px;
+        height: 24px;
+        margin-inline-start: auto;
+
+        + .btn-view-settings {
+            margin-inline-start: var(--spacing-small);
+        }
+    }
+
     .btn-view-settings {
         margin-inline-start: auto;
 

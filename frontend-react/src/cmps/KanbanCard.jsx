@@ -2,11 +2,22 @@ import { useNavigate } from 'react-router'
 
 import { getLabelOptions } from '../services/board'
 import { formatDate } from '../services/util.service'
+import { updateTask } from '../store/actions/board.actions'
+import { showErrorMsg } from '../services/event-bus.service'
+import { InlineEdit } from './InlineEdit'
 import { TaskMembers } from './TaskMembers'
 
 // A Kanban card: the task's title and a chip per column the view shows on cards (empty values are hidden)
-export function KanbanCard({ task, board, viewId, settings, isDragging = false }) {
+export function KanbanCard({ task, group, board, viewId, settings, isDragging = false }) {
     const navigate = useNavigate()
+
+    async function onRenameTask(title) {
+        try {
+            await updateTask(group.id, { ...task, title })
+        } catch (err) {
+            showErrorMsg('Cannot rename item')
+        }
+    }
 
     const cardColumns = settings.cardColumnIds
         .map(columnId => board.columns.find(column => column.id === columnId))
@@ -17,7 +28,10 @@ export function KanbanCard({ task, board, viewId, settings, isDragging = false }
             className={`kanban-card${isDragging ? ' is-dragging' : ''}`}
             onClick={() => navigate(`/board/${board._id}/views/${viewId}/task/${task.id}`)}
         >
-            <h4 className="card-title">{task.title}</h4>
+            {/* Like monday: the title renames in place, the rest of the card opens the task */}
+            <h4 className="card-title" onClick={ev => ev.stopPropagation()}>
+                <InlineEdit value={task.title} placeholder="Item name" onSave={onRenameTask} />
+            </h4>
 
             <div className="card-chips">
                 {cardColumns.map(column => (
@@ -34,6 +48,8 @@ export function KanbanCard({ task, board, viewId, settings, isDragging = false }
 }
 
 function CardChip({ column, value, board, isColumnNameShown }) {
+    // Like monday, a status with no value shows its default label
+    if (column.type === 'status' && !value) value = 'notStarted'
     if (value === undefined || value === null || value === '' || (Array.isArray(value) && !value.length)) return null
     const columnName = isColumnNameShown && <span className="chip-column-name">({column.title})</span>
 

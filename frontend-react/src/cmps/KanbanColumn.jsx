@@ -9,7 +9,7 @@ import { KanbanCard } from './KanbanCard'
 
 // One Kanban column: a label and its cards. The header takes the label's color
 // (the default label - Not started / empty - keeps its dark grey, like monday) and is the column's drag handle
-export function KanbanColumn({ listId, idx, label, cards, board, viewId, settings }) {
+export function KanbanColumn({ listId, idx, label, cards, count, board, viewId, settings }) {
     const isDefaultLabel = label.id === 'notStarted' || label.id === ''
     const [newTaskTitle, setNewTaskTitle] = useState('')
     const { showNewTaskMsg } = useNewTaskMsg()
@@ -49,7 +49,7 @@ export function KanbanColumn({ listId, idx, label, cards, board, viewId, setting
                 >
                     <header className="column-header" {...provided.dragHandleProps}>
                         <span className="column-title">{label.title}</span>
-                        <span className="column-count">{cards.length}</span>
+                        <span className="column-count">{count}</span>
                         <button className="btn-add-card" title="New task" onClick={() => onAddTask('New Task', true)}>+</button>
                     </header>
 
@@ -57,12 +57,13 @@ export function KanbanColumn({ listId, idx, label, cards, board, viewId, setting
                         <Droppable droppableId={listId} type="CARD">
                             {provided => (
                                 <ul className="column-cards" ref={provided.innerRef} {...provided.droppableProps}>
-                                    {cards.map(({ task }, cardIdx) => (
+                                    {cards.map(({ task, group }, cardIdx) => (
                                         <Draggable key={task.id} draggableId={task.id} index={cardIdx}>
                                             {(provided, snapshot) => (
                                                 <li ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
                                                     <KanbanCard
                                                         task={task}
+                                                        group={group}
                                                         board={board}
                                                         viewId={viewId}
                                                         settings={settings}

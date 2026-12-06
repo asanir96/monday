@@ -59,6 +59,7 @@
   --warning-color: #ffcb00;
   --surface-color: #edf1fc;
   --backdrop-color: rgba(41, 47, 76, 0.7);
+  --backdrop-light-color: rgba(41, 47, 76, 0.5);
   --scrollbar-color: #c3c6d4;
 
   /* Spacing */
@@ -72,6 +73,7 @@
   --box-shadow-xs: 0px 4px 6px -4px rgba(0, 0, 0, 0.1);
   --box-shadow-small: 0px 4px 8px rgba(0, 0, 0, 0.2);
   --box-shadow-large: 0px 15px 50px rgba(0, 0, 0, 0.3);
+  --box-shadow-modal: 0px 25px 50px -15px rgb(41, 47, 76);
 
   /* Fonts (loaded in index.html) */
   --font-family: Figtree, Roboto, "Noto Sans Hebrew", sans-serif;

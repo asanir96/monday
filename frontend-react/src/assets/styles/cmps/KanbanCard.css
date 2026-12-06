@@ -24,6 +24,15 @@
         font-weight: var(--font-weight-normal);
         line-height: 18px;
         overflow-wrap: anywhere;
+
+        /* The title wraps on a card (InlineEdit is one line in the table) */
+        .inline-edit:not(.editing) {
+            white-space: normal;
+        }
+
+        .inline-edit.editing {
+            width: 100%;
+        }
     }
 
     .card-chips {
