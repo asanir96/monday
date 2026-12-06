@@ -34,6 +34,7 @@
 @import "cmps/GroupList";
 @import "cmps/TaskDetails";
 @import "cmps/TaskTabs";
+@import "cmps/TaskModal";
 @import "cmps/BoardIndex";
 @import "cmps/BoardFilter";
 @import "cmps/AppFooter";

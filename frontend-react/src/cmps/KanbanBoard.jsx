@@ -61,6 +61,7 @@ export function KanbanBoard({ board, view }) {
                                     label={label}
                                     cards={cards}
                                     board={board}
+                                    viewId={view.id}
                                     settings={settings} />
                             ))}
                             {provided.placeholder}

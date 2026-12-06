@@ -1,0 +1,99 @@
+/* Values from monday's Kanban item popup (the Desktop session's notes: 1093px wide, 32px from the window's
+   top and bottom, 512px values column, radius 8) */
+.task-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: grid;
+    place-items: center;
+    background-color: var(--backdrop-color);
+}
+
+.task-modal {
+    position: relative;
+    display: grid;
+    grid-template-columns: 512px minmax(0, 1fr);
+    width: min(1093px, calc(100vw - 64px));
+    height: calc(100vh - 64px);
+    border-radius: var(--border-radius-medium);
+    background-color: var(--primary-background-color);
+    box-shadow: var(--box-shadow-large);
+
+    overflow: hidden;
+
+    .btn-close {
+        position: absolute;
+        top: var(--spacing-small);
+        inset-inline-end: var(--spacing-small);
+        z-index: 1;
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: var(--icon-color);
+
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-background-hover-color);
+        }
+    }
+
+    .task-values {
+        padding: var(--spacing-large);
+        border-inline-end: 1px solid var(--layout-border-color);
+
+        overflow-y: auto;
+    }
+
+    .task-modal-title {
+        font-size: var(--font-size-h2);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--font-line-height-h2);
+    }
+
+    .task-board {
+        margin: var(--spacing-xs) 0 var(--spacing-large);
+
+        color: var(--secondary-text-color);
+        font-size: var(--font-size-subtext);
+    }
+
+    .value-rows {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-small);
+        margin: 0;
+    }
+
+    .value-row {
+        display: grid;
+        grid-template-columns: 140px minmax(0, 1fr);
+        align-items: center;
+        min-height: 36px;
+
+        > dt {
+            color: var(--secondary-text-color);
+        }
+
+        > dd {
+            display: flex;
+            align-items: center;
+            height: 36px;
+            margin: 0;
+        }
+    }
+
+    /* The group name with a dot in the group's color */
+    .group-value::before {
+        content: '';
+        width: 10px;
+        height: 10px;
+        margin-inline-end: 6px;
+        border-radius: 50%;
+        background-color: var(--group-color);
+    }
+}

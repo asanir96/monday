@@ -9,7 +9,7 @@ import { KanbanCard } from './KanbanCard'
 
 // One Kanban column: a label and its cards. The header takes the label's color
 // (the default label - Not started / empty - keeps its dark grey, like monday) and is the column's drag handle
-export function KanbanColumn({ listId, idx, label, cards, board, settings }) {
+export function KanbanColumn({ listId, idx, label, cards, board, viewId, settings }) {
     const isDefaultLabel = label.id === 'notStarted' || label.id === ''
     const [newTaskTitle, setNewTaskTitle] = useState('')
     const { showNewTaskMsg } = useNewTaskMsg()
@@ -64,6 +64,7 @@ export function KanbanColumn({ listId, idx, label, cards, board, settings }) {
                                                     <KanbanCard
                                                         task={task}
                                                         board={board}
+                                                        viewId={viewId}
                                                         settings={settings}
                                                         isDragging={snapshot.isDragging} />
                                                 </li>

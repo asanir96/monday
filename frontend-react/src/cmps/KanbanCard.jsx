@@ -1,15 +1,22 @@
+import { useNavigate } from 'react-router'
+
 import { getLabelOptions } from '../services/board'
 import { formatDate } from '../services/util.service'
 import { TaskMembers } from './TaskMembers'
 
 // A Kanban card: the task's title and a chip per column the view shows on cards (empty values are hidden)
-export function KanbanCard({ task, board, settings, isDragging = false }) {
+export function KanbanCard({ task, board, viewId, settings, isDragging = false }) {
+    const navigate = useNavigate()
+
     const cardColumns = settings.cardColumnIds
         .map(columnId => board.columns.find(column => column.id === columnId))
         .filter(Boolean)
 
     return (
-        <article className={`kanban-card${isDragging ? ' is-dragging' : ''}`}>
+        <article
+            className={`kanban-card${isDragging ? ' is-dragging' : ''}`}
+            onClick={() => navigate(`/board/${board._id}/views/${viewId}/task/${task.id}`)}
+        >
             <h4 className="card-title">{task.title}</h4>
 
             <div className="card-chips">
