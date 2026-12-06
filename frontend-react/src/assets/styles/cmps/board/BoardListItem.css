@@ -30,7 +30,7 @@
 .boards-sidebar .board-list-item {
     color: var(--secondary-text-color);
 
-    a {
+    & a {
         width: 100%;
         justify-content: start;
         border-top-left-radius: var(--border-radius-small);

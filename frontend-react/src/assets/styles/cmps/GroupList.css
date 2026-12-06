@@ -241,7 +241,9 @@
         border-inline-end: none;
     }
 
-    th {
+    /* "& th", not "th": the build's CSS minifier misreads a nested rule that starts with a bare tag name, and drops
+       the nesting of everything after it in this block */
+    & th {
         .popover-wrapper {
             position: absolute;
             top: 50%;
@@ -304,12 +306,12 @@
 
     /* The header's "+" cell spans both: it must not give the filler a width too, or the table would have no
        free column and the browser would stretch every column instead */
-    th.col-actions {
+    & th.col-actions {
         width: auto;
     }
 
     /* The "+" sits at the start of the endless part, always shown (not only on hover like the column menus) */
-    th.col-actions .popover-wrapper {
+    & th.col-actions .popover-wrapper {
         position: relative;
         top: auto;
         right: auto;

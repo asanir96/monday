@@ -18,7 +18,7 @@
     display: grid;
     row-gap: var(--spacing-xs);
 
-    button {
+    & button {
         grid-column: 2;
         grid-row: 1;
         justify-self: end;
@@ -30,11 +30,11 @@
         border-radius: 50%;
     }
 
-    button:hover {
+    & button:hover {
         background-color: var(--ui-background-hover-color);
     }
 
-    h3 {
+    & h3 {
         grid-row: 1;
         grid-column: 1;
     }
