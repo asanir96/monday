@@ -1,4 +1,4 @@
-import { boardService } from '../../services/board'
+import { boardService, getBoardViews } from '../../services/board'
 import { moveItem } from '../../services/util.service'
 import { store } from '../store'
 import {
@@ -172,6 +172,25 @@ export function updateTask(groupId, taskToSave) {
 
 export function removeTask(groupId, taskId) {
     return _updateGroupTasks(groupId, tasks => tasks.filter(task => task.id !== taskId))
+}
+
+// ---- Views ----
+
+export function addView(view) {
+    const board = _getOpenBoard()
+    return updateBoardOptimistic({ ...board, views: [...getBoardViews(board), view] })
+}
+
+export function updateView(viewToSave) {
+    const board = _getOpenBoard()
+    const views = getBoardViews(board).map(view => view.id === viewToSave.id ? viewToSave : view)
+    return updateBoardOptimistic({ ...board, views })
+}
+
+export function removeView(viewId) {
+    const board = _getOpenBoard()
+    const views = getBoardViews(board).filter(view => view.id !== viewId)
+    return updateBoardOptimistic({ ...board, views })
 }
 
 // ---- Drag and drop ----

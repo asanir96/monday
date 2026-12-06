@@ -22,6 +22,7 @@
 @import "cmps/BoardDetails";
 @import "cmps/UploadingDialog";
 @import "cmps/BoardHeader";
+@import "cmps/BoardViewTabs";
 @import "cmps/BoardInfo";
 @import "cmps/BoardMembers";
 @import "cmps/BoardToolbar";

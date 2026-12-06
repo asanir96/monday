@@ -41,12 +41,32 @@ export function getEmptyBoard() {
             },
         ],
         activities: [],
+        views: [{ ...MAIN_TABLE_VIEW }],
         columns: [
             // The task's people - shown in the Owner cell (TaskPreview needs every board to have one)
             { id: 'col' + makeId(), type: 'members', title: 'Owner', isVisible: true, width: 150 },
             { id: 'col' + makeId(), type: 'status', title: 'Status', isVisible: true, width: 150 },
             { id: 'col' + makeId(), type: 'date', title: 'Due Date', isVisible: true, width: 150 },],
     }
+}
+
+// ---- Views (the tabs under the board's title) ----
+
+export const viewTypeOptions = [
+    { type: 'table', title: 'Table' },
+    { type: 'kanban', title: 'Kanban' },
+]
+
+const MAIN_TABLE_VIEW = { id: 'main-table', type: 'table', title: 'Main table' }
+
+// Boards made before views existed have none - they get the main table
+export function getBoardViews(board) {
+    return board.views?.length ? board.views : [MAIN_TABLE_VIEW]
+}
+
+export function getEmptyView(type) {
+    const { title } = viewTypeOptions.find(option => option.type === type)
+    return { id: 'v' + makeId(), type, title }
 }
 
 // ---- Groups & tasks ----

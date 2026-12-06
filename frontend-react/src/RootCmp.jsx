@@ -39,6 +39,8 @@ export function RootCmp() {
                     {/* A task opens as a side panel over its board: TaskDetails renders in BoardDetails' <Outlet /> */}
                     <Route path="board/:boardId" element={<BoardDetails />}>
                         <Route path="task/:taskId" element={<TaskDetails />} />
+                        {/* A view other than the first (BoardDetails reads :viewId with useMatch) */}
+                        <Route path="views/:viewId" element={null} />
                     </Route>
                     {/* <Route path="about" element={<AboutUs />}>
                         <Route path="team" element={<AboutTeam />} />

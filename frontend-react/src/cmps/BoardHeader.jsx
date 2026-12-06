@@ -3,11 +3,12 @@ import { useState } from 'react'
 import { BoardInfo } from './BoardInfo'
 import { BoardMembers } from './BoardMembers'
 import { BoardToolbar } from './BoardToolbar'
+import { BoardViewTabs } from './BoardViewTabs'
 import { Icon } from './Icon'
 import { Popover } from './Popover'
 
 // Board header - title + actions row, view tabs, toolbar
-export function BoardHeader({ board }) {
+export function BoardHeader({ board, activeView }) {
     // The title opens the board-info popup (name editing and the favorite star live there, as in monday)
     const [isInfoOpen, setIsInfoOpen] = useState(false)
 
@@ -60,21 +61,9 @@ export function BoardHeader({ board }) {
                 </div>
             </div>
 
-            <nav className="view-tabs">
-                <ul className="tab-list">
-                    <li className="view-tab selected">
-                        <span className="tab-name">Main table</span>
-                        <span className="glyph glyph-ellipsis tab-menu" aria-hidden="true" />
-                    </li>
-                    <li>
-                        <button className="btn-add-view" title="Add view">
-                            <span className="glyph glyph-plus" aria-hidden="true" />
-                        </button>
-                    </li>
-                </ul>
-            </nav>
+            <BoardViewTabs board={board} activeView={activeView} />
 
-            <BoardToolbar board={board} />
+            <BoardToolbar board={board} activeView={activeView} />
         </header>
     )
 }

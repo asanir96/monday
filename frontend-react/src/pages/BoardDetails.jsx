@@ -1,17 +1,20 @@
 import { useEffect } from 'react'
-import { Outlet, useNavigate, useParams } from 'react-router'
+import { Outlet, useMatch, useNavigate, useParams } from 'react-router'
 import { useSelector } from 'react-redux'
 
 import { loadBoard, setTaskFilterBy } from '../store/actions/board.actions'
-import { getDefaultTaskFilter } from '../services/board'
+import { getBoardViews, getDefaultTaskFilter } from '../services/board'
 import { showErrorMsg } from '../services/event-bus.service'
 import { BoardHeader } from '../cmps/BoardHeader'
 import { GroupList } from '../cmps/GroupList'
+import { KanbanBoard } from '../cmps/KanbanBoard'
 
 export function BoardDetails() {
     const { boardId } = useParams()
     const navigate = useNavigate()
     const board = useSelector(storeState => storeState.boardModule.board)
+    // A child route's param - BoardDetails' own useParams doesn't see it
+    const viewId = useMatch('/board/:boardId/views/:viewId/*')?.params.viewId
 
     useEffect(() => {
         // Set when the user leaves this board before its load finished - a late failure is then ignored
@@ -38,11 +41,17 @@ export function BoardDetails() {
     // The store may still hold the previously open board - never show it under this board's url
     if (!board || board._id !== boardId) return <div>Loading...</div>
 
+    // An unknown view (deleted, or an old link) shows the first one
+    const views = getBoardViews(board)
+    const activeView = views.find(view => view.id === viewId) || views[0]
+
     return (
         <section className="board-details">
-            <BoardHeader board={board} />
+            <BoardHeader board={board} activeView={activeView} />
 
-            <GroupList board={board} />
+            {activeView.type === 'kanban'
+                ? <KanbanBoard board={board} view={activeView} />
+                : <GroupList board={board} />}
 
             {/* The open task's side panel (/board/:boardId/task/:taskId) - empty on the board's own url */}
             <Outlet />
