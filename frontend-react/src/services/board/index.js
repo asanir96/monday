@@ -140,9 +140,15 @@ function _getOrderIdx(order, id) {
 
 const POS_STEP = 1000
 
-// Tasks with no pos (boards from before pos, demo data) get one from their place in the table
+// Tasks with no pos (boards from before pos, demo data) get one from their place in the table.
+// A board with the same pos twice is renumbered in its current order
 export function getGroupsWithPos(groups) {
-    if (groups.every(group => group.tasks.every(task => task.pos !== undefined))) return groups
+    const allPos = groups.flatMap(group => group.tasks.map(task => task.pos))
+    if (allPos.includes(undefined)) return _renumberRepeatedPos(_fillMissingPos(groups))
+    return new Set(allPos).size === allPos.length ? groups : _renumberRepeatedPos(groups)
+}
+
+function _fillMissingPos(groups) {
     let lastPos = 0
     return groups.map(group => {
         const tasks = [...group.tasks]
@@ -157,6 +163,33 @@ export function getGroupsWithPos(groups) {
         })
         return { ...group, tasks }
     })
+}
+
+function _renumberRepeatedPos(groups) {
+    const allPos = groups.flatMap(group => group.tasks.map(task => task.pos))
+    if (new Set(allPos).size === allPos.length) return groups
+    const posByTaskId = {}
+    groups.flatMap(group => group.tasks)
+        .sort((task1, task2) => task1.pos - task2.pos)
+        .forEach((task, idx) => posByTaskId[task.id] = idx * POS_STEP)
+    return groups.map(group => ({ ...group, tasks: group.tasks.map(task => ({ ...task, pos: posByTaskId[task.id] })) }))
+}
+
+// A pos between two tasks' that no other task on the board has: the Kanban mixes the groups, so a pos
+// is only taken from the gap between the two nearest pos on the whole board
+export function getFreePos(groups, prevPos, nextPos) {
+    const allPos = groups.flatMap(group => group.tasks.map(task => task.pos))
+    if (prevPos !== undefined) return getPosBetween(prevPos, _min(allPos.filter(pos => pos > prevPos)))
+    if (nextPos !== undefined) return getPosBetween(_max(allPos.filter(pos => pos < nextPos)), nextPos)
+    return getPosBetween(_max(allPos))
+}
+
+function _min(nums) {
+    return nums.length ? Math.min(...nums) : undefined
+}
+
+function _max(nums) {
+    return nums.length ? Math.max(...nums) : undefined
 }
 
 export function sortTasksByPos(tasks) {

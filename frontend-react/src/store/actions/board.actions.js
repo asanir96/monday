@@ -1,4 +1,4 @@
-import { boardService, getBoardViews, getGroupsWithPos, getPosBetween, sortTasksByPos } from '../../services/board'
+import { boardService, getBoardViews, getFreePos, getGroupsWithPos, sortTasksByPos } from '../../services/board'
 import { moveItem } from '../../services/util.service'
 import { store } from '../store'
 import {
@@ -165,9 +165,10 @@ export function removeGroup(groupId) {
 // A task with no pos goes to the bottom of its group; one with a pos (Kanban) goes to its place
 export function addTask(groupId, task) {
     const board = _getOpenBoard()
-    const groups = getGroupsWithPos(board.groups).map(group => {
+    const groupsWithPos = getGroupsWithPos(board.groups)
+    const groups = groupsWithPos.map(group => {
         if (group.id !== groupId) return group
-        const taskToAdd = task.pos === undefined ? { ...task, pos: getPosBetween(group.tasks.at(-1)?.pos) } : task
+        const taskToAdd = task.pos === undefined ? { ...task, pos: getFreePos(groupsWithPos, group.tasks.at(-1)?.pos) } : task
         return { ...group, tasks: sortTasksByPos([...group.tasks, taskToAdd]) }
     })
     return updateBoardOptimistic({ ...board, groups })
@@ -228,7 +229,7 @@ export function moveTask(from, to) {
         group.id === from.groupId ? { ...group, tasks: group.tasks.filter((_, idx) => idx !== from.idx) } : group
     )
     const toTasks = groupsWithoutTask.find(group => group.id === to.groupId).tasks
-    const movedTask = { ...task, pos: getPosBetween(toTasks[to.idx - 1]?.pos, toTasks[to.idx]?.pos) }
+    const movedTask = { ...task, pos: getFreePos(groupsWithoutTask, toTasks[to.idx - 1]?.pos, toTasks[to.idx]?.pos) }
     const groupsToSave = groupsWithoutTask.map(group =>
         group.id === to.groupId ? { ...group, tasks: group.tasks.toSpliced(to.idx, 0, movedTask) } : group
     )
@@ -239,10 +240,13 @@ export function moveTask(from, to) {
 // Its group doesn't change
 export function moveKanbanTask(taskId, { columnId, labelId, prevPos, nextPos }) {
     const board = _getOpenBoard()
-    const groups = getGroupsWithPos(board.groups).map(group => {
+    const groupsWithPos = getGroupsWithPos(board.groups)
+    const otherGroups = groupsWithPos.map(group => ({ ...group, tasks: group.tasks.filter(task => task.id !== taskId) }))
+    const pos = getFreePos(otherGroups, prevPos, nextPos)
+    const groups = groupsWithPos.map(group => {
         if (!group.tasks.some(task => task.id === taskId)) return group
         const tasks = group.tasks.map(task => task.id === taskId
-            ? { ...task, pos: getPosBetween(prevPos, nextPos), values: { ...task.values, [columnId]: labelId } }
+            ? { ...task, pos, values: { ...task.values, [columnId]: labelId } }
             : task)
         return { ...group, tasks: sortTasksByPos(tasks) }
     })

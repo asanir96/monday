@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Draggable, Droppable } from '@hello-pangea/dnd'
 
-import { boardService, getPosBetween } from '../services/board'
+import { boardService, getFreePos, getGroupsWithPos } from '../services/board'
 import { addGroup, addTask } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { useNewTaskMsg } from '../customHooks/useNewTaskMsg'
@@ -16,7 +16,8 @@ export function KanbanColumn({ listId, idx, label, cards, count, board, viewId, 
 
     // Like monday: the new task gets this column's label and goes into the board's first group
     async function onAddTask(title, isAtTop) {
-        const pos = isAtTop ? getPosBetween(undefined, cards[0]?.task.pos) : getPosBetween(cards.at(-1)?.task.pos)
+        const groups = getGroupsWithPos(board.groups)
+        const pos = isAtTop ? getFreePos(groups, undefined, cards[0]?.task.pos) : getFreePos(groups, cards.at(-1)?.task.pos)
         const emptyTask = boardService.getEmptyTask(title, board)
         const task = { ...emptyTask, pos, values: { ...emptyTask.values, [settings.columnId]: label.id } }
         const firstGroup = board.groups[0]
