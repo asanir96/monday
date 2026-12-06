@@ -1,7 +1,9 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Icon } from '../cmps/Icon'
 import { getStatusOption } from '../services/board'
-
+import { logout, login } from '../store/actions/user.actions'
+import { userService } from '../services/user'
+import { showErrorMsg } from '../services/event-bus.service'
 // The landing page ("/") - what people see before entering the app. Full screen: no app header / sidebars.
 // Every "Get started" button leads into the app (/board). "Log in" does nothing yet - there's no real login.
 
@@ -23,6 +25,21 @@ const FEATURES = [
 ]
 
 export function HomePage() {
+    logout()
+    const navigate = useNavigate()
+    async function onGuestLogin() {
+
+        try {
+            const users = await userService.getUsers()
+            const guest = users.find(user => user.username === 'guest')
+            await login({ username: guest.username, password: guest.password })
+            navigate('/board')
+        } catch (err) {
+            console.log(err)
+            showErrorMsg('Something went wrong.. please try again')
+        }
+    }
+
     return (
         <section className="home-page">
             <header className="home-header">
@@ -36,14 +53,14 @@ export function HomePage() {
                     {/* No login yet - does nothing for now */}
                     <Link to="/auth/login" className="home-login">Log in</Link>
                     {/* <button type="button" className="home-login">Log in</button> */}
-                    <Link to="/board" className="btn-home btn-home-primary">Get started →</Link>
+                    <button onClick={onGuestLogin} className="btn-home btn-home-primary btn-home-big">Get started →</button>
                 </nav>
             </header>
 
             <section className="home-hero">
                 <h1>One place for all<br />your team&apos;s work</h1>
                 <p>Plan projects, split them into tasks and follow every status - all on simple, colorful boards.</p>
-                <Link to="/board" className="btn-home btn-home-primary btn-home-big">Get started →</Link>
+                <button onClick={onGuestLogin} className="btn-home btn-home-primary btn-home-big">Get started →</button>
                 <span className="home-hero-note">No sign up needed · Demo boards included</span>
 
                 <BoardPreview />

@@ -79,14 +79,36 @@ function saveLoggedinUser(user) {
 }
 
 // To quickly create an admin user, uncomment the next line
-// _createAdmin()
+_createAdmin()
+_createGuest()
+
 async function _createAdmin() {
+    const users = await storageService.query('user')
+    const admin = users.find(user => user.username === 'admin')
+    if (admin) return
+
     const user = {
         username: 'admin',
         password: 'admin',
         fullname: 'Mustafa Adminsky',
         imgUrl: 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png',
-        score: 10000,
+        isAdmin: true,
+    }
+
+    const newUser = await storageService.post('user', user)
+    console.log('newUser: ', newUser)
+}
+async function _createGuest() {
+    const users = await storageService.query('user')
+    const guest = users.find(user => user.username === 'guest')
+    if (guest) return
+
+    const user = {
+        username: 'guest',
+        password: 'guest',
+        fullname: 'Guest',
+        isGuest: true,
+        imgUrl: 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png',
     }
 
     const newUser = await storageService.post('user', userCred)
