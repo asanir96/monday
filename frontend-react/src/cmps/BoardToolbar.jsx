@@ -19,7 +19,9 @@ const FILTER_ITEMS = [
     { icon: 'groupBy', title: 'Group by' },
 ]
 
-export function BoardToolbar({ board }) {
+export function BoardToolbar({ board, activeView }) {
+    // Like monday, a Kanban has no New task or Group by
+    const isKanban = activeView.type === 'kanban'
     // Focused search grows wider and shows its settings button (monday-design-values-4.json -> boardToolbarSearch)
     const [isSearchFocused, setIsSearchFocused] = useState(false)
     // Search: edits a copy of the board's task filter and sends it to the store a moment after the last letter.
@@ -70,12 +72,12 @@ export function BoardToolbar({ board }) {
 
     return (
         <section className="board-toolbar">
-            <div className="new-task-group">
+            {!isKanban && <div className="new-task-group">
                 <button className="btn-new-task" onClick={onAddNewTask}>New task</button>
                 <button className="btn-new-task-menu" title="More options">
                     <span className="glyph glyph-angle-down" aria-hidden="true" />
                 </button>
-            </div>
+            </div>}
 
             <label
                 // Stays wide while it has text, so an active search is never hidden
@@ -101,7 +103,7 @@ export function BoardToolbar({ board }) {
                 )}
             </label>
 
-            {FILTER_ITEMS.map(item => (
+            {FILTER_ITEMS.filter(item => !isKanban || item.icon !== 'groupBy').map(item => (
                 <button key={item.icon} className="btn-toolbar-item">
                     <span className="item-icon">
                         <Icon name={item.icon} section="boardToolbar" />

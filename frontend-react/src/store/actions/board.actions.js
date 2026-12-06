@@ -1,4 +1,4 @@
-import { boardService, getBoardViews } from '../../services/board'
+import { boardService, getBoardViews, getGroupsWithPos, getPosBetween, sortTasksByPos } from '../../services/board'
 import { moveItem } from '../../services/util.service'
 import { store } from '../store'
 import {
@@ -162,8 +162,15 @@ export function removeGroup(groupId) {
     return updateBoardOptimistic({ ...board, groups })
 }
 
-export function addTask(groupId, task = boardService.getEmptyTask()) {
-    return _updateGroupTasks(groupId, tasks => [...tasks, task])
+// A task with no pos goes to the bottom of its group; one with a pos (Kanban) goes to its place
+export function addTask(groupId, task) {
+    const board = _getOpenBoard()
+    const groups = getGroupsWithPos(board.groups).map(group => {
+        if (group.id !== groupId) return group
+        const taskToAdd = task.pos === undefined ? { ...task, pos: getPosBetween(group.tasks.at(-1)?.pos) } : task
+        return { ...group, tasks: sortTasksByPos([...group.tasks, taskToAdd]) }
+    })
+    return updateBoardOptimistic({ ...board, groups })
 }
 
 export function updateTask(groupId, taskToSave) {
@@ -212,18 +219,32 @@ export function moveColumn(columnId, toColumnId) {
 
 // Moves a task inside its group or into another group:
 // moveTask({ groupId: 'g101', idx: 0 }, { groupId: 'g102', idx: 3 })
+// to.idx counts the target list without the moved task. The task gets a pos between its new neighbours
 export function moveTask(from, to) {
-    if (from.groupId === to.groupId) {
-        return _updateGroupTasks(from.groupId, tasks => moveItem(tasks, from.idx, to.idx))
-    }
-
-    // Between groups: take it out of one, put it into the other
     const board = _getOpenBoard()
-    const task = board.groups.find(group => group.id === from.groupId).tasks[from.idx]
-    const groups = board.groups.map(group => {
-        if (group.id === from.groupId) return { ...group, tasks: group.tasks.filter((_, idx) => idx !== from.idx) }
-        if (group.id === to.groupId) return { ...group, tasks: group.tasks.toSpliced(to.idx, 0, task) }
-        return group
+    const groups = getGroupsWithPos(board.groups)
+    const task = groups.find(group => group.id === from.groupId).tasks[from.idx]
+    const groupsWithoutTask = groups.map(group =>
+        group.id === from.groupId ? { ...group, tasks: group.tasks.filter((_, idx) => idx !== from.idx) } : group
+    )
+    const toTasks = groupsWithoutTask.find(group => group.id === to.groupId).tasks
+    const movedTask = { ...task, pos: getPosBetween(toTasks[to.idx - 1]?.pos, toTasks[to.idx]?.pos) }
+    const groupsToSave = groupsWithoutTask.map(group =>
+        group.id === to.groupId ? { ...group, tasks: group.tasks.toSpliced(to.idx, 0, movedTask) } : group
+    )
+    return updateBoardOptimistic({ ...board, groups: groupsToSave })
+}
+
+// A Kanban drop, like monday: the task gets the column's label and a pos between the cards around it.
+// Its group doesn't change
+export function moveKanbanTask(taskId, { columnId, labelId, prevPos, nextPos }) {
+    const board = _getOpenBoard()
+    const groups = getGroupsWithPos(board.groups).map(group => {
+        if (!group.tasks.some(task => task.id === taskId)) return group
+        const tasks = group.tasks.map(task => task.id === taskId
+            ? { ...task, pos: getPosBetween(prevPos, nextPos), values: { ...task.values, [columnId]: labelId } }
+            : task)
+        return { ...group, tasks: sortTasksByPos(tasks) }
     })
     return updateBoardOptimistic({ ...board, groups })
 }

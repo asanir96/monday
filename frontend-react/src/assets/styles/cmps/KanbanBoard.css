@@ -1,0 +1,17 @@
+/* Values from monday (monday-kanban-design-values.json -> layout) */
+.kanban-board {
+    min-height: 0;
+    padding: 4px 0 var(--spacing-medium) 38px;
+
+    overflow: auto;
+
+    .kanban-lists {
+        display: flex;
+        gap: var(--spacing-medium);
+        height: 100%;
+    }
+
+    .no-kanban-msg {
+        color: var(--secondary-text-color);
+    }
+}

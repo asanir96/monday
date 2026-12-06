@@ -69,6 +69,104 @@ export function getEmptyView(type) {
     return { id: 'v' + makeId(), type, title }
 }
 
+// ---- Kanban ----
+
+// The column types a Kanban can be built from (monday: status-type columns)
+const KANBAN_COLUMN_TYPES = ['status', 'priority', 'labels']
+
+// A label column's items with no value - monday's grey default label
+const EMPTY_LABEL = { id: '', title: 'Empty', color: '#797e93' }
+
+// The view's saved settings over the defaults (a new view saves none until something is changed)
+export function getKanbanSettings(view, board) {
+    const settings = {
+        columnId: '',
+        cardColumnIds: getShownColumns(board.columns).map(column => column.id),
+        labelOrder: [],
+        isColumnNameShown: false,
+        isBatteryShown: true,
+        ...view.kanban,
+    }
+    const kanbanColumns = board.columns.filter(column => KANBAN_COLUMN_TYPES.includes(column.type))
+    if (!kanbanColumns.some(column => column.id === settings.columnId)) settings.columnId = kanbanColumns[0]?.id || ''
+    return settings
+}
+
+export function getLabelOptions(column, board) {
+    if (column.type === 'status') return statusOptions
+    if (column.type === 'priority') return priorityOptions
+    return board.labels || []
+}
+
+// Like monday, a task with no label sits under the default one: Not started for a status
+export function getTaskLabelId(task, column, options) {
+    const value = task.values[column.id]
+    if (options.some(option => option.id === value)) return value
+    return column.type === 'status' ? 'notStarted' : ''
+}
+
+// The Kanban's columns: [{ label, cards: [{ task, group }] }], labels in the view's order, cards by pos.
+// Unlike the table, a column's cards aren't grouped - cards of all groups are in one list (like monday)
+export function getKanbanLists(board, settings, taskFilterBy) {
+    const column = board.columns.find(column => column.id === settings.columnId)
+    const options = getLabelOptions(column, board)
+    const labels = column.type === 'status' ? options : [...options, EMPTY_LABEL]
+    const orderedLabels = [...labels].sort((label1, label2) =>
+        _getOrderIdx(settings.labelOrder, label1.id) - _getOrderIdx(settings.labelOrder, label2.id))
+
+    const cards = getGroupsWithPos(board.groups)
+        .flatMap(group => filterTasks(group.tasks, taskFilterBy, board).map(task => ({ task, group })))
+        .sort((card1, card2) => card1.task.pos - card2.task.pos)
+
+    return orderedLabels.map(label => ({
+        label,
+        cards: cards.filter(({ task }) => getTaskLabelId(task, column, options) === label.id),
+    }))
+}
+
+// Labels missing from the saved order (new ones) go last, in their own order
+function _getOrderIdx(order, id) {
+    const idx = order.indexOf(id)
+    return idx === -1 ? order.length : idx
+}
+
+// ---- Task order ----
+// Like monday, each task has a board-wide pos: the table shows a group's tasks by pos, a Kanban column shows
+// its tasks by pos whatever their group. group.tasks is kept in pos order
+
+const POS_STEP = 1000
+
+// Tasks with no pos (boards from before pos, demo data) get one from their place in the table
+export function getGroupsWithPos(groups) {
+    if (groups.every(group => group.tasks.every(task => task.pos !== undefined))) return groups
+    let lastPos = 0
+    return groups.map(group => {
+        const tasks = [...group.tasks]
+        tasks.forEach((task, idx) => {
+            if (task.pos === undefined) {
+                const prevPos = tasks[idx - 1]?.pos
+                const nextPos = tasks.slice(idx + 1).find(nextTask => nextTask.pos !== undefined)?.pos
+                const pos = (prevPos === undefined && nextPos === undefined) ? lastPos + POS_STEP : getPosBetween(prevPos, nextPos)
+                tasks[idx] = { ...task, pos }
+            }
+            lastPos = Math.max(lastPos, tasks[idx].pos)
+        })
+        return { ...group, tasks }
+    })
+}
+
+export function sortTasksByPos(tasks) {
+    return [...tasks].sort((task1, task2) => task1.pos - task2.pos)
+}
+
+// A pos between two tasks' (either may be missing: the top or the bottom of a list)
+export function getPosBetween(prevPos, nextPos) {
+    if (prevPos === undefined && nextPos === undefined) return 0
+    if (prevPos === undefined) return nextPos - POS_STEP
+    if (nextPos === undefined) return prevPos + POS_STEP
+    return (prevPos + nextPos) / 2
+}
+
 // ---- Groups & tasks ----
 
 // Monday-like palette - a new group gets a random color from here

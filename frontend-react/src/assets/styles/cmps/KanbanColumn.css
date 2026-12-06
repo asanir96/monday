@@ -1,0 +1,51 @@
+/* Values from monday (monday-kanban-design-values.json -> layout, labelColours) */
+.kanban-column {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 260px;
+    height: 100%;
+
+    .column-header {
+        display: flex;
+        align-items: baseline;
+        gap: var(--spacing-small);
+        height: 40px;
+        padding: 8px var(--spacing-medium);
+        border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
+        /* monday lightens the label color by about 20% */
+        background-color: color-mix(in srgb, var(--label-color), white 20%);
+
+        color: var(--text-color-on-primary);
+    }
+
+    &.is-default .column-header {
+        background-color: var(--label-color);
+    }
+
+    .column-title {
+        overflow: hidden;
+
+        font-size: 16px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .column-count {
+        font-size: 14px;
+    }
+
+    .column-cards {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 10px;
+        margin: 0;
+        padding: 12px;
+        border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
+        background-color: var(--allgrey-background-color);
+        list-style: none;
+
+        overflow-y: auto;
+    }
+}

@@ -18,7 +18,8 @@
         container: board-header / inline-size;
     }
 
-    > .group-list {
+    > .group-list,
+    > .kanban-board {
         grid-column: 1;
         grid-row: 2;
         min-height: 0;
