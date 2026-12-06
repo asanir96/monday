@@ -4,6 +4,11 @@
     flex-direction: column;
     flex: 0 0 260px;
     height: 100%;
+    margin-inline-end: var(--spacing-medium);
+
+    &.is-dragging {
+        rotate: 2deg;
+    }
 
     .column-header {
         display: flex;
@@ -39,7 +44,6 @@
         display: flex;
         flex-direction: column;
         flex: 1;
-        gap: 10px;
         margin: 0;
         padding: 12px;
         border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
@@ -47,5 +51,13 @@
         list-style: none;
 
         overflow-y: auto;
+
+        > li {
+            margin-block-end: 10px;
+        }
+    }
+
+    .column-header {
+        cursor: grab;
     }
 }

@@ -12,6 +12,11 @@
 
     cursor: pointer;
 
+    /* Like monday: the dragged card tilts */
+    &.is-dragging {
+        rotate: 4deg;
+    }
+
     .card-title {
         margin: 0;
 

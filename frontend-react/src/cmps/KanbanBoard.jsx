@@ -1,6 +1,10 @@
+import { DragDropContext, Droppable } from '@hello-pangea/dnd'
 import { useSelector } from 'react-redux'
 
 import { getKanbanLists, getKanbanSettings } from '../services/board'
+import { moveItem } from '../services/util.service'
+import { moveKanbanTask, updateView } from '../store/actions/board.actions'
+import { showErrorMsg } from '../services/event-bus.service'
 import { KanbanColumn } from './KanbanColumn'
 
 // A Kanban view: one column per label of the view's status column (monday's "Kanban Column").
@@ -19,13 +23,56 @@ export function KanbanBoard({ board, view }) {
 
     const lists = getKanbanLists(board, settings, taskFilterBy)
 
+    async function onDragEnd({ type, draggableId, source, destination }) {
+        if (!destination) return
+        if (source.droppableId === destination.droppableId && source.index === destination.index) return
+
+        try {
+            if (type === 'COLUMN') {
+                const labelOrder = moveItem(lists.map(({ label }) => label.id), source.index, destination.index)
+                await updateView({ ...view, kanban: { ...view.kanban, labelOrder } })
+                return
+            }
+            // A card: placed between the shown cards around the drop spot (hidden ones keep their place)
+            const { label, cards } = lists.find(list => _getListId(list.label) === destination.droppableId)
+            const otherCards = cards.filter(({ task }) => task.id !== draggableId)
+            await moveKanbanTask(draggableId, {
+                columnId: settings.columnId,
+                labelId: label.id,
+                prevPos: otherCards[destination.index - 1]?.task.pos,
+                nextPos: otherCards[destination.index]?.task.pos,
+            })
+        } catch (err) {
+            showErrorMsg('Cannot move it there')
+        }
+    }
+
     return (
         <section className="kanban-board">
-            <div className="kanban-lists">
-                {lists.map(({ label, cards }) => (
-                    <KanbanColumn key={label.id} label={label} cards={cards} board={board} settings={settings} />
-                ))}
-            </div>
+            <DragDropContext onDragEnd={onDragEnd}>
+                <Droppable droppableId="kanban-lists" type="COLUMN" direction="horizontal">
+                    {provided => (
+                        <div className="kanban-lists" ref={provided.innerRef} {...provided.droppableProps}>
+                            {lists.map(({ label, cards }, idx) => (
+                                <KanbanColumn
+                                    key={label.id}
+                                    listId={_getListId(label)}
+                                    idx={idx}
+                                    label={label}
+                                    cards={cards}
+                                    board={board}
+                                    settings={settings} />
+                            ))}
+                            {provided.placeholder}
+                        </div>
+                    )}
+                </Droppable>
+            </DragDropContext>
         </section>
     )
+}
+
+// The empty label's id is '' - the drag and drop needs a non-empty one
+function _getListId(label) {
+    return 'label-' + label.id
 }

@@ -5,9 +5,9 @@
 
     overflow: auto;
 
+    /* Margins, not gap: the drag and drop measures them */
     .kanban-lists {
         display: flex;
-        gap: var(--spacing-medium);
         height: 100%;
     }
 

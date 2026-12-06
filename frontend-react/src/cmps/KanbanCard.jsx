@@ -3,13 +3,13 @@ import { formatDate } from '../services/util.service'
 import { TaskMembers } from './TaskMembers'
 
 // A Kanban card: the task's title and a chip per column the view shows on cards (empty values are hidden)
-export function KanbanCard({ task, board, settings }) {
+export function KanbanCard({ task, board, settings, isDragging = false }) {
     const cardColumns = settings.cardColumnIds
         .map(columnId => board.columns.find(column => column.id === columnId))
         .filter(Boolean)
 
     return (
-        <article className="kanban-card">
+        <article className={`kanban-card${isDragging ? ' is-dragging' : ''}`}>
             <h4 className="card-title">{task.title}</h4>
 
             <div className="card-chips">
