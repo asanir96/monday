@@ -26,19 +26,6 @@ const FEATURES = [
 
 export function HomePage() {
     logout()
-    const navigate = useNavigate()
-    async function onGuestLogin() {
-
-        try {
-            const users = await userService.getUsers()
-            const guest = users.find(user => user.username === 'guest')
-            await login({ username: guest.username, password: guest.password })
-            navigate('/board')
-        } catch (err) {
-            console.log(err)
-            showErrorMsg('Something went wrong.. please try again')
-        }
-    }
 
     return (
         <section className="home-page">
@@ -53,14 +40,14 @@ export function HomePage() {
                     {/* No login yet - does nothing for now */}
                     <Link to="/auth/login" className="home-login">Log in</Link>
                     {/* <button type="button" className="home-login">Log in</button> */}
-                    <button onClick={onGuestLogin} className="btn-home btn-home-primary btn-home-big">Get started →</button>
+                    <Link to="/board" className="btn-home btn-home-primary btn-home-big">Get started →</Link>
                 </nav>
             </header>
 
             <section className="home-hero">
                 <h1>One place for all<br />your team&apos;s work</h1>
                 <p>Plan projects, split them into tasks and follow every status - all on simple, colorful boards.</p>
-                <button onClick={onGuestLogin} className="btn-home btn-home-primary btn-home-big">Get started →</button>
+                <Link to="/board"  className="btn-home btn-home-primary btn-home-big">Get started →</Link>
                 <span className="home-hero-note">No sign up needed · Demo boards included</span>
 
                 <BoardPreview />

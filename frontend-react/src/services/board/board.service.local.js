@@ -19,13 +19,13 @@ window.bs = boardService
 
 // Same filter as the backend: title text (not case sensitive) and starred only
 async function query(filterBy = {}) {
-    const {_id:userId,isAdmin,isGuest} = userService.getLoggedinUser()
+    const loggedinUser = userService.getLoggedinUser()
 
     var boards = await storageService.query(STORAGE_KEY)
     const txt = (filterBy.txt || '').trim().toLowerCase()
     if (txt) boards = boards.filter(board => board.title.toLowerCase().includes(txt))
     if (filterBy.isStarred) boards = boards.filter(board => board.isStarred)
-    if (!isAdmin && !isGuest) boards = boards.filter(board => board.members.find(member => member._id === userId))
+    if (loggedinUser && !loggedinUser.isAdmin) boards = boards.filter(board => board.members.find(member => member._id === loggedinUser._id))
     return boards
 }
 
