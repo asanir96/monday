@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from 'react-router'
 import { useSelector } from 'react-redux'
 
 import { updateTask } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { InlineEdit } from './InlineEdit'
+import { TaskUpdates } from './TaskUpdates'
+import { TaskActivityLog } from './TaskActivityLog'
+import { TaskFiles } from './TaskFiles'
 
 const TABS = [
     { id: 'updates', title: 'Updates' },
@@ -14,12 +17,19 @@ const TABS = [
 
 // The task's side panel (monday's "item card"). A nested route of BoardDetails: /board/:boardId/task/:taskId
 // BoardDetails renders it in its <Outlet />, so the board stays on screen behind it.
-// For now the tabs are empty containers - their content (updates etc.) comes later, with sockets.
+// Updates: the task's comments. Files: the files in its files columns. Activity Log: what was done to it (written by the server).
 export function TaskDetails() {
     const { boardId, taskId } = useParams()
     const navigate = useNavigate()
     const board = useSelector(storeState => storeState.boardModule.board)
-    const [activeTab, setActiveTab] = useState('updates')
+    const location = useLocation()
+    // A link can ask for a tab: navigate(url, { state: { tab: 'files' } }) - the files cell does
+    const [activeTab, setActiveTab] = useState(location.state?.tab || 'updates')
+
+    // Asked again while the panel is already open (another task's files cell) - switch to that tab
+    useEffect(() => {
+        if (location.state?.tab) setActiveTab(location.state.tab)
+    }, [location.key])
 
     // BoardDetails only renders us once this board is loaded, so the task is either here or doesn't exist
     const { task, group } = _findTask(board, taskId)
@@ -76,11 +86,10 @@ export function TaskDetails() {
                 ))}
             </nav>
 
-            {/* Empty container for now - filled in later (sockets) */}
             <section className={`task-details-content ${activeTab}`}>
-                <p className="task-details-empty">
-                    No {TABS.find(tab => tab.id === activeTab).title.toLowerCase()} yet for this item
-                </p>
+                {activeTab === 'updates' && <TaskUpdates task={task} />}
+                {activeTab === 'activity' && <TaskActivityLog task={task} />}
+                {activeTab === 'files' && <TaskFiles task={task} />}
             </section>
         </aside>
     )

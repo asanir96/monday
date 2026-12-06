@@ -1,4 +1,5 @@
 import { boardService } from '../../services/board'
+import { useFileUpload } from '../../customHooks/useFileUpload'
 import { moveItem } from '../../services/util.service'
 import { store } from '../store'
 import {
@@ -12,7 +13,9 @@ import {
     SET_INDEX_BOARDS,
     SET_BOARDS_FILTER_BY,
     SET_INDEX_FILTER_BY,
-    SET_TASK_FILTER_BY
+    SET_TASK_FILTER_BY,
+    SET_FILE_UPLOAD_PROGRESS,
+    SET_CURR_UPLOADING_FILES
 } from '../reducers/board.reducer'
 
 // The sidebar's list (boardModule.boards), filtered by boardsFilterBy
@@ -124,8 +127,11 @@ export async function updateBoardOptimistic(board) {
     // Runs before the first await, so the screen updates in the same tick
     store.dispatch(getCmdUpdateBoard(board))
     try {
-        // Not dispatching the saved board: a slow response would overwrite a newer change
-        return await boardService.save(board)
+        // Not dispatching the saved board: a slow response would overwrite a newer change.
+        // Only its activities are taken - the server logs the changes, so it has the newest ones
+        const savedBoard = await boardService.save(board)
+        _mergeActivities(board._id, savedBoard?.activities)
+        return savedBoard
     } catch (err) {
         console.log('Cannot save board, rolling back', err)
         if (prevBoard) store.dispatch(getCmdUpdateBoard(prevBoard))
@@ -133,12 +139,17 @@ export async function updateBoardOptimistic(board) {
     }
 }
 
-export async function addFileToBoard(board,file) {
-    try {
+// Uploads one file to Cloudinary, showing it in the "Uploading files" dialog (UploadingDialog) with its progress.
+// Returns what a files column keeps of it: { name, type, size, url }
+export async function uploadFile(file) {
+    const uploadedFile = { name: file.name, type: file.type, size: file.size }
+    const { currUploadingFiles } = store.getState().boardModule
+    store.dispatch({ type: SET_FILE_UPLOAD_PROGRESS, fileUploadProgress: 0 })
+    store.dispatch({ type: SET_CURR_UPLOADING_FILES, currUploadingFiles: [...currUploadingFiles, uploadedFile] })
 
-    } catch (err) {
-
-    }
+    const result = await useFileUpload(file, progress => store.dispatch({ type: SET_FILE_UPLOAD_PROGRESS, fileUploadProgress: progress }))
+    uploadedFile.url = result.secure_url
+    return { ...uploadedFile }
 }
 
 // ---- Group & task CRUD ----
@@ -172,6 +183,33 @@ export function updateTask(groupId, taskToSave) {
 
 export function removeTask(groupId, taskId) {
     return _updateGroupTasks(groupId, tasks => tasks.filter(task => task.id !== taskId))
+}
+
+// Changes one cell of a task, using the task as it is in the store right now:
+// updateTaskValue(taskId, columnId, files => [...files, newFile]).
+// For changes that finish later (an upload) - the task may have changed meanwhile, and that change stays
+export function updateTaskValue(taskId, columnId, updateValue) {
+    const board = _getOpenBoard()
+    const group = board.groups.find(group => group.tasks.some(task => task.id === taskId))
+    if (!group) throw new Error('No such task')
+    const task = group.tasks.find(task => task.id === taskId)
+    return updateTask(group.id, { ...task, values: { ...task.values, [columnId]: updateValue(task.values[columnId]) } })
+}
+
+// ---- Task updates (comments) ----
+// Saved by the server first (it stamps who wrote it and when), then put in the store - no board save
+
+export async function addTaskComment(taskId, txt) {
+    const board = _getOpenBoard()
+    const comment = await boardService.addTaskComment(board._id, taskId, txt)
+    _updateTaskComments(board._id, taskId, comments => [...comments, comment])
+    return comment
+}
+
+export async function removeTaskComment(taskId, commentId) {
+    const board = _getOpenBoard()
+    await boardService.removeTaskComment(board._id, taskId, commentId)
+    _updateTaskComments(board._id, taskId, comments => comments.filter(comment => comment.id !== commentId))
 }
 
 // ---- Drag and drop ----
@@ -216,6 +254,30 @@ function _updateGroupTasks(groupId, updateTasks) {
         group.id === groupId ? { ...group, tasks: updateTasks(group.tasks) } : group
     )
     return updateBoardOptimistic({ ...board, groups })
+}
+
+// Changes one task's comments in the store only (the server already has them)
+function _updateTaskComments(boardId, taskId, updateComments) {
+    const board = store.getState().boardModule.board
+    if (board?._id !== boardId) return
+    const groups = board.groups.map(group => ({
+        ...group,
+        tasks: group.tasks.map(task => task.id === taskId ? { ...task, comments: updateComments(task.comments || []) } : task),
+    }))
+    store.dispatch(getCmdUpdateBoard({ ...board, groups }))
+}
+
+// Adds the activities the store doesn't have yet (saves can come back in any order - nothing is lost or doubled)
+function _mergeActivities(boardId, savedActivities) {
+    if (!savedActivities?.length) return
+    const { board: openBoard, boards } = store.getState().boardModule
+    const board = (openBoard?._id === boardId) ? openBoard : boards.find(b => b._id === boardId)
+    if (!board) return
+
+    const knownIds = new Set((board.activities || []).map(activity => activity.id))
+    const newActivities = savedActivities.filter(activity => !knownIds.has(activity.id))
+    if (!newActivities.length) return
+    store.dispatch(getCmdUpdateBoard({ ...board, activities: [...(board.activities || []), ...newActivities] }))
 }
 
 function _getOpenBoard() {

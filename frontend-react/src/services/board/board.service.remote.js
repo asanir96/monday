@@ -5,6 +5,8 @@ export const boardService = {
     getById,
     save,
     remove,
+    addTaskComment,
+    removeTaskComment,
 }
 
 // filterBy: { txt, isStarred } -> GET /api/board?txt=...&isStarred=true (the backend filters)
@@ -32,4 +34,13 @@ async function save(board) {
         savedBoard = await httpService.post('board', board)
     }
     return savedBoard
+}
+
+// A task's updates (comments) - saved by the server, which returns the saved comment
+function addTaskComment(boardId, taskId, txt) {
+    return httpService.post(`board/${boardId}/task/${taskId}/comment`, { txt })
+}
+
+function removeTaskComment(boardId, taskId, commentId) {
+    return httpService.delete(`board/${boardId}/task/${taskId}/comment/${commentId}`)
 }
