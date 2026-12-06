@@ -12,7 +12,7 @@
 
     .column-header {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         gap: var(--spacing-small);
         height: 40px;
         padding: 8px var(--spacing-medium);
@@ -40,21 +40,68 @@
         font-size: 14px;
     }
 
-    .column-cards {
-        display: flex;
-        flex-direction: column;
+    .column-body {
         flex: 1;
-        margin: 0;
         padding: 12px;
         border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
         background-color: var(--allgrey-background-color);
-        list-style: none;
 
         overflow-y: auto;
+    }
+
+    /* Tall enough to drop a card into an empty column */
+    .column-cards {
+        min-height: 40px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
 
         > li {
             margin-block-end: 10px;
         }
+    }
+
+    /* monday shows the "+" and "+ Add task" on hover */
+    .btn-add-card {
+        margin-inline-start: auto;
+        padding: 0 6px;
+        border: none;
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: inherit;
+        font-size: 18px;
+
+        cursor: pointer;
+        opacity: 0;
+
+        &:hover {
+            background-color: var(--primary-background-hover-color);
+        }
+    }
+
+    .add-card-form input {
+        width: 100%;
+        padding: 6px var(--spacing-small);
+        border: 1px solid transparent;
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: var(--primary-text-color);
+
+        opacity: 0;
+
+        &:focus {
+            border-color: var(--primary-color);
+            background-color: var(--primary-background-color);
+        }
+    }
+
+    &:hover .btn-add-card,
+    &:hover .add-card-form input,
+    .add-card-form input:focus,
+    .add-card-form input:not(:placeholder-shown) {
+        opacity: 1;
     }
 
     .column-header {
