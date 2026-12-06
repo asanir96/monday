@@ -120,6 +120,47 @@
             margin: 0;
         }
     }
+    .users-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        & li {
+
+            .user-preview{
+                display: flex;
+                align-items: center;
+                gap:0.5em;
+            }
+
+            .invite-btn{
+                margin-block: 0;
+                background-color: var(--primary-color);
+                border-radius: var(--border-radius-small);
+                color:white;
+            }
+            .invite-btn.disabled{
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+            .invite-btn:not(.disabled):hover{
+                opacity: 0.7;
+            }
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-block-end: var(--spacing-small);
+            gap: var(--spacing-small);
+            padding: var(--spacing-xs) 0;
+        }
+
+        li:has(.disabled){
+            opacity: 0.5;
+        }
+        .member-avatar {
+            margin: 0;
+        }
+    }
 
     .invite-form {
         display: flex;

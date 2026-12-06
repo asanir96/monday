@@ -14,8 +14,14 @@ export const userService = {
     saveLoggedinUser,
 }
 
-async function getUsers() {
-    const users = await storageService.query('user')
+async function getUsers(filterBy = { name: '' }) {
+    let users = await storageService.query('user')
+
+    if (filterBy.name) {
+        const regExp = new RegExp(filterBy.name, 'i')
+        users = users.filter(user => regExp.test(user.username))
+    }
+
     return users.map(user => {
         delete user.password
         return user
@@ -67,12 +73,14 @@ function getLoggedinUser() {
 }
 
 function saveLoggedinUser(user) {
+    console.log('user', user)
     user = {
         _id: user._id,
         username: user.username,
         imgUrl: user.imgUrl,
         score: user.score,
-        isAdmin: user.isAdmin
+        isAdmin: user.isAdmin,
+        isGuest: user.isGuest
     }
     sessionStorage.setItem(STORAGE_KEY_LOGGEDIN_USER, JSON.stringify(user))
     return user
@@ -111,6 +119,6 @@ async function _createGuest() {
         imgUrl: 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png',
     }
 
-    const newUser = await storageService.post('user', userCred)
+    const newUser = await storageService.post('user', user)
     console.log('newUser: ', newUser)
 }
