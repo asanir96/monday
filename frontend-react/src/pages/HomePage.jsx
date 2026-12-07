@@ -4,6 +4,8 @@ import { getStatusOption } from '../services/board'
 import { logout, login } from '../store/actions/user.actions'
 import { userService } from '../services/user'
 import { showErrorMsg } from '../services/event-bus.service'
+import { useEffect } from 'react'
+import { clearBoards } from '../store/actions/board.actions'
 // The landing page ("/") - what people see before entering the app. Full screen: no app header / sidebars.
 // Every "Get started" button leads into the app (/board). "Log in" does nothing yet - there's no real login.
 
@@ -25,8 +27,10 @@ const FEATURES = [
 ]
 
 export function HomePage() {
-    logout()
-
+    useEffect(() => {
+        clearBoards()
+    },[])
+    
     return (
         <section className="home-page">
             <header className="home-header">
@@ -47,7 +51,7 @@ export function HomePage() {
             <section className="home-hero">
                 <h1>One place for all<br />your team&apos;s work</h1>
                 <p>Plan projects, split them into tasks and follow every status - all on simple, colorful boards.</p>
-                <Link to="/board"  className="btn-home btn-home-primary btn-home-big">Get started →</Link>
+                <Link to="/board" className="btn-home btn-home-primary btn-home-big">Get started →</Link>
                 <span className="home-hero-note">No sign up needed · Demo boards included</span>
 
                 <BoardPreview />

@@ -3,6 +3,7 @@ import { useFileUpload } from '../../customHooks/useFileUpload'
 import { moveItem } from '../../services/util.service'
 import { store } from '../store'
 import {
+    CLEAR_BOARDS,
     ADD_BOARD,
     REMOVE_BOARD,
     SET_BOARDS,
@@ -80,6 +81,16 @@ export async function setSidebarView(view) {
     }
 }
 
+export async function clearBoards() {
+    try {
+        store.dispatch({
+            type: CLEAR_BOARDS,
+        })
+    } catch (err) {
+        console.log('Cannot clear board', err)
+        throw err
+    }
+}
 export async function removeBoard(boardId) {
     try {
         await boardService.remove(boardId)

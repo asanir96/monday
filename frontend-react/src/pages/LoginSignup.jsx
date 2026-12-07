@@ -10,6 +10,7 @@ import { ImgUploader } from '../cmps/ImgUploader'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { MondayImg } from '../cmps/MondayImg'
 import { Formik, useFormik } from 'formik';
+import { clearBoards } from '../store/actions/board.actions';
 
 export function LoginSignup() {
     const isSignup = !!useMatch('/auth/signup')
@@ -32,6 +33,7 @@ export function Login() {
     const navigate = useNavigate()
 
     useEffect(() => {
+        clearBoards()
         loadUsers()
     }, [])
 

@@ -14,7 +14,7 @@ export const SET_INDEX_BOARDS = 'SET_INDEX_BOARDS'
 export const SET_BOARDS_FILTER_BY = 'SET_BOARDS_FILTER_BY'
 export const SET_INDEX_FILTER_BY = 'SET_INDEX_FILTER_BY'
 export const SET_TASK_FILTER_BY = 'SET_TASK_FILTER_BY'
-
+export const CLEAR_BOARDS = 'CLEAR_BOARDS'
 // Two board lists, each with its own filter. Both filters go to the same backend query (GET /api/board),
 // so filtering one list never changes the other
 const initialState = {
@@ -38,8 +38,11 @@ export function boardReducer(state = initialState, action) {
     var boards
     var indexBoards
     switch (action.type) {
+        case CLEAR_BOARDS:
+            newState = { ...state, indexBoards: [], boards:[] }
+            break
         case SET_CURR_UPLOADING_FILES:
-            newState = { ...state, currUploadingFiles:  action.currUploadingFiles }
+            newState = { ...state, currUploadingFiles: action.currUploadingFiles }
             break
         case SET_IS_ADDING_BOARD:
             newState = { ...state, isAddingBoard: action.isAddingBoard }
