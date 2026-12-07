@@ -1,4 +1,4 @@
-import { boardService, getBoardViews, getFreePos, getGroupsWithPos, sortTasksByPos } from '../../services/board'
+import { boardService, getBoardViews, getEdgePos, getFreePos, getGroupsWithPos, sortTasksByPos } from '../../services/board'
 import { moveItem } from '../../services/util.service'
 import { store } from '../store'
 import {
@@ -168,7 +168,7 @@ export function addTask(groupId, task) {
     const groupsWithPos = getGroupsWithPos(board.groups)
     const groups = groupsWithPos.map(group => {
         if (group.id !== groupId) return group
-        const taskToAdd = task.pos === undefined ? { ...task, pos: getFreePos(groupsWithPos, group.tasks.at(-1)?.pos) } : task
+        const taskToAdd = task.pos === undefined ? { ...task, pos: getEdgePos(groupsWithPos) } : task
         return { ...group, tasks: sortTasksByPos([...group.tasks, taskToAdd]) }
     })
     return updateBoardOptimistic({ ...board, groups })

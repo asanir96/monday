@@ -184,6 +184,12 @@ export function getFreePos(groups, prevPos, nextPos) {
     return getPosBetween(_max(allPos))
 }
 
+// A pos before or after every task on the board: a new task at the top or the bottom of a list
+export function getEdgePos(groups, isAtTop = false) {
+    const allPos = groups.flatMap(group => group.tasks.map(task => task.pos))
+    return isAtTop ? getPosBetween(undefined, _min(allPos)) : getPosBetween(_max(allPos))
+}
+
 function _min(nums) {
     return nums.length ? Math.min(...nums) : undefined
 }
