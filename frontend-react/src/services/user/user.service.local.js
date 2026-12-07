@@ -58,8 +58,12 @@ async function login(userCred) {
 
 async function signup(userCred) {
     if (!userCred.imgUrl) userCred.imgUrl = 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png'
-    userCred.score = 10000
 
+    const users = await getUsers()
+    const matchedUser = users.find(user => user.username === userCred.username)
+    
+    if (matchedUser) throw new Error('User already exists')
+        
     const user = await storageService.post('user', userCred)
     return saveLoggedinUser(user)
 }
