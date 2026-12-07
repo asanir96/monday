@@ -6,5 +6,8 @@
     "loginSignup":{
         "loginImg":"https://dapulse-res.cloudinary.com/image/upload/uploads/growth-pla/login-page-50-50-ab-test-right-side-image-v2.png",
         "signupImg":"https://dapulse-res.cloudinary.com/image/upload/growth-funnel-experience/signup-flow-with-ai-images/aiwp-packaged-solutions-base-image.png"
+    },
+    "main-loader":{
+        "loader":"https://cdn.monday.com/images/loader/loader.gif"
     }
 }

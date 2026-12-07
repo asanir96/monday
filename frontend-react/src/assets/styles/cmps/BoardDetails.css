@@ -10,7 +10,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto minmax(0, 1fr);
 
-    > .board-header {
+    >.board-header {
         grid-column: 1;
         grid-row: 1;
         padding: 18px 39px 0 38px;
@@ -18,31 +18,46 @@
         container: board-header / inline-size;
     }
 
-    > .group-list {
+    >.group-list {
         grid-column: 1;
         grid-row: 2;
         min-height: 0;
     }
 
-    > .task-details {
+    >.task-details {
         grid-column: 2;
         grid-row: 1 / -1;
     }
 }
 
+.loader-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .monday-loader {
+        width: 90px;
+        height: auto;
+        margin: auto;
+    }
+}
+
+
 /* On a board page the panel itself doesn't scroll - the groups area does (one scroller, also what the drag and drop needs) */
-.app-layout > .app-main:has(> .board-details) {
+.app-layout>.app-main:has(> .board-details) {
     overflow: hidden;
 }
 
 @media (max-width: 1023px) {
-    .board-details > .board-header {
+    .board-details>.board-header {
         padding-top: var(--spacing-medium);
     }
 }
 
 @media (max-width: 639px) {
-    .board-details > .board-header {
+    .board-details>.board-header {
         padding-top: 12px;
     }
 
@@ -50,12 +65,12 @@
     .board-details:has(> .task-details) {
         grid-template-columns: 0 minmax(0, 1fr);
 
-        > .board-header,
-        > .group-list {
+        >.board-header,
+        >.group-list {
             visibility: hidden;
         }
 
-        > .task-details {
+        >.task-details {
             width: 100%;
         }
     }

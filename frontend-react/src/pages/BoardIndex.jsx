@@ -6,7 +6,7 @@ import { showErrorMsg } from '../services/event-bus.service'
 import { useBoardCrud } from '../customHooks/useBoardCrud'
 import { BoardTable } from '../cmps/BoardTable'
 import { BoardFilter } from '../cmps/BoardFilter'
-
+import { MondayImg } from '../cmps/MondayImg'
 // "Manage your boards" page (/board): list, filter, create, rename, delete and open boards
 export function BoardIndex() {
     // This page's own list (not the sidebar's boards): only the boards that match filterBy
@@ -54,6 +54,9 @@ export function BoardIndex() {
         if (filterBy.txt) return `No boards match "${filterBy.txt}"`
         return 'No boards yet - create your first one.'
     }
+
+    if (!boards || !boards.length) return <div className='loader-container'><MondayImg section="main-loader" name="loader" className='monday-loader' /></div>
+
 
     return (
         <section className="board-index">

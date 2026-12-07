@@ -7,6 +7,7 @@ import { getDefaultTaskFilter } from '../services/board'
 import { showErrorMsg } from '../services/event-bus.service'
 import { BoardHeader } from '../cmps/BoardHeader'
 import { GroupList } from '../cmps/GroupList'
+import { MondayImg } from '../cmps/MondayImg'
 
 export function BoardDetails() {
     const { boardId } = useParams()
@@ -36,7 +37,7 @@ export function BoardDetails() {
     }, [boardId])
 
     // The store may still hold the previously open board - never show it under this board's url
-    if (!board || board._id !== boardId) return <div>Loading...</div>
+    if (!board || board._id !== boardId) return <div className='loader-container'><MondayImg section="main-loader" name="loader" className='monday-loader' /></div>
 
     return (
         <section className="board-details">
