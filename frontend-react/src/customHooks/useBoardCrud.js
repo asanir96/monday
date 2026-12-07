@@ -43,6 +43,7 @@ export function useBoardCrud() {
             showSuccessMsg('Board removed')
         } catch (err) {
             showErrorMsg('Could not remove board')
+            throw err
         }
     }
 
