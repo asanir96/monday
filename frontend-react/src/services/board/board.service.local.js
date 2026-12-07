@@ -29,8 +29,13 @@ async function query(filterBy = {}) {
     return boards
 }
 
-function getById(boardId) {
-    return storageService.get(STORAGE_KEY, boardId)
+async function getById(boardId) {
+    const loggedinUser = userService.getLoggedinUser()
+    const board = await storageService.get(STORAGE_KEY, boardId)
+
+    if (loggedinUser && !loggedinUser.isAdmin && !_isMemberOfBoard(board, loggedinUser)) throw new Error('Not authorized')
+
+    return board
 }
 
 async function remove(boardId) {
@@ -54,4 +59,9 @@ function _createBoards() {
     if (!boards || !boards.length) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(demoBoards))
     }
+}
+
+function _isMemberOfBoard(board, user) {
+    const member = board.members.find(member => member._id === user._id)
+    return !!member
 }
