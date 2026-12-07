@@ -1,20 +1,37 @@
 import { useState } from 'react'
-import { DragDropContext, Droppable } from '@hello-pangea/dnd'
 import { useSelector } from 'react-redux'
+import {
+    DndContext, DragOverlay, KeyboardSensor, MeasuringStrategy, PointerSensor, closestCenter, useSensor, useSensors,
+} from '@dnd-kit/core'
+import { SortableContext, arrayMove, horizontalListSortingStrategy, sortableKeyboardCoordinates } from '@dnd-kit/sortable'
+import { getEventCoordinates } from '@dnd-kit/utilities'
 
 import { getKanbanLists, getKanbanSettings } from '../services/board'
-import { moveItem } from '../services/util.service'
+import { useStableIds } from '../customHooks/useStableIds'
 import { moveKanbanTask, updateView } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
-import { KanbanColumn } from './KanbanColumn'
+import { KanbanColumn, KanbanColumnContent } from './KanbanColumn'
+import { KanbanCard } from './KanbanCard'
+
+// Cards move between columns during a drag, so the drop targets are measured on every change
+const MEASURING = { droppable: { strategy: MeasuringStrategy.Always } }
 
 // A Kanban view: one column per label of the view's status column (monday's "Kanban Column").
 // It shares the table's search (taskFilterBy)
 export function KanbanBoard({ board, view }) {
     const taskFilterBy = useSelector(storeState => storeState.boardModule.taskFilterBy)
     const settings = getKanbanSettings(view, board)
-    // The card being dragged: { fromListId, toListId } - the counts follow it before the drop, like monday
-    const [cardDrag, setCardDrag] = useState(null)
+    const [activeDrag, setActiveDrag] = useState(null) // { type: 'CARD' | 'COLUMN', id }
+    // While a card is dragged: each list's task ids, with the card in the list it's over
+    const [dragCardIds, setDragCardIds] = useState(null)
+    // Like monday (dnd-kit too): a drag starts after 3px, and the drop has no animation (DragOverlay)
+    const sensors = useSensors(
+        // dnd-kit starts after more than the distance: 2 is monday's 3px
+        useSensor(PointerSensor, { activationConstraint: { distance: 2 } }),
+        useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    )
+    const lists = settings.columnId ? getKanbanLists(board, settings, taskFilterBy) : []
+    const listIds = useStableIds(lists.map(({ label }) => _getListId(label)))
 
     if (!settings.columnId) {
         return (
@@ -24,67 +41,149 @@ export function KanbanBoard({ board, view }) {
         )
     }
 
-    const lists = getKanbanLists(board, settings, taskFilterBy)
+    const cardById = Object.fromEntries(lists.flatMap(({ cards }) => cards.map(card => [card.task.id, card])))
+    const cardIds = dragCardIds || _getCardIds(lists)
 
-    function onDragUpdate({ type, source, destination }) {
-        if (type === 'CARD') setCardDrag({ fromListId: source.droppableId, toListId: destination?.droppableId })
+    // Like monday, only the pointer counts: the column is the one its x is in (the gap before a column
+    // belongs to it), and the slot is the card whose center is nearest to its y
+    function detectCollision(args) {
+        const { active, pointerCoordinates, droppableContainers, droppableRects } = args
+        // The keyboard has no pointer: a column only goes over columns
+        if (!pointerCoordinates) {
+            if (active.data.current.type === 'CARD') return closestCenter(args)
+            return closestCenter({ ...args, droppableContainers: droppableContainers.filter(({ data }) => data.current?.type === 'COLUMN') })
+        }
+        const columnRects = droppableContainers
+            .filter(container => container.data.current?.type === 'COLUMN' && droppableRects.get(container.id))
+            .map(container => ({ id: container.id, rect: droppableRects.get(container.id) }))
+            .sort((column1, column2) => column1.rect.left - column2.rect.left)
+        const column = columnRects.find(({ rect }) => pointerCoordinates.x <= rect.right) || columnRects.at(-1)
+        if (!column) return []
+        if (active.data.current.type === 'COLUMN') return [{ id: column.id }]
+
+        const cardRects = (cardIds[column.id] || [])
+            .map(id => ({ id, rect: droppableRects.get(id) }))
+            .filter(({ rect }) => rect)
+        if (!cardRects.length) return [{ id: column.id }]
+        const distances = cardRects.map(({ rect }) => Math.abs(rect.top + rect.height / 2 - pointerCoordinates.y))
+        return [{ id: cardRects[distances.indexOf(Math.min(...distances))].id }]
     }
 
-    function getCountChange(listId) {
-        if (!cardDrag || cardDrag.fromListId === cardDrag.toListId) return 0
-        if (listId === cardDrag.fromListId) return -1
-        if (listId === cardDrag.toListId) return 1
-        return 0
+    function onDragStart({ active }) {
+        setActiveDrag({ type: active.data.current.type, id: active.id })
+        if (active.data.current.type === 'CARD') setDragCardIds(_getCardIds(lists))
     }
 
-    async function onDragEnd({ type, draggableId, source, destination }) {
-        setCardDrag(null)
-        if (!destination) return
-        if (source.droppableId === destination.droppableId && source.index === destination.index) return
-
-        try {
-            if (type === 'COLUMN') {
-                const labelOrder = moveItem(lists.map(({ label }) => label.id), source.index, destination.index)
-                await updateView({ ...view, kanban: { ...view.kanban, labelOrder } })
-                return
+    // A card over another column moves into it, above or below the card the pointer is over
+    function onDragOver({ active, over, activatorEvent, delta }) {
+        if (active.data.current.type !== 'CARD' || !over) return
+        setDragCardIds(ids => {
+            const fromListId = _findListId(ids, active.id)
+            const toListId = ids[over.id] ? over.id : _findListId(ids, over.id)
+            if (!toListId || fromListId === toListId) return ids
+            const pointerY = getEventCoordinates(activatorEvent).y + delta.y
+            const overIdx = ids[toListId].indexOf(over.id)
+            const isBelow = overIdx !== -1 && pointerY > over.rect.top + over.rect.height / 2
+            const idx = overIdx === -1 ? ids[toListId].length : overIdx + (isBelow ? 1 : 0)
+            return {
+                ...ids,
+                [fromListId]: ids[fromListId].filter(id => id !== active.id),
+                [toListId]: ids[toListId].toSpliced(idx, 0, active.id),
             }
-            // A card: placed between the shown cards around the drop spot (hidden ones keep their place)
-            const { label, cards } = lists.find(list => _getListId(list.label) === destination.droppableId)
-            const otherCards = cards.filter(({ task }) => task.id !== draggableId)
-            await moveKanbanTask(draggableId, {
+        })
+    }
+
+    function onDragEnd({ active, over }) {
+        const ids = dragCardIds
+        setActiveDrag(null)
+        setDragCardIds(null)
+        if (!over) return
+        if (active.data.current.type === 'COLUMN') onDropColumn(active.id, over.id)
+        else onDropCard(ids, active.id, over.id)
+    }
+
+    function onDragCancel() {
+        setActiveDrag(null)
+        setDragCardIds(null)
+    }
+
+    async function onDropColumn(listId, overListId) {
+        if (listId === overListId) return
+        const labelOrder = arrayMove(listIds, listIds.indexOf(listId), listIds.indexOf(overListId))
+            .map(id => lists.find(({ label }) => _getListId(label) === id).label.id)
+        try {
+            await updateView({ ...view, kanban: { ...view.kanban, labelOrder } })
+        } catch (err) {
+            showErrorMsg('Cannot move it there')
+        }
+    }
+
+    // The card is placed between the shown cards around it (hidden ones keep their place)
+    async function onDropCard(ids, taskId, overId) {
+        const listId = _findListId(ids, taskId)
+        const listIds = ids[listId]
+        const overIdx = listIds.indexOf(overId)
+        const finalIds = overIdx === -1 ? listIds : arrayMove(listIds, listIds.indexOf(taskId), overIdx)
+        const idx = finalIds.indexOf(taskId)
+        const fromList = lists.find(({ cards }) => cards.some(({ task }) => task.id === taskId))
+        if (_getListId(fromList.label) === listId && fromList.cards[idx]?.task.id === taskId) return
+
+        const { label } = lists.find(list => _getListId(list.label) === listId)
+        try {
+            await moveKanbanTask(taskId, {
                 columnId: settings.columnId,
                 labelId: label.id,
-                prevPos: otherCards[destination.index - 1]?.task.pos,
-                nextPos: otherCards[destination.index]?.task.pos,
+                prevPos: cardById[finalIds[idx - 1]]?.task.pos,
+                nextPos: cardById[finalIds[idx + 1]]?.task.pos,
             })
         } catch (err) {
             showErrorMsg('Cannot move it there')
         }
     }
 
+    const columnProps = { board, viewId: view.id, settings }
+    const activeList = activeDrag?.type === 'COLUMN' && lists.find(({ label }) => _getListId(label) === activeDrag.id)
+    const activeCard = activeDrag?.type === 'CARD' && cardById[activeDrag.id]
+
     return (
         <section className="kanban-board">
-            <DragDropContext onDragUpdate={onDragUpdate} onDragEnd={onDragEnd}>
-                <Droppable droppableId="kanban-lists" type="COLUMN" direction="horizontal">
-                    {provided => (
-                        <div className="kanban-lists" ref={provided.innerRef} {...provided.droppableProps}>
-                            {lists.map(({ label, cards }, idx) => (
+            <DndContext
+                sensors={sensors}
+                collisionDetection={detectCollision}
+                measuring={MEASURING}
+                onDragStart={onDragStart}
+                onDragOver={onDragOver}
+                onDragEnd={onDragEnd}
+                onDragCancel={onDragCancel}
+            >
+                <SortableContext items={listIds} strategy={horizontalListSortingStrategy}>
+                    <div className="kanban-lists">
+                        {lists.map(({ label }) => {
+                            const listId = _getListId(label)
+                            return (
                                 <KanbanColumn
-                                    key={label.id}
-                                    listId={_getListId(label)}
-                                    idx={idx}
+                                    key={listId}
+                                    listId={listId}
                                     label={label}
-                                    cards={cards}
-                                    count={cards.length + getCountChange(_getListId(label))}
-                                    board={board}
-                                    viewId={view.id}
-                                    settings={settings} />
-                            ))}
-                            {provided.placeholder}
-                        </div>
+                                    cards={cardIds[listId].map(id => cardById[id]).filter(Boolean)}
+                                    {...columnProps} />
+                            )
+                        })}
+                    </div>
+                </SortableContext>
+
+                <DragOverlay dropAnimation={null}>
+                    {activeList && (
+                        <KanbanColumnContent
+                            listId={_getListId(activeList.label)}
+                            label={activeList.label}
+                            cards={activeList.cards}
+                            isOverlay
+                            {...columnProps} />
                     )}
-                </Droppable>
-            </DragDropContext>
+                    {activeCard && <KanbanCard {...activeCard} {...columnProps} isOverlay />}
+                </DragOverlay>
+            </DndContext>
         </section>
     )
 }
@@ -92,4 +191,12 @@ export function KanbanBoard({ board, view }) {
 // The empty label's id is '' - the drag and drop needs a non-empty one
 function _getListId(label) {
     return 'label-' + label.id
+}
+
+function _getCardIds(lists) {
+    return Object.fromEntries(lists.map(({ label, cards }) => [_getListId(label), cards.map(({ task }) => task.id)]))
+}
+
+function _findListId(cardIds, taskId) {
+    return Object.keys(cardIds).find(listId => cardIds[listId].includes(taskId))
 }

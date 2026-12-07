@@ -8,7 +8,7 @@ import { InlineEdit } from './InlineEdit'
 import { TaskMembers } from './TaskMembers'
 
 // A Kanban card: the task's title and a chip per column the view shows on cards (empty values are hidden)
-export function KanbanCard({ task, group, board, viewId, settings, isDragging = false }) {
+export function KanbanCard({ task, group, board, viewId, settings, isOverlay = false }) {
     const navigate = useNavigate()
 
     async function onRenameTask(title) {
@@ -25,11 +25,17 @@ export function KanbanCard({ task, group, board, viewId, settings, isDragging = 
 
     return (
         <article
-            className={`kanban-card${isDragging ? ' is-dragging' : ''}`}
+            className={`kanban-card${isOverlay ? ' is-overlay' : ''}`}
             onClick={() => navigate(`/board/${board._id}/views/${viewId}/task/${task.id}`)}
         >
-            {/* Like monday: the title renames in place, the rest of the card opens the task */}
-            <h4 className="card-title" onClick={ev => ev.stopPropagation()}>
+            {/* Like monday: the title renames in place, the rest of the card opens the task.
+                Typing in the rename input (selecting text, Space) doesn't drag the card */}
+            <h4
+                className="card-title"
+                onClick={ev => ev.stopPropagation()}
+                onPointerDown={ev => ev.target.closest('input') && ev.stopPropagation()}
+                onKeyDown={ev => ev.target.closest('input') && ev.stopPropagation()}
+            >
                 <InlineEdit value={task.title} placeholder="Item name" onSave={onRenameTask} />
             </h4>
 

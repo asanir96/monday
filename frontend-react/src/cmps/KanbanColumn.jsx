@@ -1,23 +1,53 @@
 import { useState } from 'react'
-import { Draggable, Droppable } from '@hello-pangea/dnd'
+import { SortableContext, defaultAnimateLayoutChanges, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
+import { CSS } from '@dnd-kit/utilities'
 
-import { boardService, getFreePos, getGroupsWithPos } from '../services/board'
+import { boardService, getEdgePos, getGroupsWithPos } from '../services/board'
+import { useStableIds } from '../customHooks/useStableIds'
 import { addGroup, addTask } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { useNewTaskMsg } from '../customHooks/useNewTaskMsg'
 import { KanbanCard } from './KanbanCard'
 
-// One Kanban column: a label and its cards. The header takes the label's color
-// (the default label - Not started / empty - keeps its dark grey, like monday) and is the column's drag handle
-export function KanbanColumn({ listId, idx, label, cards, count, board, viewId, settings }) {
+// monday's slide: the other cards and columns make room in 0.2s
+const TRANSITION = { duration: 200, easing: 'ease' }
+
+// Cards slide while a drag moves them between columns, but a dropped card is in its place at once, like monday
+function animateLayoutChanges(args) {
+    return args.isSorting && defaultAnimateLayoutChanges({ ...args, wasDragging: true })
+}
+
+// One Kanban column, sortable by its header. The dragged column leaves an empty slot
+export function KanbanColumn(props) {
+    const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
+        id: props.listId,
+        data: { type: 'COLUMN' },
+        transition: TRANSITION,
+    })
+
+    return (
+        <KanbanColumnContent
+            {...props}
+            columnRef={setNodeRef}
+            style={{ transform: CSS.Translate.toString(transform), transition }}
+            handleProps={{ ref: setActivatorNodeRef, ...attributes, ...listeners }}
+            isPlaceholder={isDragging} />
+    )
+}
+
+// A label and its cards. The header takes the label's color (the default label - Not started / empty -
+// keeps its dark grey, like monday). In the drag overlay it's a picture of the column: no drag and drop inside
+export function KanbanColumnContent({
+    listId, label, cards, board, viewId, settings, columnRef, style, handleProps, isPlaceholder = false, isOverlay = false,
+}) {
     const isDefaultLabel = label.id === 'notStarted' || label.id === ''
     const [newTaskTitle, setNewTaskTitle] = useState('')
     const { showNewTaskMsg } = useNewTaskMsg()
+    const cardIds = useStableIds(cards.map(({ task }) => task.id))
 
     // Like monday: the new task gets this column's label and goes into the board's first group
     async function onAddTask(title, isAtTop) {
-        const groups = getGroupsWithPos(board.groups)
-        const pos = isAtTop ? getFreePos(groups, undefined, cards[0]?.task.pos) : getFreePos(groups, cards.at(-1)?.task.pos)
+        const pos = getEdgePos(getGroupsWithPos(board.groups), isAtTop)
         const emptyTask = boardService.getEmptyTask(title, board)
         const task = { ...emptyTask, pos, values: { ...emptyTask.values, [settings.columnId]: label.id } }
         const firstGroup = board.groups[0]
@@ -39,55 +69,67 @@ export function KanbanColumn({ listId, idx, label, cards, count, board, viewId, 
         onAddTask(title, false)
     }
 
+    const cardProps = { board, viewId, settings }
+    const className = `kanban-column${isDefaultLabel ? ' is-default' : ''}${isPlaceholder ? ' is-placeholder' : ''}${isOverlay ? ' is-overlay' : ''}`
+
     return (
-        <Draggable draggableId={listId} index={idx}>
-            {(provided, snapshot) => (
-                <section
-                    className={`kanban-column${isDefaultLabel ? ' is-default' : ''}${snapshot.isDragging ? ' is-dragging' : ''}`}
-                    ref={provided.innerRef}
-                    {...provided.draggableProps}
-                    style={{ ...provided.draggableProps.style, '--label-color': label.color }}
+        <section className={className} ref={columnRef} style={{ ...style, '--label-color': label.color }}>
+            <header className="column-header" {...handleProps}>
+                <span className="column-title">{label.title}</span>
+                <span className="column-count">{cards.length}</span>
+                <button
+                    className="btn-add-card"
+                    title="New task"
+                    onClick={() => onAddTask('New Task', true)}
+                    onKeyDown={ev => ev.stopPropagation()}
                 >
-                    <header className="column-header" {...provided.dragHandleProps}>
-                        <span className="column-title">{label.title}</span>
-                        <span className="column-count">{count}</span>
-                        <button className="btn-add-card" title="New task" onClick={() => onAddTask('New Task', true)}>+</button>
-                    </header>
+                    +
+                </button>
+            </header>
 
-                    <div className="column-body">
-                        <Droppable droppableId={listId} type="CARD">
-                            {provided => (
-                                <ul className="column-cards" ref={provided.innerRef} {...provided.droppableProps}>
-                                    {cards.map(({ task, group }, cardIdx) => (
-                                        <Draggable key={task.id} draggableId={task.id} index={cardIdx}>
-                                            {(provided, snapshot) => (
-                                                <li ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
-                                                    <KanbanCard
-                                                        task={task}
-                                                        group={group}
-                                                        board={board}
-                                                        viewId={viewId}
-                                                        settings={settings}
-                                                        isDragging={snapshot.isDragging} />
-                                                </li>
-                                            )}
-                                        </Draggable>
-                                    ))}
-                                    {provided.placeholder}
-                                </ul>
-                            )}
-                        </Droppable>
+            <div className="column-body">
+                <ul className="column-cards">
+                    {isOverlay
+                        ? cards.map(card => <li key={card.task.id}><KanbanCard {...card} {...cardProps} /></li>)
+                        : (
+                            <SortableContext id={listId} items={cardIds} strategy={verticalListSortingStrategy}>
+                                {cards.map(card => <SortableCard key={card.task.id} card={card} {...cardProps} />)}
+                            </SortableContext>
+                        )}
+                </ul>
 
-                        <form className="add-card-form" onSubmit={onSubmitNewTask}>
-                            <input
-                                value={newTaskTitle}
-                                placeholder="+ Add task"
-                                onChange={ev => setNewTaskTitle(ev.target.value)}
-                                onBlur={onSubmitNewTask} />
-                        </form>
-                    </div>
-                </section>
-            )}
-        </Draggable>
+                {!isOverlay && (
+                    <form className="add-card-form" onSubmit={onSubmitNewTask}>
+                        <input
+                            value={newTaskTitle}
+                            placeholder="+ Add task"
+                            onChange={ev => setNewTaskTitle(ev.target.value)}
+                            onBlur={onSubmitNewTask} />
+                    </form>
+                )}
+            </div>
+        </section>
+    )
+}
+
+// The dragged card leaves an empty slot; the overlay (KanbanBoard) follows the pointer
+function SortableCard({ card, ...cardProps }) {
+    const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+        id: card.task.id,
+        data: { type: 'CARD' },
+        transition: TRANSITION,
+        animateLayoutChanges,
+    })
+
+    return (
+        <li
+            ref={setNodeRef}
+            className={isDragging ? 'is-placeholder' : ''}
+            style={{ transform: CSS.Translate.toString(transform), transition }}
+            {...attributes}
+            {...listeners}
+        >
+            <KanbanCard {...card} {...cardProps} />
+        </li>
     )
 }

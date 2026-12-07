@@ -27,7 +27,6 @@
         background-color: var(--scrollbar-color);
     }
 
-    /* Margins, not gap: the drag and drop measures them */
     .kanban-lists {
         display: flex;
         flex: 1;

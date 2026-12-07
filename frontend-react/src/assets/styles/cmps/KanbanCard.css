@@ -12,9 +12,10 @@
 
     cursor: pointer;
 
-    /* Like monday: the dragged card tilts */
-    &.is-dragging {
-        rotate: 4deg;
+    /* Like monday: the dragged card tilts at once */
+    &.is-overlay {
+        transform: rotate3d(1, 1, 1, 6deg);
+        cursor: grabbing;
     }
 
     .card-title {

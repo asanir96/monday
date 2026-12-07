@@ -6,8 +6,15 @@
     height: 100%;
     margin-inline-end: var(--spacing-medium);
 
-    &.is-dragging {
+    /* The dragged column's slot stays empty; the overlay follows the pointer */
+    &.is-placeholder {
+        opacity: 0;
+    }
+
+    &.is-overlay {
+        height: 100%;
         rotate: 2deg;
+        cursor: grabbing;
     }
 
     .column-header {
@@ -49,15 +56,18 @@
         overflow-y: auto;
     }
 
-    /* Tall enough to drop a card into an empty column */
     .column-cards {
-        min-height: 40px;
         margin: 0;
         padding: 0;
         list-style: none;
 
         > li {
             margin-block-end: 10px;
+
+            /* The dragged card's slot */
+            &.is-placeholder {
+                opacity: 0;
+            }
         }
     }
 
