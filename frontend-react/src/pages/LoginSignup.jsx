@@ -178,7 +178,7 @@ export function Signup() {
         setCredentials({ ...credentials, [field]: value })
     }
 
-    async function onSignup(credentials,ev) {
+    async function onSignup(credentials, ev) {
         if (ev) ev.preventDefault()
 
         if (!credentials.username || !credentials.password || !credentials.fullname) return
@@ -187,6 +187,7 @@ export function Signup() {
             clearState()
             navigate('/board')
         } catch (err) {
+            console.log('Hi', err)
             throw err
         }
 
@@ -220,11 +221,14 @@ export function Signup() {
                     try {
                         await onSignup(values)
                     } catch (err) {
-                        console.log(err)
-                        if (err='user already exists')
-                        setErrors({
-                            username: err,
-                        })
+                        const errorMsg = err.response ? err.response.data.msg : err.message
+                        
+                        if (errorMsg === 'Username already taken') {
+                            setErrors({
+                                username: 'Username already taken',
+                            })
+                        }
+
                     } finally {
                         setSubmitting(false)
 

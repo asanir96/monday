@@ -50,10 +50,14 @@ async function update({ _id, score }) {
 
 async function login(userCred) {
     const users = await storageService.query('user')
-    const user = users.find(user => user.username === userCred.username)
+    const user = users.find(user =>
+        user.username === userCred.username &&
+        user.password === userCred.password
+    )
 
-    if (user) return saveLoggedinUser(user)
-    else throw 'could not find user'
+    if (!user) throw new Error('Invalid username or password')
+
+    return saveLoggedinUser(user)
 }
 
 async function signup(userCred) {
@@ -61,9 +65,9 @@ async function signup(userCred) {
 
     const users = await getUsers()
     const matchedUser = users.find(user => user.username === userCred.username)
-    
-    if (matchedUser) throw new Error('User already exists')
-        
+
+    if (matchedUser) throw new Error('Username already taken')
+
     const user = await storageService.post('user', userCred)
     return saveLoggedinUser(user)
 }
