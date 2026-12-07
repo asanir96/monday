@@ -26,13 +26,26 @@
         line-height: 18px;
         overflow-wrap: anywhere;
 
-        /* The title wraps on a card (InlineEdit is one line in the table) */
+        /* monday's values (research/kanban-inputs-limit-sort): the title wraps on a card (InlineEdit is one
+           line in the table), and edits in a textarea of up to 3 lines */
         .inline-edit:not(.editing) {
+            padding: 0 8px 0 2px;
             white-space: normal;
         }
 
         .inline-edit.editing {
+            display: block;
             width: 100%;
+            min-height: 20px;
+            max-height: 56px;
+            padding: 0 6px 0 2px;
+            border-color: var(--primary-text-color);
+            background-color: var(--primary-background-color);
+
+            line-height: 18px;
+
+            resize: none;
+            overflow-y: auto;
         }
     }
 

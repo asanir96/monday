@@ -1,4 +1,6 @@
-import { boardService, getBoardViews, getEdgePos, getFreePos, getGroupsWithPos, sortTasksByPos } from '../../services/board'
+import {
+    boardService, getActiveSortRules, getBoardViews, getEdgePos, getFreePos, getGroupsWithPos, sortTasksByPos,
+} from '../../services/board'
 import { moveItem } from '../../services/util.service'
 import { store } from '../store'
 import {
@@ -12,7 +14,8 @@ import {
     SET_INDEX_BOARDS,
     SET_BOARDS_FILTER_BY,
     SET_INDEX_FILTER_BY,
-    SET_TASK_FILTER_BY
+    SET_TASK_FILTER_BY,
+    SET_TASK_SORT_BY
 } from '../reducers/board.reducer'
 
 // The sidebar's list (boardModule.boards), filtered by boardsFilterBy
@@ -56,6 +59,24 @@ export function setTaskFilterBy(filterBy) {
 export function bringBackTask(taskId) {
     const { shownTaskIds } = store.getState().boardModule.taskFilterBy
     setTaskFilterBy({ shownTaskIds: [...shownTaskIds, taskId] })
+}
+
+// A view's sort, until it's saved to the view (or the board is left)
+export function setViewSortBy(viewId, sortBy) {
+    const { taskSortBy } = store.getState().boardModule
+    store.dispatch({ type: SET_TASK_SORT_BY, taskSortBy: { ...taskSortBy, [viewId]: sortBy } })
+}
+
+export function resetTaskSortBy() {
+    store.dispatch({ type: SET_TASK_SORT_BY, taskSortBy: {} })
+}
+
+// "Save to this view": the sort becomes the view's own, and comes back after a reload
+export async function saveViewSortBy(view, sortBy) {
+    await updateView({ ...view, sortBy: getActiveSortRules(sortBy) })
+    const taskSortBy = { ...store.getState().boardModule.taskSortBy }
+    delete taskSortBy[view.id]
+    store.dispatch({ type: SET_TASK_SORT_BY, taskSortBy })
 }
 
 export async function loadBoard(boardId) {

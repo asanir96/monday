@@ -1,0 +1,132 @@
+/* monday's Sort menu (research/kanban-inputs-limit-sort, monday-13 to 15) */
+.btn-toolbar-item.is-active {
+    background-color: var(--primary-selected-color);
+
+    &:hover {
+        background-color: var(--primary-selected-hover-color);
+    }
+}
+
+.popover.sort-menu {
+    width: 552px;
+    padding: var(--spacing-medium) var(--spacing-large) var(--spacing-medium) var(--spacing-medium);
+
+    color: var(--primary-text-color);
+    font-size: 14px;
+
+    .sort-menu-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-block-end: var(--spacing-large);
+
+        > h4 {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+
+            font-size: 16px;
+            font-weight: var(--font-weight-normal);
+        }
+    }
+
+    .sort-help {
+        display: inline-grid;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+        border: 1px solid var(--icon-color);
+        border-radius: 50%;
+
+        color: var(--icon-color);
+        font-size: 11px;
+
+        cursor: help;
+    }
+
+    .btn-save-sort {
+        height: 32px;
+        padding: 0 var(--spacing-small);
+        border: 1px solid var(--ui-border-color);
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: var(--primary-text-color);
+        font: inherit;
+
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            background-color: var(--primary-background-hover-color);
+        }
+
+        &:disabled {
+            color: var(--disabled-text-color);
+            cursor: not-allowed;
+        }
+    }
+
+    /* handle, column, order, remove */
+    .sort-rule {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr) 210px 24px;
+        align-items: center;
+        gap: var(--spacing-small);
+        margin-block-end: var(--spacing-small);
+        background-color: var(--primary-background-color);
+    }
+
+    .sort-rule-titles {
+        margin-block-end: var(--spacing-medium);
+        color: var(--primary-text-color);
+    }
+
+    .btn-drag-rule,
+    .btn-remove-rule {
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: none;
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: var(--icon-color);
+    }
+
+    .btn-drag-rule {
+        font-size: 16px;
+        cursor: grab;
+        touch-action: none;
+    }
+
+    .btn-remove-rule {
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-background-hover-color);
+        }
+    }
+
+    .btn-add-sort {
+        margin-block-start: var(--spacing-small);
+        padding: 4px var(--spacing-small);
+        border: none;
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: var(--primary-text-color);
+        font: inherit;
+
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            background-color: var(--primary-background-hover-color);
+        }
+
+        &:disabled {
+            color: var(--disabled-text-color);
+            cursor: not-allowed;
+        }
+    }
+}

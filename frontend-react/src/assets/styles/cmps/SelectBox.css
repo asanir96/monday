@@ -1,0 +1,116 @@
+/* monday's dropdown (research/kanban-inputs-limit-sort, monday-13 and 15): 32px, grey border, chevron on the right */
+.select-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 32px;
+    border: 1px solid var(--ui-border-color);
+    border-radius: var(--border-radius-small);
+    background-color: var(--primary-background-color);
+
+    color: var(--primary-text-color);
+    font-size: 14px;
+
+    &:hover {
+        border-color: var(--primary-text-color);
+    }
+
+    &.is-open {
+        border-color: var(--primary-color);
+    }
+
+    .btn-select {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        padding: 0 var(--spacing-medium);
+        border: none;
+        background: none;
+
+        color: inherit;
+        font: inherit;
+        text-align: start;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .placeholder {
+        color: var(--secondary-text-color);
+    }
+
+    .btn-clear {
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: none;
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: var(--icon-color);
+        font-size: 12px;
+
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-background-hover-color);
+        }
+    }
+
+    .glyph-angle-down {
+        margin-inline: 4px var(--spacing-small);
+
+        color: var(--icon-color);
+        font-size: 18px;
+
+        pointer-events: none;
+    }
+}
+
+/* The Popover's wrapper fills the row, so the box can */
+.popover-wrapper:has(> .select-box) {
+    display: block;
+    width: 100%;
+}
+
+.popover.select-box-options {
+    width: 100%;
+    min-width: 0;
+    max-height: 280px;
+    padding: var(--spacing-small);
+
+    overflow-y: auto;
+
+    .option-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .option {
+        display: block;
+        width: 100%;
+        padding: 8px;
+        border: none;
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: var(--primary-text-color);
+        font: inherit;
+        font-size: 14px;
+        text-align: start;
+
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-background-hover-color);
+        }
+
+        &.selected {
+            background-color: var(--primary-selected-color);
+        }
+    }
+}

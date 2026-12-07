@@ -85,6 +85,7 @@ export function getKanbanSettings(view, board) {
         labelOrder: [],
         isColumnNameShown: false,
         isBatteryShown: true,
+        columnLimits: {}, // { labelId: maximum tasks } - set from a column's menu
         ...view.kanban,
     }
     const kanbanColumns = getKanbanColumns(board)
@@ -111,7 +112,7 @@ export function getTaskLabelId(task, column, options) {
 
 // The Kanban's columns: [{ label, cards: [{ task, group }] }], labels in the view's order, cards by pos.
 // Unlike the table, a column's cards aren't grouped - cards of all groups are in one list (like monday)
-export function getKanbanLists(board, settings, taskFilterBy) {
+export function getKanbanLists(board, settings, taskFilterBy, sortBy = []) {
     const column = board.columns.find(column => column.id === settings.columnId)
     const options = getLabelOptions(column, board)
     const labels = column.type === 'status' ? options : [...options, EMPTY_LABEL]
@@ -121,10 +122,11 @@ export function getKanbanLists(board, settings, taskFilterBy) {
     const cards = getGroupsWithPos(board.groups)
         .flatMap(group => filterTasks(group.tasks, taskFilterBy, board).map(task => ({ task, group })))
         .sort((card1, card2) => card1.task.pos - card2.task.pos)
+    const sortedCards = sortTasks(cards, sortBy, board, card => card.task)
 
     return orderedLabels.map(label => ({
         label,
-        cards: cards.filter(({ task }) => getTaskLabelId(task, column, options) === label.id),
+        cards: sortedCards.filter(({ task }) => getTaskLabelId(task, column, options) === label.id),
     }))
 }
 
@@ -320,6 +322,79 @@ function _getCellTexts(type, value, board) {
         case 'members': return board.members.filter(member => value.includes(member._id)).map(member => member.fullname)
         case 'files': return value.map(file => file.name)
         default: return [String(value)] // text, number
+    }
+}
+
+// ---- Sort ----
+// Like monday, each view has its own sort: rules [{ id, columnId, dir: 'asc' | 'desc' }], the first rule first.
+// A rule with no column yet (just added in the Sort menu) sorts nothing.
+// The view's saved sort is view.sortBy; a sort not saved yet lives in the store (taskSortBy, by view id)
+
+export const SORT_TITLE_ID = 'title' // the Name column - the task's title isn't one of board.columns
+
+export function getEmptySortRule() {
+    return { id: makeId(), columnId: '', dir: 'asc' }
+}
+
+export function getViewSortBy(view, taskSortBy) {
+    return taskSortBy[view.id] || view.sortBy || []
+}
+
+export function getActiveSortRules(sortBy) {
+    return sortBy.filter(rule => rule.columnId)
+}
+
+// The columns a sort can use: Name, then the board's columns
+export function getSortColumns(board) {
+    return [{ id: SORT_TITLE_ID, type: 'title', title: 'Name' }, ...board.columns]
+}
+
+// Only for showing - the tasks' own order (pos) never changes. Empty values go last in both orders.
+// getTask: for lists of something else that has a task ({ task, group } Kanban cards)
+export function sortTasks(items, sortBy, board, getTask = item => item) {
+    const rules = getActiveSortRules(sortBy)
+        .map(rule => ({ ...rule, column: getSortColumns(board).find(column => column.id === rule.columnId) }))
+        .filter(rule => rule.column)
+    if (!rules.length) return items
+
+    return items
+        .map(item => ({ item, sortValues: rules.map(({ column }) => _getSortValue(getTask(item), column, board)) }))
+        .sort((item1, item2) => {
+            for (let idx = 0; idx < rules.length; idx++) {
+                const diff = _compareSortValues(item1.sortValues[idx], item2.sortValues[idx], rules[idx].dir)
+                if (diff) return diff
+            }
+            return 0
+        })
+        .map(({ item }) => item)
+}
+
+function _compareSortValues(value1, value2, dir) {
+    const isEmpty1 = value1 === null
+    const isEmpty2 = value2 === null
+    if (isEmpty1 || isEmpty2) return isEmpty1 - isEmpty2
+    const diff = typeof value1 === 'string' ? value1.localeCompare(value2, undefined, { numeric: true }) : value1 - value2
+    return dir === 'desc' ? -diff : diff
+}
+
+// What a cell sorts by: labels by their place in the column's options, people by name, dates by time.
+// null is an empty cell
+function _getSortValue(task, column, board) {
+    if (column.type === 'title') return task.title || null
+    const value = task.values[column.id]
+    if (value === undefined || value === null || value === '' || (Array.isArray(value) && !value.length)) return null
+    switch (column.type) {
+        case 'status':
+        case 'priority':
+        case 'labels': {
+            const idx = getLabelOptions(column, board).findIndex(option => option.id === value)
+            return idx === -1 ? null : idx
+        }
+        case 'members': return _getCellTexts('members', value, board).sort()[0] || null
+        case 'date': return new Date(value).getTime()
+        case 'number': return +value
+        case 'files': return value.length
+        default: return String(value)
     }
 }
 

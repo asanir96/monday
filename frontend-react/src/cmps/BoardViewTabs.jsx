@@ -74,7 +74,7 @@ export function BoardViewTabs({ board, activeView }) {
                                 className="tab-name-input"
                                 defaultValue={view.title}
                                 autoFocus
-                                onFocus={ev => ev.target.select()}
+                                onFocus={ev => ev.target.setSelectionRange(ev.target.value.length, ev.target.value.length)}
                                 onBlur={ev => onRenameView(view, ev)}
                                 onKeyDown={onRenameKeyDown} />
                             : <Link className="tab-name" to={getViewUrl(view, idx)}>{view.title}</Link>}

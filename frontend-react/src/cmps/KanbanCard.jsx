@@ -8,7 +8,8 @@ import { InlineEdit } from './InlineEdit'
 import { TaskMembers } from './TaskMembers'
 
 // A Kanban card: the task's title and a chip per column the view shows on cards (empty values are hidden)
-export function KanbanCard({ task, group, board, viewId, settings, isOverlay = false }) {
+// isNew: a task just added from its column - its title opens for editing (onTitleEditEnd when it closes)
+export function KanbanCard({ task, group, board, viewId, settings, isOverlay = false, isNew = false, onTitleEditEnd }) {
     const navigate = useNavigate()
 
     async function onRenameTask(title) {
@@ -36,7 +37,15 @@ export function KanbanCard({ task, group, board, viewId, settings, isOverlay = f
                 onPointerDown={ev => ev.target.closest('input') && ev.stopPropagation()}
                 onKeyDown={ev => ev.target.closest('input') && ev.stopPropagation()}
             >
-                <InlineEdit value={task.title} placeholder="Item name" onSave={onRenameTask} />
+                {/* Like monday: wraps up to 3 lines, Escape saves too, and the caret goes to the end */}
+                <InlineEdit
+                    value={task.title}
+                    onSave={onRenameTask}
+                    isMultiline
+                    isEscSaving
+                    isSelectingAll={false}
+                    isEditingOnMount={isNew}
+                    onEditEnd={onTitleEditEnd} />
             </h4>
 
             <div className="card-chips">

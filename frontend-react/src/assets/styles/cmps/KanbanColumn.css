@@ -71,47 +71,137 @@
         }
     }
 
-    /* monday shows the "+" and "+ Add task" on hover */
-    .btn-add-card {
+    /* "Max N": a darker tint of the header's color */
+    .column-limit {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: var(--border-radius-small);
+        backdrop-filter: brightness(0.85);
+
+        font-size: 14px;
+        line-height: 21px;
+        white-space: nowrap;
+    }
+
+    .limit-warning {
+        font-size: 16px;
+        line-height: 1;
+    }
+
+    /* The ⋯ menu and the "+" - shown on hover, like monday */
+    .column-actions {
+        display: flex;
+        gap: 4px;
         margin-inline-start: auto;
-        padding: 0 6px;
+
+        opacity: 0;
+    }
+
+    &:hover .column-actions,
+    .column-actions.is-open,
+    .column-actions:focus-within {
+        opacity: 1;
+    }
+
+    .btn-column-action {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        padding: 0;
         border: none;
         border-radius: var(--border-radius-small);
         background: none;
 
         color: inherit;
-        font-size: 18px;
+        font-size: 16px;
 
         cursor: pointer;
-        opacity: 0;
+        transition: color .1s, background-color .1s;
 
         &:hover {
-            background-color: var(--primary-background-hover-color);
+            backdrop-filter: brightness(0.85);
         }
+    }
+
+    .column-menu {
+        inset-inline-start: auto;
+        inset-inline-end: 0;
+
+        color: var(--primary-text-color);
+        cursor: default;
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-small);
+            width: 100%;
+            padding: 8px;
+            border: none;
+            border-radius: var(--border-radius-small);
+            background: none;
+
+            color: var(--primary-text-color);
+            font: inherit;
+            font-size: 14px;
+            text-align: start;
+            white-space: nowrap;
+
+            cursor: pointer;
+
+            &:hover {
+                background-color: var(--primary-background-hover-color);
+            }
+        }
+
+        .glyph,
+        .menu-item-icon {
+            width: 16px;
+            font-size: 14px;
+            text-align: center;
+        }
+    }
+
+    /* "+ Add task" is only in the hovered column (or while it has text) - monday's values */
+    .add-card-form {
+        display: none;
+    }
+
+    &:hover .add-card-form,
+    .add-card-form:has(input:not(:placeholder-shown)) {
+        display: block;
     }
 
     .add-card-form input {
         width: 100%;
-        padding: 6px var(--spacing-small);
-        border: 1px solid transparent;
+        height: 32px;
+        padding: 8px var(--spacing-medium);
+        border: none;
         border-radius: var(--border-radius-small);
         background: none;
 
         color: var(--primary-text-color);
+        font: inherit;
+        font-size: 14px;
+        line-height: 20px;
 
-        opacity: 0;
+        outline: none;
+        cursor: pointer;
+
+        &::placeholder {
+            color: var(--placeholder-color);
+        }
+
+        &:hover,
+        &:focus {
+            background-color: var(--primary-background-hover-color);
+        }
 
         &:focus {
-            border-color: var(--primary-color);
-            background-color: var(--primary-background-color);
+            cursor: text;
         }
-    }
-
-    &:hover .btn-add-card,
-    &:hover .add-card-form input,
-    .add-card-form input:focus,
-    .add-card-form input:not(:placeholder-shown) {
-        opacity: 1;
     }
 
     .column-header {

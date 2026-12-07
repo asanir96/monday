@@ -1,0 +1,163 @@
+/* Values from monday's "Column limit" window (research/kanban-inputs-limit-sort, monday-07 and 08) */
+.column-limit-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: grid;
+    place-items: center;
+    background-color: var(--backdrop-light-color);
+}
+
+.column-limit-modal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 520px;
+    padding: var(--spacing-xl) 36px var(--spacing-large);
+    border-radius: var(--border-radius-medium);
+    background-color: var(--primary-background-color);
+    box-shadow: var(--box-shadow-modal);
+
+    color: var(--primary-text-color);
+
+    > h2 {
+        margin: 0 0 var(--spacing-large);
+
+        font-family: var(--title-font-family);
+        font-size: 32px;
+        font-weight: var(--font-weight-bold);
+        line-height: 40px;
+    }
+
+    .btn-close {
+        position: absolute;
+        top: var(--spacing-medium);
+        inset-inline-end: var(--spacing-medium);
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: var(--icon-color);
+
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-background-hover-color);
+        }
+    }
+
+    .limit-field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-small);
+
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .input-wrapper {
+        position: relative;
+        width: 230px;
+
+        > input {
+            width: 100%;
+            height: 48px;
+            padding: 8px 32px 8px 16px;
+            border: 1px solid var(--ui-border-color);
+            border-radius: var(--border-radius-small);
+
+            color: var(--primary-text-color);
+            font: inherit;
+            font-size: 16px;
+            line-height: 22px;
+
+            outline: none;
+
+            &::placeholder {
+                color: var(--placeholder-color);
+            }
+
+            &:hover {
+                border-color: var(--primary-text-color);
+            }
+
+            &:focus {
+                border-color: var(--primary-color);
+            }
+        }
+
+        &.is-invalid > input {
+            border-color: var(--negative-color);
+        }
+    }
+
+    .btn-clear {
+        position: absolute;
+        top: 50%;
+        inset-inline-end: var(--spacing-small);
+        translate: 0 -50%;
+        width: 24px;
+        height: 24px;
+        border: none;
+        border-radius: var(--border-radius-small);
+        background: none;
+
+        color: var(--icon-color);
+
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-background-hover-color);
+        }
+    }
+
+    .field-error {
+        color: var(--negative-color);
+    }
+
+    .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: var(--spacing-small);
+        margin-block-start: var(--spacing-xl);
+
+        > button {
+            height: 40px;
+            padding: 8px var(--spacing-medium);
+            border: none;
+            border-radius: var(--border-radius-small);
+
+            font: inherit;
+            font-size: 16px;
+
+            cursor: pointer;
+        }
+    }
+
+    .btn-cancel {
+        background: none;
+        color: var(--primary-text-color);
+
+        &:hover {
+            background-color: var(--primary-background-hover-color);
+        }
+    }
+
+    .btn-save {
+        background-color: var(--primary-color);
+        color: var(--text-color-on-primary);
+
+        &:hover {
+            background-color: var(--primary-hover-color);
+        }
+
+        &:disabled {
+            background-color: var(--disabled-background-color);
+            color: var(--disabled-text-color);
+            cursor: not-allowed;
+        }
+    }
+}

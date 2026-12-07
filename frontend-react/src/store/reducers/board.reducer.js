@@ -14,6 +14,7 @@ export const SET_INDEX_BOARDS = 'SET_INDEX_BOARDS'
 export const SET_BOARDS_FILTER_BY = 'SET_BOARDS_FILTER_BY'
 export const SET_INDEX_FILTER_BY = 'SET_INDEX_FILTER_BY'
 export const SET_TASK_FILTER_BY = 'SET_TASK_FILTER_BY'
+export const SET_TASK_SORT_BY = 'SET_TASK_SORT_BY'
 
 // Two board lists, each with its own filter. Both filters go to the same backend query (GET /api/board),
 // so filtering one list never changes the other
@@ -27,6 +28,8 @@ const initialState = {
     // The open board, and the filter for its tasks (filtered in the frontend - see GroupList)
     board: null,
     taskFilterBy: getDefaultTaskFilter(),
+    // The open board's sorts that aren't saved to their view yet: { viewId: sortBy } (see getViewSortBy)
+    taskSortBy: {},
     isAddingBoard: false,
     sidebarView: 'workspace',
     fileUploadProgress: null,
@@ -60,6 +63,8 @@ export function boardReducer(state = initialState, action) {
         case SET_TASK_FILTER_BY:
             newState = { ...state, taskFilterBy: { ...state.taskFilterBy, ...action.filterBy } }
             break
+        case SET_TASK_SORT_BY:
+            return { ...state, taskSortBy: action.taskSortBy }
         case SET_BOARDS:
             newState = { ...state, boards: action.boards }
             break

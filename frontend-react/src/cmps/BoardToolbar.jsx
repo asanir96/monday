@@ -9,13 +9,15 @@ import { useEffectUpdate } from '../customHooks/useEffectUpdate'
 import { useNewTaskMsg } from '../customHooks/useNewTaskMsg'
 import { Icon } from './Icon'
 import { KanbanBattery } from './KanbanBattery'
+import { SortMenu } from './SortMenu'
 
 // The row under the view tabs: New task, Search, Person, Filter, Sort, Hide, Group by.
-// New task and Search work; the rest is visual only for now - the functionality comes near the end of the project.
+// New task, Search and Sort work; the rest is visual only for now - the functionality comes near the end of the project.
 const FILTER_ITEMS = [
     { icon: 'person', title: 'Person' },
     { icon: 'filter', title: 'Filter' },
-    { icon: 'sort', title: 'Sort' },
+]
+const VIEW_ITEMS = [
     { icon: 'hide', title: 'Hide' },
     { icon: 'groupBy', title: 'Group by' },
 ]
@@ -104,14 +106,9 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings }) {
                 )}
             </label>
 
-            {FILTER_ITEMS.filter(item => !isKanban || item.icon !== 'groupBy').map(item => (
-                <button key={item.icon} className="btn-toolbar-item">
-                    <span className="item-icon">
-                        <Icon name={item.icon} section="boardToolbar" />
-                    </span>
-                    <span className="item-title">{item.title}</span>
-                </button>
-            ))}
+            {FILTER_ITEMS.map(item => <ToolbarItem key={item.icon} item={item} />)}
+            <SortMenu board={board} view={activeView} />
+            {VIEW_ITEMS.filter(item => !isKanban || item.icon !== 'groupBy').map(item => <ToolbarItem key={item.icon} item={item} />)}
 
             <button className="btn-toolbar-more" title="More">
                 <Icon name="moreHorizontal" section="boardToolbar" />
@@ -129,5 +126,16 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings }) {
                 <Icon name="collapseChevronUp" section="boardToolbar" />
             </button>
         </section>
+    )
+}
+
+function ToolbarItem({ item }) {
+    return (
+        <button className="btn-toolbar-item">
+            <span className="item-icon">
+                <Icon name={item.icon} section="boardToolbar" />
+            </span>
+            <span className="item-title">{item.title}</span>
+        </button>
     )
 }

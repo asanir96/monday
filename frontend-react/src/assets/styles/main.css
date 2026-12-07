@@ -27,6 +27,9 @@
 @import "cmps/KanbanColumn";
 @import "cmps/KanbanCard";
 @import "cmps/KanbanSettings";
+@import "cmps/ColumnLimitModal";
+@import "cmps/SelectBox";
+@import "cmps/SortMenu";
 @import "cmps/BoardInfo";
 @import "cmps/BoardMembers";
 @import "cmps/BoardToolbar";

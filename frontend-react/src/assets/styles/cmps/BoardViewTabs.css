@@ -80,14 +80,21 @@
             text-decoration: none;
         }
 
+        /* monday's: as wide as the name */
         .tab-name-input {
-            width: 120px;
+            field-sizing: content;
+            min-width: 2ch;
             padding: 0 var(--spacing-xs);
             border: 1px solid var(--primary-color);
             border-radius: var(--border-radius-small);
+            background: none;
 
+            color: var(--primary-text-color);
+            font: inherit;
             font-size: 14px;
             line-height: 20px;
+
+            outline: none;
         }
 
         .btn-tab-menu {

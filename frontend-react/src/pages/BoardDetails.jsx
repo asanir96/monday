@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Outlet, useMatch, useNavigate, useParams } from 'react-router'
 import { useSelector } from 'react-redux'
 
-import { loadBoard, setTaskFilterBy } from '../store/actions/board.actions'
+import { loadBoard, resetTaskSortBy, setTaskFilterBy } from '../store/actions/board.actions'
 import { getBoardViews, getDefaultTaskFilter } from '../services/board'
 import { showErrorMsg } from '../services/event-bus.service'
 import { BoardHeader } from '../cmps/BoardHeader'
@@ -26,8 +26,9 @@ export function BoardDetails() {
         // Set when the user leaves this board before its load finished - a late failure is then ignored
         let isLeft = false
 
-        // A search belongs to one board - opening another board starts without it
+        // A search (and a sort not saved to its view) belongs to one board - opening another board starts without it
         setTaskFilterBy(getDefaultTaskFilter())
+        resetTaskSortBy()
         onLoadBoard()
 
         async function onLoadBoard() {
@@ -61,7 +62,7 @@ export function BoardDetails() {
 
             {isKanban
                 ? <KanbanBoard board={board} view={activeView} />
-                : <GroupList board={board} />}
+                : <GroupList board={board} view={activeView} />}
 
             {isKanban && isViewSettingsOpen && (
                 <KanbanSettings board={board} view={activeView} onClose={() => setIsViewSettingsOpen(false)} />

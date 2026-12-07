@@ -6,10 +6,10 @@ import {
 import { SortableContext, arrayMove, horizontalListSortingStrategy, sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { getEventCoordinates } from '@dnd-kit/utilities'
 
-import { getKanbanLists, getKanbanSettings } from '../services/board'
+import { getActiveSortRules, getKanbanLists, getKanbanSettings, getViewSortBy } from '../services/board'
 import { useStableIds } from '../customHooks/useStableIds'
-import { moveKanbanTask, updateView } from '../store/actions/board.actions'
-import { showErrorMsg } from '../services/event-bus.service'
+import { moveKanbanTask, setViewSortBy, updateView } from '../store/actions/board.actions'
+import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { KanbanColumn, KanbanColumnContent } from './KanbanColumn'
 import { KanbanCard } from './KanbanCard'
 
@@ -20,6 +20,8 @@ const MEASURING = { droppable: { strategy: MeasuringStrategy.Always } }
 // It shares the table's search (taskFilterBy)
 export function KanbanBoard({ board, view }) {
     const taskFilterBy = useSelector(storeState => storeState.boardModule.taskFilterBy)
+    const taskSortBy = useSelector(storeState => storeState.boardModule.taskSortBy)
+    const sortBy = getViewSortBy(view, taskSortBy)
     const settings = getKanbanSettings(view, board)
     const [activeDrag, setActiveDrag] = useState(null) // { type: 'CARD' | 'COLUMN', id }
     // While a card is dragged: each list's task ids, with the card in the list it's over
@@ -30,7 +32,7 @@ export function KanbanBoard({ board, view }) {
         useSensor(PointerSensor, { activationConstraint: { distance: 2 } }),
         useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
     )
-    const lists = settings.columnId ? getKanbanLists(board, settings, taskFilterBy) : []
+    const lists = settings.columnId ? getKanbanLists(board, settings, taskFilterBy, sortBy) : []
     const listIds = useStableIds(lists.map(({ label }) => _getListId(label)))
 
     if (!settings.columnId) {
@@ -69,9 +71,14 @@ export function KanbanBoard({ board, view }) {
         return [{ id: cardRects[distances.indexOf(Math.min(...distances))].id }]
     }
 
+    // Like monday, a drag turns the sort off (until the board is left): the cards go back to their own order
     function onDragStart({ active }) {
         setActiveDrag({ type: active.data.current.type, id: active.id })
-        if (active.data.current.type === 'CARD') setDragCardIds(_getCardIds(lists))
+        if (getActiveSortRules(sortBy).length) {
+            setViewSortBy(view.id, [])
+            showSuccessMsg('Saving sort')
+        }
+        if (active.data.current.type === 'CARD') setDragCardIds(_getCardIds(getKanbanLists(board, settings, taskFilterBy)))
     }
 
     // A card over another column moves into it, above or below the card the pointer is over
@@ -141,7 +148,15 @@ export function KanbanBoard({ board, view }) {
         }
     }
 
-    const columnProps = { board, viewId: view.id, settings }
+    // Like monday, each view has its own limits. null removes the limit
+    function onSetColumnLimit(labelId, limit) {
+        const columnLimits = { ...settings.columnLimits }
+        if (limit === null) delete columnLimits[labelId]
+        else columnLimits[labelId] = limit
+        return updateView({ ...view, kanban: { ...view.kanban, columnLimits } })
+    }
+
+    const columnProps = { board, viewId: view.id, settings, onSetLimit: onSetColumnLimit }
     const activeList = activeDrag?.type === 'COLUMN' && lists.find(({ label }) => _getListId(label) === activeDrag.id)
     const activeCard = activeDrag?.type === 'CARD' && cardById[activeDrag.id]
 
