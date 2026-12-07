@@ -69,10 +69,9 @@ export function BoardMembers({ board }) {
 
     async function onInvite(user) {
 
-        const { username, fullname } = user
+        const { username, fullname, _id: userId } = user
 
-        if (members.some(member => member.fullname?.toLowerCase() === fullname?.toLowerCase() ||
-            member.username?.toLowerCase() === username?.toLowerCase())) {
+        if (userId && members.find(member => member._id === userId)) {
             showErrorMsg(`${fullname} is already a member`)
             return
         }
@@ -145,8 +144,8 @@ export function BoardMembers({ board }) {
                     </form>
                     <h5>Users</h5>
                     <UserList users={users} onInvite={onInvite} board={board} />
-                    <h5>Members</h5>
-                    <MemberList members={members} />
+                    {/* <h5>Members</h5>
+                    <MemberList members={members} /> */}
                 </Popover>
 
                 <button className="btn-copy-link" title="Copy board link" onClick={onCopyLink}>
@@ -174,7 +173,7 @@ function UserList({ users, onInvite, board }) {
 
     return (
         <ul className="users-list">
-            {users && users.map(user => {
+            {users && users.length ? users.map(user => {
                 const { fullname, username, _id: userId } = user
 
                 const isMember = userId ?
@@ -185,7 +184,8 @@ function UserList({ users, onInvite, board }) {
                 return <li key={user._id}>
                     <div className='user-preview'>
                         <MemberAvatar member={user} />
-                        <span>{user.fullname}</span>
+                        <Tooltip title={user.fullname}><div className='user-fullname'>{user.fullname}</div></Tooltip>
+                        <Tooltip title={user.username}><div className='user-username'>Username: {user.username}</div></Tooltip>
                     </div>
                     <Tooltip title={isMember ? 'already a member' : 'Invite to board'}>
                         <button
@@ -195,7 +195,11 @@ function UserList({ users, onInvite, board }) {
                             onClick={() => onInvite(user)}>Invite</button>
                     </Tooltip>
                 </li>
-            })}
+            }) :
+                <div className='empty-msg'>
+                    No users match description..
+                </div>
+                }
         </ul>
     )
 }
