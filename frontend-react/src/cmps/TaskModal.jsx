@@ -73,7 +73,7 @@ export function TaskModal() {
                         </div>
                         <div className="value-row">
                             <dt>Name</dt>
-                            <dd><InlineEdit value={task.title} placeholder="Item name" onSave={onRenameTask} /></dd>
+                            <dd className="name-value"><InlineEdit value={task.title} placeholder="Item name" onSave={onRenameTask} /></dd>
                         </div>
                         {getShownColumns(board.columns).map(column => (
                             <div key={column.id} className="value-row">
@@ -84,6 +84,7 @@ export function TaskModal() {
                                         options={board.labels}
                                         members={board.members}
                                         value={task.values[column.id]}
+                                        emptyTitle="Not Started"
                                         onChange={value => onUpdateTaskField(column, value)} />
                                 </dd>
                             </div>

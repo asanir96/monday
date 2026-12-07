@@ -9,9 +9,9 @@ const EMPTY_LABEL = { id: '', title: '', color: '#c4c4c4' }
 // options: [{ id, title, color }], value: the id of the current label.
 // Presentational - the parent decides what to do with the pick:
 // <LabelPicker options={statusOptions} value={task.status} onChange={statusId => ...} />
-export function LabelPicker({ options, value, onChange }) {
+export function LabelPicker({ options, value, onChange, emptyTitle = '' }) {
     const [isOpen, setIsOpen] = useState(false)
-    const currentLabel = options.find(option => option.id === value) || EMPTY_LABEL
+    const currentLabel = options.find(option => option.id === value) || { ...EMPTY_LABEL, title: emptyTitle }
     const popoverRef = useRef(null)
 
 
