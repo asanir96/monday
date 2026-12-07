@@ -97,3 +97,68 @@
         background-color: var(--group-color);
     }
 }
+
+/* The value cells reuse the table's pickers, whose sizes are set in the table (GroupList.css, .task-list):
+   here each value gets its own 36px box, like monday's item popup */
+.task-modal .value-row > dd:is(.cell-status, .cell-priority, .cell-labels, .cell-date, .cell-text, .cell-number, .cell-files, .cell-members) {
+    width: 240px;
+    border-radius: var(--border-radius-small);
+
+    &:not(.cell-status, .cell-priority, .cell-labels):hover {
+        background-color: var(--primary-background-hover-color);
+    }
+
+    > * {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .label-picker-btn {
+        border-radius: var(--border-radius-small);
+    }
+
+    .date-picker-btn,
+    .task-text {
+        color: var(--primary-text-color);
+        font: inherit;
+        font-size: 14px;
+        text-align: start;
+    }
+
+    .task-text {
+        padding: 0 var(--spacing-small);
+        text-align: start;
+    }
+}
+
+/* Owner avatars - the table's size */
+.task-modal .value-row > dd.cell-members {
+    gap: 0;
+    padding-inline: var(--spacing-small);
+
+    > * {
+        flex: none;
+    }
+
+    .avatar {
+        display: inline-grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border: 2px solid var(--primary-background-color);
+        border-radius: 50%;
+
+        object-fit: cover;
+    }
+
+    .avatar + .avatar {
+        margin-inline-start: -8px;
+    }
+
+    .avatar-placeholder,
+    .avatar-more {
+        background-color: var(--ui-border-color);
+        color: var(--text-color-on-primary);
+        font-size: 12px;
+    }
+}
