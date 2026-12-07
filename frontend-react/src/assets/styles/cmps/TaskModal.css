@@ -173,7 +173,7 @@
     }
 
     /* Owner: the people in the middle of the box, a grey person when there's none */
-    .cell-members {
+    .value-row > dd.cell-members {
         justify-content: center;
 
         > * {
