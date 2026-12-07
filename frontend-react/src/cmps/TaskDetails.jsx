@@ -57,7 +57,7 @@ export function TaskDetails() {
                 </span>
             </header>
 
-            <TaskTabs />
+            <TaskTabs task={task} />
         </aside>
     )
 }

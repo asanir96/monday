@@ -1,0 +1,64 @@
+.login-form {
+    width: 360px;
+    display: grid;
+    margin-block-start: auto;
+    margin-inline: auto;
+
+    .login-form-cta-btn {
+        background-color: var(--primary-color);
+        color: white;
+        margin: 0;
+        height: 48px;
+        font-size: var(--font-size-h4);
+
+        border-radius: var(--border-radius-small);
+
+        margin-bottom: var(--spacing-large);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .MuiCircularProgress-root {
+            margin-inline-end: 1em;
+        }
+    }
+
+    .login-form-cta-btn.submitting {
+        background-color: var(--gray2);
+    }
+
+    label {
+        font-size: 1rem;
+        font-weight: var(--font-weight-bold);
+        /* text-align: center; */
+    }
+
+    .MuiFormControl-root.MuiTextField-root {
+        margin-block-end: var(--spacing-large);
+
+        .MuiInputBase-root {
+            color: var(--secondary-text-color);
+            height: 40px;
+            font-size: 1rem;
+            padding-inline-start: 0.75em;
+            padding-block: 0.53em;
+            padding-inline-end: 0.25em;
+            border: 1px solid var(--ui-border-color);
+            border-radius: var(--border-radius-small);
+        }
+
+        input:focus-visible {
+            outline: 0;
+            border-color: var(--primary-color);
+        }
+
+        input:focus-visible:hover {
+            outline: 0;
+            border-color: var(--primary-text-color);
+        }
+
+    }
+
+
+
+}

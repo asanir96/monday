@@ -14,8 +14,14 @@ export const userService = {
     saveLoggedinUser,
 }
 
-async function getUsers() {
-    const users = await storageService.query('user')
+async function getUsers(filterBy = { name: '' }) {
+    let users = await storageService.query('user')
+
+    if (filterBy.name) {
+        const regExp = new RegExp(filterBy.name, 'i')
+        users = users.filter(user => regExp.test(user.username))
+    }
+
     return users.map(user => {
         delete user.password
         return user
@@ -35,7 +41,7 @@ async function update({ _id, score }) {
     user.score = score
     await storageService.put('user', user)
 
-	// When admin updates other user's details, do not update loggedinUser
+    // When admin updates other user's details, do not update loggedinUser
     const loggedinUser = getLoggedinUser()
     if (loggedinUser._id === user._id) saveLoggedinUser(user)
 
@@ -44,14 +50,23 @@ async function update({ _id, score }) {
 
 async function login(userCred) {
     const users = await storageService.query('user')
-    const user = users.find(user => user.username === userCred.username)
+    const user = users.find(user =>
+        user.username === userCred.username &&
+        user.password === userCred.password
+    )
 
-    if (user) return saveLoggedinUser(user)
+    if (!user) throw new Error('Invalid username or password')
+
+    return saveLoggedinUser(user)
 }
 
 async function signup(userCred) {
     if (!userCred.imgUrl) userCred.imgUrl = 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png'
-    userCred.score = 10000
+
+    const users = await getUsers()
+    const matchedUser = users.find(user => user.username === userCred.username)
+
+    if (matchedUser) throw new Error('Username already taken')
 
     const user = await storageService.post('user', userCred)
     return saveLoggedinUser(user)
@@ -66,28 +81,52 @@ function getLoggedinUser() {
 }
 
 function saveLoggedinUser(user) {
-	user = { 
-        _id: user._id, 
-        fullname: user.fullname, 
-        imgUrl: user.imgUrl, 
-        score: user.score, 
-        isAdmin: user.isAdmin 
+    console.log('user', user)
+    user = {
+        _id: user._id,
+        username: user.username,
+        imgUrl: user.imgUrl,
+        score: user.score,
+        isAdmin: user.isAdmin,
+        isGuest: user.isGuest
     }
-	sessionStorage.setItem(STORAGE_KEY_LOGGEDIN_USER, JSON.stringify(user))
-	return user
+    sessionStorage.setItem(STORAGE_KEY_LOGGEDIN_USER, JSON.stringify(user))
+    return user
 }
 
 // To quickly create an admin user, uncomment the next line
-// _createAdmin()
+_createAdmin()
+_createGuest()
+
 async function _createAdmin() {
+    const users = await storageService.query('user')
+    const admin = users.find(user => user.username === 'admin')
+    if (admin) return
+
     const user = {
         username: 'admin',
         password: 'admin',
         fullname: 'Mustafa Adminsky',
         imgUrl: 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png',
-        score: 10000,
+        isAdmin: true,
     }
 
-    const newUser = await storageService.post('user', userCred)
+    const newUser = await storageService.post('user', user)
+    console.log('newUser: ', newUser)
+}
+async function _createGuest() {
+    const users = await storageService.query('user')
+    const guest = users.find(user => user.username === 'guest')
+    if (guest) return
+
+    const user = {
+        username: 'guest',
+        password: 'guest',
+        fullname: 'Guest',
+        isGuest: true,
+        imgUrl: 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png',
+    }
+
+    const newUser = await storageService.post('user', user)
     console.log('newUser: ', newUser)
 }

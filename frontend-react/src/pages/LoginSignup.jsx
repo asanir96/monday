@@ -1,20 +1,27 @@
 import { Outlet, useNavigate } from 'react-router'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useMatch } from 'react-router-dom'
+import CircularProgress from '@mui/material/CircularProgress';
 
 import { useState, useEffect } from 'react'
-
+import { TextField } from '@mui/material'
 import { userService } from '../services/user'
 import { login, signup } from '../store/actions/user.actions'
 import { ImgUploader } from '../cmps/ImgUploader'
+import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
+import { MondayImg } from '../cmps/MondayImg'
+import { Formik, useFormik } from 'formik';
+import { clearBoards } from '../store/actions/board.actions';
 
 export function LoginSignup() {
+    const isSignup = !!useMatch('/auth/signup')
+
     return (
-        <div className="login-page">
-            <nav>
-                <NavLink to="login">Login</NavLink>
-                <NavLink to="signup">Signup</NavLink>
-            </nav>
-            <Outlet/>
+        <div className={`${isSignup ? 'signup' : 'login'}-page login-signup-layout`}>
+            <section className='left-pane'>
+                {isSignup ?
+                    <Signup /> : <Login />}
+            </section>
+            <MondayImg name={isSignup ? 'signupImg' : 'loginImg'} section="loginSignup" className="login-split-layout-right-image" />
         </div>
     )
 }
@@ -26,6 +33,7 @@ export function Login() {
     const navigate = useNavigate()
 
     useEffect(() => {
+        clearBoards()
         loadUsers()
     }, [])
 
@@ -34,12 +42,16 @@ export function Login() {
         setUsers(users)
     }
 
-    async function onLogin(ev = null) {
+    async function onLogin(credentials, ev) {
         if (ev) ev.preventDefault()
+        try {
+            await login(credentials)
+            navigate('/board')
+            showSuccessMsg('Successfully logged in')
+        } catch (err) {
+            throw err
+        }
 
-        if (!credentials.username) return
-        await login(credentials)
-        navigate('/')
     }
 
     function handleChange(ev) {
@@ -47,18 +59,108 @@ export function Login() {
         const value = ev.target.value
         setCredentials({ ...credentials, [field]: value })
     }
-    
+
+
+
     return (
-        <form className="login-form" onSubmit={onLogin}>
-            <select
-                name="username"
-                value={credentials.username}
-                onChange={handleChange}>
-                    <option value="">Select User</option>
-                    {users.map(user => <option key={user._id} value={user.username}>{user.fullname}</option>)}
-            </select>
-            <button>Login</button>
-        </form>
+
+        <div className='login-page-content'>
+            <h1>Login to your account</h1>
+
+            <Formik
+                initialValues={{ username: '', password: '' }}
+                validate={values => {
+                    const errors = {};
+                    if (!values.username) {
+                        errors.username = 'Required';
+                    }
+
+                    if (!values.password) {
+                        errors.password = 'Required';
+                    }
+                    return errors;
+                }}
+
+                onSubmit={async (values, { setSubmitting, setErrors }) => {
+                    try {
+                        await onLogin(values)
+                    } catch (err) {
+                        setErrors({
+                            username: 'Incorrect username or password',
+                            password: 'Incorrect username or password'
+                        })
+                    } finally {
+                        setSubmitting(false)
+
+                    }
+                }}
+            >
+                {({
+                    values,
+                    errors,
+                    touched,
+                    handleChange,
+                    handleBlur,
+                    handleSubmit,
+                    isSubmitting,
+                    /* and other goodies */
+                }) => (
+                    <form className='login-form' onSubmit={handleSubmit}>
+                        <label htmlFor="username">Enter your username</label>
+                        <TextField
+                            name="username"
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            error={errors.username && touched.username && errors.username}
+                            id="username"
+                            value={values.username}
+                            helperText={errors.username && touched.username && errors.username}
+                        />
+                        <label htmlFor="username">Enter your password</label>
+
+                        <TextField
+                            type="password"
+                            name="password"
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            error={errors.password && touched.password && errors.password}
+                            id="password"
+                            value={values.password}
+                            helperText={errors.password && touched.password && errors.password}
+
+                        />
+
+                        <button className={`login-form-cta-btn${isSubmitting ? ' submitting' : ''}`} type="submit" disabled={isSubmitting}>
+                            {isSubmitting && <CircularProgress size="30px" aria-label="Loading…" color="white" />}
+                            Login
+                        </button>
+                    </form>
+                )}
+            </Formik>
+            {/* <form className="login-form" onSubmit={onLogin}>
+                <label htmlFor="username">Enter your username</label>
+
+                <TextField
+                    error
+                    id="username"
+                    defaultValue=""
+                />
+                <label htmlFor="username">Enter your password</label>
+                <input
+                    type="password"
+                    name="password"
+                    value={credentials.password}
+                    onChange={handleChange}
+                />
+                <button className='login-form-cta-btn'>Login</button>
+            </form> */}
+            <nav>
+                Don't have an account yet?
+                <NavLink to="/auth/signup"> Signup</NavLink>
+            </nav>
+            <Outlet />
+        </div>
+
     )
 }
 
@@ -77,48 +179,148 @@ export function Signup() {
         const value = ev.target.value
         setCredentials({ ...credentials, [field]: value })
     }
-    
-    async function onSignup(ev = null) {
+
+    async function onSignup(credentials, ev) {
         if (ev) ev.preventDefault()
 
         if (!credentials.username || !credentials.password || !credentials.fullname) return
-        await signup(credentials)
-        clearState()
-        navigate('/')
+        try {
+            await signup(credentials)
+            clearState()
+            navigate('/board')
+        } catch (err) {
+            console.log('Hi', err)
+            throw err
+        }
+
     }
 
-    function onUploaded(imgUrl) {
-        setCredentials({ ...credentials, imgUrl })
-    }
 
     return (
-        <form className="signup-form" onSubmit={onSignup}>
+
+        <div className='signup-page-content'>
+            <h2>Create your account</h2>
+
+            <Formik
+                initialValues={{ username: '', password: '', fullname: '' }}
+                validate={values => {
+                    const errors = {};
+                    if (!values.username) {
+                        errors.username = 'Required';
+                    }
+
+                    if (!values.fullname) {
+                        errors.fullname = 'Required';
+                    }
+
+                    if (!values.password) {
+                        errors.password = 'Required';
+                    }
+                    return errors;
+                }}
+
+                onSubmit={async (values, { setSubmitting, setErrors }) => {
+                    try {
+                        await onSignup(values)
+                    } catch (err) {
+                        const errorMsg = err.response ? err.response.data.msg : err.message
+                        
+                        if (errorMsg === 'Username already taken') {
+                            setErrors({
+                                username: 'Username already taken',
+                            })
+                        }
+
+                    } finally {
+                        setSubmitting(false)
+
+                    }
+                }}
+            >
+                {({
+                    values,
+                    errors,
+                    touched,
+                    handleChange,
+                    handleBlur,
+                    handleSubmit,
+                    isSubmitting,
+                    /* and other goodies */
+                }) => (
+                    <form className='signup-form' onSubmit={handleSubmit}>
+
+                        <label htmlFor="username">Full name</label>
+                        <TextField
+                            name="fullname"
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            error={errors.fullname && touched.fullname && errors.fullname}
+                            id="username"
+                            value={values.fullname}
+                            helperText={errors.fullname && touched.fullname && errors.fullname}
+                        />
+
+                        <label htmlFor="username">Password</label>
+                        <TextField
+                            type="password"
+                            name="password"
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            error={errors.password && touched.password && errors.password}
+                            id="password"
+                            value={values.password}
+                            helperText={errors.password && touched.password && errors.password} />
+
+                        <label htmlFor="username">Username</label>
+                        <TextField
+                            name="username"
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            error={errors.username && touched.username && errors.username}
+                            id="username"
+                            value={values.username}
+                            helperText={errors.username && touched.username && errors.username}
+                        />
+
+
+
+                        <button className={`signup-form-cta-btn${isSubmitting ? ' submitting' : ''}`} type="submit" disabled={isSubmitting}>
+                            {isSubmitting && <CircularProgress size="30px" aria-label="Loading…" color="white" />}
+                            Signup
+                        </button>
+                    </form>
+                )}
+            </Formik>
+            {/* <label htmlFor="fullname">Full name</label>
             <input
                 type="text"
                 name="fullname"
                 value={credentials.fullname}
-                placeholder="Fullname"
                 onChange={handleChange}
-                required
             />
-            <input
-                type="text"
-                name="username"
-                value={credentials.username}
-                placeholder="Username"
-                onChange={handleChange}
-                required
-            />
+
+            <label htmlFor="password">Password</label>
             <input
                 type="password"
                 name="password"
                 value={credentials.password}
-                placeholder="Password"
                 onChange={handleChange}
-                required
             />
-            <ImgUploader onUploaded={onUploaded} />
-            <button>Signup</button>
-        </form>
+
+            <label htmlFor="username">Username</label>
+            <input
+                type="text"
+                name="username"
+                value={credentials.username}
+                onChange={handleChange}
+            />
+
+            <button className='signup-form-cta-btn'>Sign Up</button> */}
+            <nav>
+                Already have an account?
+                <NavLink to="/auth/login"> Login</NavLink>
+            </nav>
+            <Outlet />
+        </div>
     )
 }

@@ -1,0 +1,82 @@
+.signup-page-content {
+    width: 100%;
+    height: 100%;
+    align-self: center;
+    align-content: center;
+    padding-block: auto;
+    display: grid;
+    grid-auto-rows: min-content;
+    margin-inline: auto;
+
+
+    h2 {
+        margin-inline-start: 80px;
+    }
+}
+
+
+.signup-form {
+    width: 100%;
+    height: 100%;
+    padding-inline: 80px;
+    display: grid;
+    margin-block-start: auto;
+    margin-inline: auto;
+
+    .signup-form-cta-btn {
+        background-color: var(--primary-color);
+        color: white;
+        margin: 0;
+        height: 48px;
+        font-size: var(--font-size-h4);
+
+        border-radius: var(--border-radius-small);
+
+        margin-bottom: var(--spacing-large);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .MuiCircularProgress-root {
+            margin-inline-end: 1em;
+        }
+    }
+
+    .signup-form-cta-btn.submitting {
+        background-color: var(--gray2);
+    }
+
+
+    .MuiFormControl-root.MuiTextField-root {
+        margin-block-end: var(--spacing-large);
+
+        .MuiInputBase-root {
+            color: var(--secondary-text-color);
+            height: 40px;
+            font-size: 1rem;
+            padding-inline-start: 0.75em;
+            padding-block: 0.53em;
+            padding-inline-end: 0.25em;
+            border: 1px solid var(--ui-border-color);
+            border-radius: var(--border-radius-small);
+        }
+
+        input:focus-visible {
+            outline: 0;
+            border-color: var(--primary-color);
+        }
+
+        input:focus-visible:hover {
+            outline: 0;
+            border-color: var(--primary-text-color);
+        }
+
+    }
+
+
+    label {
+        font-size: 1rem;
+    }
+
+
+}

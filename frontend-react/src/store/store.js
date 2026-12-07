@@ -7,7 +7,7 @@ import { systemReducer } from './reducers/system.reducer'
 
 const rootReducer = combineReducers({
     boardModule: boardReducer,
-    // userModule: userReducer,
+    userModule: userReducer,
     // systemModule: systemReducer,
     // reviewModule: reviewReducer,
 })

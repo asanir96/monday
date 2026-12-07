@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Draggable } from '@hello-pangea/dnd'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 import { updateTask, removeTask, updateBoardOptimistic } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
@@ -15,6 +15,12 @@ export function TaskPreview({ task, idx, groupId }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const columns = useSelector(storedState => storedState.boardModule.board.columns)
     const board = useSelector(storedState => storedState.boardModule.board)
+    const navigate = useNavigate()
+
+    // Opens this task's side panel on its Files tab (the files cell's icons do this - the files are managed there)
+    function onOpenFiles() {
+        navigate(`/board/${board._id}/task/${task.id}`, { state: { tab: 'files' } })
+    }
 
     async function onRenameTask(title) {
         try {
@@ -90,7 +96,8 @@ export function TaskPreview({ task, idx, groupId }) {
                                 options={board.labels}
                                 members={board.members}
                                 value={taskValues[columnId]}
-                                onChange={value => onUpdateTaskField(columnId, value)} />
+                                onChange={value => onUpdateTaskField(columnId, value)}
+                                onOpenFiles={onOpenFiles} />
                         </td>
                     })}
 

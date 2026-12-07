@@ -5,11 +5,12 @@ import { store } from '../store'
 import { showErrorMsg } from '../../services/event-bus.service'
 import { LOADING_DONE, LOADING_START } from '../reducers/system.reducer'
 import { REMOVE_USER, SET_USER, SET_USERS, SET_WATCHED_USER } from '../reducers/user.reducer'
+import { SET_BOARDS, SET_BOARDS_FILTER_BY,SET_INDEX_BOARDS } from '../reducers/board.reducer'
 
-export async function loadUsers() {
+export async function loadUsers(filterBy = { name: '' }) {
     try {
         store.dispatch({ type: LOADING_START })
-        const users = await userService.getUsers()
+        const users = await userService.getUsers(filterBy)
         store.dispatch({ type: SET_USERS, users })
     } catch (err) {
         console.log('UserActions: err in loadUsers', err)
@@ -34,7 +35,7 @@ export async function login(credentials) {
             type: SET_USER,
             user
         })
-        socketService.login(user._id)
+        // socketService.login(user._id)
         return user
     } catch (err) {
         console.log('Cannot login', err)
@@ -63,6 +64,10 @@ export async function logout() {
         store.dispatch({
             type: SET_USER,
             user: null
+        })
+        store.dispatch({
+            type: SET_INDEX_BOARDS,
+            indexBoards: []
         })
         socketService.logout()
     } catch (err) {

@@ -1,0 +1,82 @@
+import { useState } from 'react'
+
+import { addTaskComment, removeTaskComment } from '../store/actions/board.actions'
+import { showErrorMsg } from '../services/event-bus.service'
+import { timeAgo } from '../services/util.service'
+import { userService } from '../services/user'
+import { MemberAvatar } from './MemberAvatar'
+
+// The Updates tab of TaskDetails: write an update (comment) on the task, and read the ones written so far (newest first).
+// The server saves them and stamps who wrote them and when (board.actions: addTaskComment / removeTaskComment)
+export function TaskUpdates({ task }) {
+    const loggedinUser = userService.getLoggedinUser()
+    const [txt, setTxt] = useState('')
+    const [isSending, setIsSending] = useState(false)
+
+    const comments = [...(task.comments || [])].reverse()
+    // No login yet: everyone is the guest (id ''), so the guest may delete the guest's updates
+    const myId = loggedinUser?._id || ''
+
+    async function onSend(ev) {
+        ev?.preventDefault()
+        const trimmedTxt = txt.trim()
+        if (!trimmedTxt || isSending) return
+        setIsSending(true)
+        try {
+            await addTaskComment(task.id, trimmedTxt)
+            setTxt('')
+        } catch (err) {
+            showErrorMsg('Cannot post update')
+        } finally {
+            setIsSending(false)
+        }
+    }
+
+    // Ctrl/Cmd + Enter posts it (Enter alone is a new line, like monday)
+    function onKeyDown(ev) {
+        if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) onSend(ev)
+    }
+
+    async function onRemove(commentId) {
+        try {
+            await removeTaskComment(task.id, commentId)
+        } catch (err) {
+            showErrorMsg('Cannot delete update')
+        }
+    }
+
+    return (
+        <div className="task-updates">
+            <form className="update-composer" onSubmit={onSend}>
+                <textarea
+                    value={txt}
+                    placeholder="Write an update..."
+                    rows={3}
+                    onChange={ev => setTxt(ev.target.value)}
+                    onKeyDown={onKeyDown}
+                />
+                <button className="btn-update" disabled={!txt.trim() || isSending}>Update</button>
+            </form>
+
+            {!comments.length && <p className="task-details-empty">No updates yet for this item</p>}
+
+            <ul className="update-list">
+                {comments.map(comment => (
+                    <li key={comment.id} className="update-card">
+                        <header className="update-header">
+                            <MemberAvatar member={comment.byMember} />
+                            <span className="update-author">{comment.byMember?.fullname || 'Guest'}</span>
+                            <time className="update-time" title={new Date(comment.createdAt).toLocaleString()}>
+                                {timeAgo(comment.createdAt)}
+                            </time>
+                            {(comment.byMember?._id || '') === myId && (
+                                <button className="btn-remove-update" title="Delete update" onClick={() => onRemove(comment.id)}>✕</button>
+                            )}
+                        </header>
+                        <p className="update-txt">{comment.txt}</p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    )
+}

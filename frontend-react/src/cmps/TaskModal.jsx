@@ -91,7 +91,7 @@ export function TaskModal() {
                     </dl>
                 </section>
 
-                <TaskTabs />
+                <TaskTabs task={task} />
             </article>
         </div>
     )

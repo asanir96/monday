@@ -1,7 +1,11 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Icon } from '../cmps/Icon'
 import { getStatusOption } from '../services/board'
-
+import { logout, login } from '../store/actions/user.actions'
+import { userService } from '../services/user'
+import { showErrorMsg } from '../services/event-bus.service'
+import { useEffect } from 'react'
+import { clearBoards } from '../store/actions/board.actions'
 // The landing page ("/") - what people see before entering the app. Full screen: no app header / sidebars.
 // Every "Get started" button leads into the app (/board). "Log in" does nothing yet - there's no real login.
 
@@ -23,6 +27,10 @@ const FEATURES = [
 ]
 
 export function HomePage() {
+    useEffect(() => {
+        clearBoards()
+    },[])
+    
     return (
         <section className="home-page">
             <header className="home-header">
@@ -34,8 +42,9 @@ export function HomePage() {
 
                 <nav className="home-nav">
                     {/* No login yet - does nothing for now */}
-                    <button type="button" className="home-login">Log in</button>
-                    <Link to="/board" className="btn-home btn-home-primary">Get started →</Link>
+                    <Link to="/auth/login" className="home-login">Log in</Link>
+                    {/* <button type="button" className="home-login">Log in</button> */}
+                    <Link to="/board" className="btn-home btn-home-primary btn-home-big">Get started →</Link>
                 </nav>
             </header>
 

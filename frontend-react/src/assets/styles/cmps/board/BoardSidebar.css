@@ -120,7 +120,7 @@
                     paint-order: stroke;
                 }
 
-                span {
+                & span {
                     vertical-align: baseline;
                     width: 100%;
                     font-size: 14px;

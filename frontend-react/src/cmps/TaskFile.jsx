@@ -1,105 +1,71 @@
-import { useState, useRef, useEffect, useReducer } from "react"
+import { useRef } from "react"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faPlus, faFileCsv, faFileWord, faX, faFilePdf, faFileImage } from '@fortawesome/free-solid-svg-icons'
+import { faPlus, faX } from '@fortawesome/free-solid-svg-icons'
 import { faFile } from '@fortawesome/free-regular-svg-icons'
-import { EmptyCellTrigger } from "./EmptyCellTrigger"
 import { Tooltip } from "@mui/material"
-import { useFileUpload } from "../customHooks/useFileUpload"
+
+import { EmptyCellTrigger } from "./EmptyCellTrigger"
+import { FileIcon } from "./FileIcon"
+import { uploadFile } from "../store/actions/board.actions"
 import { showErrorMsg } from "../services/event-bus.service"
-import { useDispatch } from "react-redux"
-import { SET_FILE_UPLOAD_PROGRESS, SET_CURR_UPLOADING_FILES } from "../store/reducers/board.reducer"
-import { useSelector } from "react-redux"
-import { Icon } from "./Icon"
 
-export function TaskFile({ value, onChange }) {
-    const dispatch = useDispatch()
-    const progress = useSelector(storedState => storedState.boardModule.fileUploadProgress)
-    const currUploadingFiles = useSelector(storedState => storedState.boardModule.currUploadingFiles)
-    const [filesToEdit, setFilesToEdit] = useState(value || [])
+// The files cell. value: the task's files ([{ name, type, size, url }]) - always read from the task, so a file
+// added somewhere else (the task's Files tab) shows here too. Changes go out through onChange.
+// Shows the first file's icon (+N for the others); the + button adds one more. Clicking the icons opens the
+// task's Files tab (onOpenFiles), where any one of them can be removed - here only a single file has a remove button
+export function TaskFile({ value = [], onChange, onOpenFiles }) {
     const inputRef = useRef(null)
-
-    useEffect(() => {
-        onChange(filesToEdit)
-    }, [filesToEdit])
+    const files = value || []
 
     async function handleChange(ev) {
-        const { files } = ev.target
-        const file = files[0]
-        dispatch({ type: SET_FILE_UPLOAD_PROGRESS, fileUploadProgress: 0 })
-        console.log('file', file)
-        const selectedFile = { name: file.name, type: file.type, size: file.size }
+        const file = ev.target.files[0]
+        // Cleared, so picking the same file again still fires onChange
+        ev.target.value = ''
+        if (!file) return
 
         try {
-            dispatch({ type: SET_CURR_UPLOADING_FILES, currUploadingFiles: [...currUploadingFiles, selectedFile] })
-            const result = await useFileUpload(file, (progress) => dispatch({ type: SET_FILE_UPLOAD_PROGRESS, fileUploadProgress: progress }))
-            selectedFile.url = result.secure_url
-            setFilesToEdit(prev => [...prev, selectedFile])
+            const uploadedFile = await uploadFile(file)
+            onChange([...files, uploadedFile])
         } catch (err) {
             console.log('err', err)
             showErrorMsg('Could not upload file')
-        } finally {
-            // dispatch({ type: SET_FILE_UPLOAD_PROGRESS, fileUploadProgress: 0 })
-            // dispatch({ type: SET_FILE_UPLOAD_PROGRESS, currUploadingFile: null })
         }
-
     }
 
     function onStartEdit() {
         inputRef.current?.click()
     }
 
-    function onStopEditing(ev) {
-        if (ev.key && ev.key !== 'Enter') return
-        inputRef.current.blur()
-        setIsEditing(false)
-    }
-
-    function getFileIcons(fileType) {
-        switch (fileType) {
-            case 'application/pdf':
-                return <Icon section="fileIcons" name="pdf" />
-            case 'image/png':
-                return <FontAwesomeIcon style={{ color: '#8E44AD' }} className="file-input-icon" icon={faFileImage} />
-            case 'text/csv':
-                return <FontAwesomeIcon style={{ color: '#217346' }} className="file-input-icon" icon={faFileCsv} />
-            case 'application/msword':
-                return <FontAwesomeIcon style={{ color: '#2B579A' }} className="file-input-icon" icon={faFileWord} />
-            case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
-                return <FontAwesomeIcon style={{ color: '#2B579A' }} className="file-input-icon" icon={faFileWord} />
-            default:
-                return <FontAwesomeIcon className="file-input-icon" icon={faFile} />
-        }
-    }
-
     function onRemoveFile() {
-        setFilesToEdit(prev => prev.slice(0, -1))
+        onChange(files.slice(0, -1))
     }
 
     return <div className="task-file-input" >
         <input
-            autoFocus
-            id="task-file"
             ref={inputRef}
             className=" hidden"
             name='description'
             type="file"
             onChange={handleChange}
-            onCancel={() => setIsEditing(false)}
-            onKeyDown={onStopEditing}
         />
-        {filesToEdit && filesToEdit.length > 0 ?
+        {files.length > 0 ?
             <div className="task-file-preview position-relative">
-                <label htmlFor="task-file" onClick={ev => { if (filesToEdit.length) ev.preventDefault() }}>
-                    {filesToEdit[0] &&
-                        <Tooltip title={filesToEdit[0].name}>
-                            {getFileIcons(filesToEdit[0].type)}
-                        </Tooltip>}
-                </label>
-                <button
+                <Tooltip title={files.map(file => file.name).join(', ')}>
+                    <button className="file-open-btn" onClick={onOpenFiles} aria-label="Open the item's files">
+                        <FileIcon type={files[0].type} />
+                        {files.length > 1 && <span className="file-count">+{files.length - 1}</span>}
+                    </button>
+                </Tooltip>
+                <Tooltip title="Add file">
+                    <button className="file-add-btn position-absolute" onClick={onStartEdit} aria-label="Add file">
+                        <FontAwesomeIcon icon={faPlus} />
+                    </button>
+                </Tooltip>
+                {files.length === 1 && <button
                     className="file-remove-btn position-absolute"
                     onClick={onRemoveFile}>
                     <FontAwesomeIcon className="file-remove-icon" icon={faX} />
-                </button>
+                </button>}
             </div>
             :
             <EmptyCellTrigger
