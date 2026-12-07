@@ -5,7 +5,6 @@ import { makeId } from '../util.service'
 import { userService } from '../user'
 // import demoBoards from '../../assets/data/board.json'
 import demoBoards from '../../assets/data/demo-board.json'
-import { userService } from '../user'
 
 const STORAGE_KEY = 'board'
 _createBoards()
