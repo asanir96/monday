@@ -76,3 +76,20 @@ export function loadFromStorage(key) {
     const data = localStorage.getItem(key)
     return (data) ? JSON.parse(data) : undefined
 }
+// How long ago, monday-style: 'Just now', '5m', '3h', '2d', then the date ('Nov 12', or 'Nov 12, 2025' in another year)
+export function timeAgo(timestamp) {
+    const diff = Date.now() - timestamp
+    const MINUTE = 60 * 1000
+    const HOUR = 60 * MINUTE
+    const DAY = 24 * HOUR
+
+    if (diff < MINUTE) return 'Just now'
+    if (diff < HOUR) return Math.floor(diff / MINUTE) + 'm'
+    if (diff < DAY) return Math.floor(diff / HOUR) + 'h'
+    if (diff < 7 * DAY) return Math.floor(diff / DAY) + 'd'
+
+    const date = new Date(timestamp)
+    const options = { month: 'short', day: 'numeric' }
+    if (date.getFullYear() !== new Date().getFullYear()) options.year = 'numeric'
+    return date.toLocaleDateString('en-US', options)
+}

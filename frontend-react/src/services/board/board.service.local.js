@@ -1,6 +1,8 @@
 
 import { storageService } from '../async-storage.service'
 import { getEmptyBoard } from '.'
+import { makeId } from '../util.service'
+import { userService } from '../user'
 // import demoBoards from '../../assets/data/board.json'
 import demoBoards from '../../assets/data/demo-board.json'
 import { userService } from '../user'
@@ -13,6 +15,8 @@ export const boardService = {
     getById,
     save,
     remove,
+    addTaskComment,
+    removeTaskComment,
 }
 window.bs = boardService
 
@@ -51,6 +55,38 @@ async function save(board) {
         savedBoard = await storageService.post(STORAGE_KEY, board)
     }
     return savedBoard
+}
+
+// A task's updates (comments) - like the server does it (no activity log in local mode)
+async function addTaskComment(boardId, taskId, txt) {
+    const board = await getById(boardId)
+    const task = _findTask(board, taskId)
+    if (!task) throw new Error('No such task')
+    const loggedinUser = userService.getLoggedinUser()
+    const comment = {
+        id: 'm' + makeId(),
+        txt,
+        createdAt: Date.now(),
+        byMember: loggedinUser
+            ? { _id: loggedinUser._id, fullname: loggedinUser.fullname, imgUrl: loggedinUser.imgUrl || '' }
+            : { _id: '', fullname: 'Guest', imgUrl: '' },
+    }
+    task.comments = [...(task.comments || []), comment]
+    await storageService.put(STORAGE_KEY, board)
+    return comment
+}
+
+async function removeTaskComment(boardId, taskId, commentId) {
+    const board = await getById(boardId)
+    const task = _findTask(board, taskId)
+    if (!task) throw new Error('No such task')
+    task.comments = (task.comments || []).filter(comment => comment.id !== commentId)
+    await storageService.put(STORAGE_KEY, board)
+    return commentId
+}
+
+function _findTask(board, taskId) {
+    return board.groups.flatMap(group => group.tasks).find(task => task.id === taskId)
 }
 
 function _createBoards() {

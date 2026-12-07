@@ -5,11 +5,11 @@
         font-size: .9em;
     }
     
-    li:nth-child(odd) {
+    & li:nth-child(odd) {
         background-color: whitesmoke;
     }
 
-    form {
+    & form {
         display: flex;
         gap: 1em;
 
@@ -28,7 +28,7 @@
 
     accent-color: black;
 
-    label:last-of-type {
+    & label:last-of-type {
         margin-inline-start: auto;
     }
 }
