@@ -71,25 +71,29 @@ export function Login() {
     return (
 
         <div className='login-page-content'>
-            <h1>Login to your account</h1>
+            <h1>Log in to your account</h1>
 
             <Formik
                 initialValues={{ username: '', password: '' }}
                 validate={values => {
                     const errors = {};
                     if (!values.username) {
-                        errors.username = 'Required';
+                        errors.username = 'Enter your username';
                     }
 
                     if (!values.password) {
-                        errors.password = 'Required';
+                        errors.password = 'Enter your password';
                     }
                     return errors;
                 }}
 
                 onSubmit={async (values, { setSubmitting, setErrors }) => {
                     try {
-                        await onLogin(values)
+                        const cleanedValues = {
+                            ...values,
+                            username: values.username.trim()
+                        }
+                        await onLogin(cleanedValues)
                     } catch (err) {
                         setErrors({
                             username: 'Incorrect username or password',
@@ -109,7 +113,6 @@ export function Login() {
                     handleBlur,
                     handleSubmit,
                     isSubmitting,
-                    /* and other goodies */
                 }) => (
                     <form className='login-form' onSubmit={handleSubmit}>
                         <label htmlFor="username">Enter your username</label>
@@ -120,6 +123,7 @@ export function Login() {
                             error={errors.username && touched.username && errors.username}
                             id="username"
                             value={values.username}
+                            placeholder="Enter your username"
                             helperText={errors.username && touched.username && errors.username}
                         />
                         <label htmlFor="username">Enter your password</label>
@@ -131,6 +135,7 @@ export function Login() {
                             onBlur={handleBlur}
                             error={errors.password && touched.password && errors.password}
                             id="password"
+                            placeholder="Enter your password"
                             value={values.password}
                             helperText={errors.password && touched.password && errors.password}
 
@@ -139,27 +144,12 @@ export function Login() {
                         <button className={`login-form-cta-btn${isSubmitting ? ' submitting' : ''}`} type="submit" disabled={isSubmitting}>
                             {isSubmitting && <CircularProgress size="30px" aria-label="Loading…" color="white" />}
                             Login
+                            <Icon name="arrow" section='signup' className='cta-btn-icon' />
                         </button>
                     </form>
                 )}
             </Formik>
-            {/* <form className="login-form" onSubmit={onLogin}>
-                <label htmlFor="username">Enter your username</label>
 
-                <TextField
-                    error
-                    id="username"
-                    defaultValue=""
-                />
-                <label htmlFor="username">Enter your password</label>
-                <input
-                    type="password"
-                    name="password"
-                    value={credentials.password}
-                    onChange={handleChange}
-                />
-                <button className='login-form-cta-btn'>Login</button>
-            </form> */}
             <nav>
                 Don't have an account yet?
                 <NavLink to="/auth/signup"> Signup</NavLink>
