@@ -1,6 +1,6 @@
 import mondayImgs from '../assets/icons/monday-imgs.json'
 
-export function MondayImg({ name, section = 'mainHeader', className = '', onLoad = () => { }, imgRef }) {
+export function MondayImg({ name, section = 'mainHeader', className = '', onLoad = () => { }, imgRef, onError = () => { } }) {
     const src = mondayImgs[section]?.[name]
     if (typeof src !== 'string') return null
 
@@ -9,5 +9,6 @@ export function MondayImg({ name, section = 'mainHeader', className = '', onLoad
         className={`icon ${className}`}
         src={src}
         ref={imgRef ? imgRef : null}
-        onLoad={onLoad} />
+        onLoad={onLoad}
+        onError={onError} />
 }

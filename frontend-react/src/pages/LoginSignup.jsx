@@ -34,7 +34,9 @@ export function LoginSignup() {
                     className={`${isSignup ? 'signup' : 'login'}-img`}
                     name={isSignup ? 'signupImg' : 'loginImg'}
                     section="loginSignup"
-                    imgRef={imgRef}/>
+                    onLoad={() => setIsLoading(false)}
+                    onError={() => setIsLoading(false)}
+                    imgRef={imgRef} />
             </section>
         </div>
     )
