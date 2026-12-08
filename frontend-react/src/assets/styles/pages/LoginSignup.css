@@ -1,12 +1,11 @@
 .login-signup-layout {
-    min-height: 100vh;
+    /* height: 100vh; */
 
     .left-pane {
-        height: 100%;
+        /* height: 100vh; */
         width: 100%;
         background-color: white;
         display: flex;
-        align-items: center;
         gap: 0px;
 
         .login-page-content {
@@ -56,6 +55,12 @@
     height: 100%;
     object-fit: cover;
 
+    @media (max-width:900px) {
+        display: none;
+    }
+}
+
+.icon.signup-img {
     @media (max-width:900px) {
         display: none;
     }

@@ -11,6 +11,7 @@ import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { MondayImg } from '../cmps/MondayImg'
 import { Formik, useFormik } from 'formik';
 import { clearBoards } from '../store/actions/board.actions';
+import { Icon } from '../cmps/Icon';
 
 export function LoginSignup() {
     const isSignup = !!useMatch('/auth/signup')
@@ -21,7 +22,12 @@ export function LoginSignup() {
                 {isSignup ?
                     <Signup /> : <Login />}
             </section>
-            <MondayImg name={isSignup ? 'signupImg' : 'loginImg'} section="loginSignup" className="login-split-layout-right-image" />
+            <section className='right-pane'>
+                <MondayImg
+                    className={`${isSignup ? 'signup' : 'login'}-img`}
+                    name={isSignup ? 'signupImg' : 'loginImg'}
+                    section="loginSignup" />
+            </section>
         </div>
     )
 }
@@ -199,6 +205,10 @@ export function Signup() {
     return (
 
         <div className='signup-page-content'>
+            <div className='signup-logo'>
+                <Icon name="logo_multicolor" className="logo-icon" />
+            </div>
+
             <h2>Create your account</h2>
 
             <Formik
@@ -206,25 +216,33 @@ export function Signup() {
                 validate={values => {
                     const errors = {};
                     if (!values.username) {
-                        errors.username = 'Required';
+                        errors.username = 'Choose a username';
                     }
 
                     if (!values.fullname) {
-                        errors.fullname = 'Required';
+                        errors.fullname = 'Enter your full name';
                     }
 
+                    if (values.password.length < 8) {
+                        errors.password = 'Password should be at least 8 characters';
+                    }
                     if (!values.password) {
-                        errors.password = 'Required';
+                        errors.password = 'Create a password';
                     }
                     return errors;
                 }}
 
                 onSubmit={async (values, { setSubmitting, setErrors }) => {
                     try {
-                        await onSignup(values)
+                        const cleanedValues = {
+                            ...values,
+                            username: values.username.trim(),
+                            fullname: values.fullname.trim()
+                        }
+                        await onSignup(cleanedValues)
                     } catch (err) {
                         const errorMsg = err.response ? err.response.data.msg : err.message
-                        
+
                         if (errorMsg === 'Username already taken') {
                             setErrors({
                                 username: 'Username already taken',
@@ -245,6 +263,8 @@ export function Signup() {
                     handleBlur,
                     handleSubmit,
                     isSubmitting,
+                    isValid,
+                    dirty
                     /* and other goodies */
                 }) => (
                     <form className='signup-form' onSubmit={handleSubmit}>
@@ -256,6 +276,7 @@ export function Signup() {
                             onBlur={handleBlur}
                             error={errors.fullname && touched.fullname && errors.fullname}
                             id="username"
+                            placeholder='Enter your full name'
                             value={values.fullname}
                             helperText={errors.fullname && touched.fullname && errors.fullname}
                         />
@@ -268,6 +289,8 @@ export function Signup() {
                             onBlur={handleBlur}
                             error={errors.password && touched.password && errors.password}
                             id="password"
+                            placeholder='Enter at least 8 characters'
+
                             value={values.password}
                             helperText={errors.password && touched.password && errors.password} />
 
@@ -278,48 +301,31 @@ export function Signup() {
                             onBlur={handleBlur}
                             error={errors.username && touched.username && errors.username}
                             id="username"
+                            placeholder='Choose a unique username'
                             value={values.username}
                             helperText={errors.username && touched.username && errors.username}
                         />
 
 
 
-                        <button className={`signup-form-cta-btn${isSubmitting ? ' submitting' : ''}`} type="submit" disabled={isSubmitting}>
+                        <nav>
+                            Already have an account?
+                            <NavLink to="/auth/login"> Login</NavLink>
+                        </nav>
+                        <button
+                            className={`signup-form-cta-btn${isSubmitting ? ' submitting' : ''}`}
+                            type="submit"
+                            disabled={isSubmitting || !isValid || !dirty}>
+
                             {isSubmitting && <CircularProgress size="30px" aria-label="Loading…" color="white" />}
                             Signup
+                            <Icon name="arrow" section='signup' className='cta-btn-icon' />
+
                         </button>
                     </form>
                 )}
             </Formik>
-            {/* <label htmlFor="fullname">Full name</label>
-            <input
-                type="text"
-                name="fullname"
-                value={credentials.fullname}
-                onChange={handleChange}
-            />
 
-            <label htmlFor="password">Password</label>
-            <input
-                type="password"
-                name="password"
-                value={credentials.password}
-                onChange={handleChange}
-            />
-
-            <label htmlFor="username">Username</label>
-            <input
-                type="text"
-                name="username"
-                value={credentials.username}
-                onChange={handleChange}
-            />
-
-            <button className='signup-form-cta-btn'>Sign Up</button> */}
-            <nav>
-                Already have an account?
-                <NavLink to="/auth/login"> Login</NavLink>
-            </nav>
             <Outlet />
         </div>
     )

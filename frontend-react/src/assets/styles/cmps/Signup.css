@@ -1,82 +1,173 @@
-.signup-page-content {
-    width: 100%;
-    height: 100%;
-    align-self: center;
-    align-content: center;
-    padding-block: auto;
-    display: grid;
-    grid-auto-rows: min-content;
-    margin-inline: auto;
+    .signup-page {
+        height: 100vh;
 
+        .right-pane {
+            height: 100%;
+            max-height: 100vh;
+            padding: 24px;
 
-    h2 {
-        margin-inline-start: 80px;
-    }
-}
+            .icon.signup-img {
 
+                border-radius: var(--border-radius-big);
 
-.signup-form {
-    width: 100%;
-    height: 100%;
-    padding-inline: 80px;
-    display: grid;
-    margin-block-start: auto;
-    margin-inline: auto;
-
-    .signup-form-cta-btn {
-        background-color: var(--primary-color);
-        color: white;
-        margin: 0;
-        height: 48px;
-        font-size: var(--font-size-h4);
-
-        border-radius: var(--border-radius-small);
-
-        margin-bottom: var(--spacing-large);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        .MuiCircularProgress-root {
-            margin-inline-end: 1em;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
         }
     }
 
-    .signup-form-cta-btn.submitting {
-        background-color: var(--gray2);
-    }
 
+    .signup-page-content {
+        width: 100%;
+        height: 100%;
+        align-items: start;
+        padding-block: auto;
+        display: grid;
+        justify-items: center;
+        grid-template-rows: min-content min-content 1fr;
+        height: 100%;
+        margin-inline: auto;
 
-    .MuiFormControl-root.MuiTextField-root {
-        margin-block-end: var(--spacing-large);
+        .signup-logo {
+            margin-block-start: 48px;
+            margin-block-end: 24px;
+            padding-inline: 80px;
 
-        .MuiInputBase-root {
-            color: var(--secondary-text-color);
-            height: 40px;
-            font-size: 1rem;
-            padding-inline-start: 0.75em;
-            padding-block: 0.53em;
-            padding-inline-end: 0.25em;
-            border: 1px solid var(--ui-border-color);
-            border-radius: var(--border-radius-small);
+            width: 100%;
+            min-width: 300px;
+            max-width: 660px;
+            display: grid;
         }
 
-        input:focus-visible {
-            outline: 0;
-            border-color: var(--primary-color);
+
+        .icon {
+            width: 30px;
+            height: 30px;
+            justify-self: start;
         }
 
-        input:focus-visible:hover {
-            outline: 0;
-            border-color: var(--primary-text-color);
+        h2 {
+            font-size: 27.2px;
+            letter-spacing: -.42px;
+            font-weight: 500;
+            font-family: Poppins, Roboto, Noto Sans Hebrew, Noto Kufi Arabic, Noto Sans JP, sans-serif;
+            /* margin-inline-start: 80px; */
+            padding-inline: 80px;
+            margin-block-end: 32px;
+            min-width: 300px;
+            max-width: 660px;
+            width: 100%;
+
         }
 
+
+
+        .signup-form {
+            min-width: 300px;
+            max-width: 660px;
+            height: 100%;
+            width: 100%;
+            padding-inline: 80px;
+            display: grid;
+            grid-template-rows: repeat(7, max-content) 1fr max-content;
+            margin-inline: auto;
+
+            .signup-form-cta-btn {
+                background-color: var(--primary-color);
+                color: white;
+                margin: 0;
+                width: min-content;
+                height: 40px;
+                grid-row: 9;
+                font-size: 1rem;
+                padding-inline: 1em;
+                padding-block: 0.5em;
+
+                border-radius: var(--border-radius-small);
+                justify-self: end;
+                margin-bottom: 48px;
+                display: flex;
+                gap: var(--spacing-small);
+                align-items: center;
+                justify-content: center;
+
+                .icon.cta-btn-icon {
+                    margin-block-start: 0;
+                    width: 20px;
+                    height: 20px;
+                }
+
+                .MuiCircularProgress-root {
+                    margin-inline-end: 1em;
+                }
+            }
+
+            .signup-form-cta-btn:not(:disabled):hover {
+                background-color: rgb(0, 96, 185);
+            }
+
+            .signup-form-cta-btn:disabled {
+                cursor: unset;
+                color: var(--disabled-text-color);
+                background-color: var(--disabled-background-color);
+            }
+
+            .signup-form-cta-btn.submitting {
+                background-color: var(--gray2);
+            }
+
+
+            .MuiFormControl-root.MuiTextField-root {
+                margin-block-end: var(--spacing-large);
+
+                .MuiFormHelperText-root {
+                    margin-inline-start: 0;
+                    margin-block-start: 0;
+                }
+
+                .MuiInputBase-root {
+                    color: var(--secondary-text-color);
+                    height: 48px;
+                    font-size: 1rem;
+                    padding-block: 0.53em;
+                    border-radius: var(--border-radius-small);
+
+                    input {
+                        height: 100%;
+                        width: 100%;
+                        padding-inline: 0;
+                        padding-inline-start: 0.75em;
+                        padding-inline-end: 0.25em;
+                        padding-block: 0.53em;
+                    }
+
+                    input::placeholder{
+                        opacity: 1;
+                        font-weight: 300;
+                    }
+
+
+                }
+
+                input:focus-visible {
+                    outline: 0;
+                    border-color: var(--primary-color);
+                }
+
+                input:focus-visible:hover {
+                    outline: 0;
+                    border-color: var(--primary-text-color);
+                }
+
+            }
+
+
+            label {
+                font-size: 0.875rem;
+                margin-block-end: var(--spacing-xs);
+            }
+
+
+        }
     }
-
-
-    label {
-        font-size: 1rem;
-    }
-
-
-}

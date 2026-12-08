@@ -79,7 +79,7 @@
 
 .login-signup-layout {
     display: grid;
-    align-items: center;
+    /* align-items: center; */
     
     grid-template-columns: 1fr 1fr;
 
