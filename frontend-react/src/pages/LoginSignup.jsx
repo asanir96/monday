@@ -2,7 +2,7 @@ import { Outlet, useNavigate } from 'react-router'
 import { NavLink, useMatch } from 'react-router-dom'
 import CircularProgress from '@mui/material/CircularProgress';
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { TextField } from '@mui/material'
 import { userService } from '../services/user'
 import { login, signup } from '../store/actions/user.actions'
@@ -14,19 +14,27 @@ import { clearBoards } from '../store/actions/board.actions';
 import { Icon } from '../cmps/Icon';
 
 export function LoginSignup() {
+    const [isLoading, setIsLoading] = useState(true)
     const isSignup = !!useMatch('/auth/signup')
+    const imgRef = useRef(null)
+
+    useEffect(() => {
+        if (imgRef.current?.complete) setIsLoading(false)   // already loaded, onLoad may have been missed
+    }, [isSignup])
 
     return (
         <div className={`${isSignup ? 'signup' : 'login'}-page login-signup-layout`}>
-            <section className='left-pane'>
+            {isLoading && <div className='loader-container'><MondayImg section="main-loader" name="loader" className='monday-loader' /></div>}
+            <section className={`left-pane${isLoading ? ' hidden' : ''}`}>
                 {isSignup ?
-                    <Signup /> : <Login />}
+                    <Signup setIsLoading={() => setIsLoading(false)} /> : <Login setIsLoading={setIsLoading} />}
             </section>
-            <section className='right-pane'>
+            <section className={`right-pane${isLoading ? ' hidden' : ''}`}>
                 <MondayImg
                     className={`${isSignup ? 'signup' : 'login'}-img`}
                     name={isSignup ? 'signupImg' : 'loginImg'}
-                    section="loginSignup" />
+                    section="loginSignup"
+                    imgRef={imgRef}/>
             </section>
         </div>
     )
@@ -167,6 +175,7 @@ export function Signup() {
     function clearState() {
         setCredentials({ username: '', password: '', fullname: '', imgUrl: '' })
     }
+
 
     function handleChange(ev) {
         const type = ev.target.type
