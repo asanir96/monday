@@ -15,8 +15,7 @@ export const boardService = {
     save,
     remove,
     addTaskComment,
-    removeTaskComment,
-    getColumnTypes
+    removeTaskComment
 }
 window.bs = boardService
 
@@ -83,9 +82,6 @@ async function removeTaskComment(boardId, taskId, commentId) {
     task.comments = (task.comments || []).filter(comment => comment.id !== commentId)
     await storageService.put(STORAGE_KEY, board)
     return commentId
-}
- function getColumnTypes() {
-    return COLUMN_TYPES
 }
 
 function _findTask(board, taskId) {

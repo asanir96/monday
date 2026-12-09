@@ -3,7 +3,7 @@ const { DEV, VITE_LOCAL } = import.meta.env
 import { formatDate, getRandomIntInclusive, makeId } from '../util.service'
 import { boardService as local } from './board.service.local'
 import { boardService as remote } from './board.service.remote'
-
+import { COLUMN_TYPES } from './column-types'
 export function getEmptyBoard() {
     return {
         title: 'New Board',
@@ -498,6 +498,16 @@ function addColumnToBoard(board, column) {
 
 }
 
+function getColumnTypes(filterBy) {
+    let filteredTypes = COLUMN_TYPES
+    if (filterBy && filterBy!=='') {
+        const regExp = new RegExp(filterBy, 'i')
+        filteredTypes = COLUMN_TYPES.filter(col => regExp.test(col.title))
+    }
+
+    return filteredTypes
+}
+
 function _getDefaultColumnValues(columnType) {
     const defaultValByType = {
         status: '',
@@ -547,6 +557,7 @@ export const boardService = {
     filterBoardsByView,
     getDefaultFilter,
     addColumnToBoard,
+    getColumnTypes,
     ...service
 }
 
