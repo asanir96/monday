@@ -19,13 +19,13 @@
   --value-box-color: #f5f6f8;
   --value-box-hover-color: #e6e9ef;
 
-   --primary-background-hover-color:rgba(103, 104, 121, 0.1);
+  --primary-background-hover-color: rgba(103, 104, 121, 0.1);
 
   --primary-selected-color: #cce5ff;
   --primary-selected-hover-color: #aed4fc;
 
   --border-radius-small: 4px;
-  --border-radius-medium:8px;
+  --border-radius-medium: 8px;
   --border-radius-big: 16px;
   --border-width: 1px;
   --border-style: solid;
@@ -65,6 +65,14 @@
   --backdrop-light-color: rgba(41, 47, 76, 0.5);
   --scrollbar-color: #c3c6d4;
 
+  /* ColumnPicker */
+  --color-done-green: #00c875;
+  --color-egg_yolk: #ffcb00;
+  --color-purple: #9d50dd;
+  --color-chili-blue: #66ccff;
+  --color-orange: #fdab3d;
+  --color-aquamarine: #4eccc6;
+    --color-sunset: #ff7575;
   /* Spacing */
   --spacing-xs: 4px;
   --spacing-small: 8px;

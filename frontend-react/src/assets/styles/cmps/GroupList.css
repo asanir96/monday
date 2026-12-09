@@ -1,4 +1,8 @@
-﻿.group-list {
+﻿.group-list:has(.column-picker){
+    overflow: hidden;
+}
+
+.group-list {
     color: #323338;
 
     /* The board's scroller: scrolls both ways (the vertical bar always shown, like monday). It fills the panel

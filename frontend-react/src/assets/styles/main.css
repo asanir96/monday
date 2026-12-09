@@ -54,6 +54,7 @@
 @import "cmps/Login";
 @import "cmps/Signup";
 @import "cmps/UserMenu";
+@import "cmps/ColumnPicker";
 
 @import "cmps/car/CarIndex";
 @import "cmps/car/CarList";
