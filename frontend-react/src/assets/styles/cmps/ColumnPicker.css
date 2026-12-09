@@ -24,7 +24,7 @@
             border-color: rgb(0, 95, 204);
         }
 
-        .menu-item:hover {
+        .menu-item:not(.coming-soon):hover {
             background-color: #f0f1f5;
 
             button {
@@ -32,6 +32,11 @@
                 transition: none;
             }
         }
+
+        .menu-item.coming-soon{
+            opacity: 0.3;
+        }
+
 
         .column-search {
             height: min-content;
