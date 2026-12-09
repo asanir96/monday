@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 
 import { boardService, statusOptions, priorityOptions, getShownColumns, columnTypeOptions } from '../services/board'
 import { addTask } from '../store/actions/board.actions'
-import { showErrorMsg } from '../services/event-bus.service'
+import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { TaskPreview } from './TaskPreview'
 import { useSelector } from 'react-redux'
 import { Popover } from './Popover'
@@ -13,7 +13,7 @@ import { useColumnDrag } from '../customHooks/useColumnDrag'
 import { useNewTaskMsg } from '../customHooks/useNewTaskMsg'
 import { LabelSummary } from './LabelSummary'
 import { NumbersSummary } from './NumbersSummary'
-
+import { ColumnPicker } from './ColumnPicker'
 // tasks: the rows to show - the board's search may hide some of group.tasks (GroupPreview's tasksToShow)
 export function TaskList({ group, tasks = group.tasks }) {
     const [newTaskTitle, setNewTaskTitle] = useState('')
@@ -42,10 +42,16 @@ export function TaskList({ group, tasks = group.tasks }) {
             setIsAddColDialogOpen(false)
             const boardToUpdate = boardService.addColumnToBoard(board, { type })
             await updateBoardOptimistic(boardToUpdate)
+            showSuccessMsg('Column added')
         } catch (err) {
             console.log(err)
             showErrorMsg(`Cannot add column`)
         }
+    }
+
+    async function onShowComingSoon() {
+        showSuccessMsg('Comin soon!')
+
     }
 
     // Runs on Enter (form submit) and when the input loses focus
@@ -145,9 +151,9 @@ export function TaskList({ group, tasks = group.tasks }) {
                                     <button className="btn-icon btn-add-column" title="Add a column" aria-label="Add a column" onClick={() => setIsAddColDialogOpen(isOpen => !isOpen)}>+</button>
                                 }
                             >
-                                {columnTypeOptions.map(option => (
-                                    <button key={option} className="menu-item" onClick={() => onAddColumn(option)}>{`Add ${option} column`}</button>
-                                ))}
+
+                                < ColumnPicker onAddColumn={onAddColumn} onShowComingSoon={onShowComingSoon}/>
+
                             </Popover>
                         </th>
                     </tr>
