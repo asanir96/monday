@@ -5,7 +5,7 @@ import { makeId } from '../util.service'
 import { userService } from '../user'
 // import demoBoards from '../../assets/data/board.json'
 import demoBoards from '../../assets/data/demo-board.json'
-
+import { COLUMN_TYPES } from './column-types'
 const STORAGE_KEY = 'board'
 _createBoards()
 
@@ -16,6 +16,7 @@ export const boardService = {
     remove,
     addTaskComment,
     removeTaskComment,
+    getColumnTypes
 }
 window.bs = boardService
 
@@ -83,6 +84,9 @@ async function removeTaskComment(boardId, taskId, commentId) {
     await storageService.put(STORAGE_KEY, board)
     return commentId
 }
+ function getColumnTypes() {
+    return COLUMN_TYPES
+}
 
 function _findTask(board, taskId) {
     return board.groups.flatMap(group => group.tasks).find(task => task.id === taskId)
@@ -100,3 +104,4 @@ function _isMemberOfBoard(board, user) {
     const member = board.members.find(member => member._id === user._id)
     return !!member
 }
+
