@@ -47,7 +47,7 @@ export function GroupPreview({ group, idx, tasksToShow = group.tasks }) {
                     className={`group-preview${snapshot.isDragging ? ' is-dragging' : ''}`}
                     ref={provided.innerRef}
                     {...provided.draggableProps}
-                    style={getDragStyle({ ...provided.draggableProps.style, '--group-color': group.style?.color || '#c4c4c4' }, snapshot.isDragging)}
+                    style={getDragStyle({ ...provided.draggableProps.style, '--group-color': group.style?.color || '#c4c4c4' }, snapshot)}
                 >
                     <Popover
                         isOpen={isMenuOpen}
@@ -132,7 +132,11 @@ export function GroupPreview({ group, idx, tasksToShow = group.tasks }) {
 
 const TITLE_STICKY_LEFT = 44 // .cell-title's sticky `left` (GroupList.css)
 
-function getDragStyle(style, isDragging) {
+// Like monday (and our Kanban), a drop lands at once: the library calls onDragEnd only after its drop
+// animation, so with the animation the new order showed up to half a second late. A near-zero duration
+// skips it (the library's documented way - 0 would never fire the transitionend it waits for)
+function getDragStyle(style, { isDragging, isDropAnimating }) {
+    if (isDropAnimating) return { ...style, transitionDuration: '0.001s' }
     if (!isDragging || style.left === undefined) return style
     const scroller = document.querySelector('.group-list').getBoundingClientRect()
     const visibleLeft = scroller.left + TITLE_STICKY_LEFT // where the Task cell sits at rest
