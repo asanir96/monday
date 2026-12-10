@@ -6,7 +6,6 @@
     top: 0.5rem;
     padding: .2em;
     padding: var(--spacing-small);
-    padding-inline-end: 1.5em;
     background-color: var(--gray3);
     border-radius: var(--border-radius-small);
     color: white;
@@ -21,7 +20,7 @@
 
     .msg-txt {
         /* width: min-content; */
-            text-wrap: nowrap;
+        text-wrap: nowrap;
 
         text-overflow: nowrap;
         height: 2rem;
@@ -40,18 +39,34 @@
     &.success {
         color: white;
         background-color: var(--success);
+
+        button:hover {
+            background-color: rgba(0, 102, 60, 0.864);
+        }
     }
 
     &.error {
         background-color: var(--error);
+
+        button:hover {
+            background-color: rgb(186, 50, 70);
+        }
     }
 
     & button {
-        background-color: var(--gray1);
-        padding: 1px 6px;
+        background-color: inherit;
+        color: inherit;
+        padding: 0;
+        margin: 0;
         border: 0;
+        width: 20px;
+        height: 20px;
         border-radius: 50%;
-        color: var(--gray4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-inline-start: 4em;
+        padding: 1em;
 
         &.btn-msg-action {
             margin-inline-start: 1em;
@@ -64,8 +79,10 @@
         }
     }
 
+
+
 }
 
-.MuiSnackbar-root{
+.MuiSnackbar-root {
     width: fit-content;
 }
