@@ -57,6 +57,9 @@ object {
     background-color: var(--allgrey-background-color);
 }
 
-button{
-    font-family: inherit;
+/* A button takes the text's font and color. Without this, the browser gives it 13.33px black text wherever
+   no rule sets a size (monday's buttons are the page font, 14px+, in the main text color) */
+button {
+    font: inherit;
+    color: inherit;
 }
