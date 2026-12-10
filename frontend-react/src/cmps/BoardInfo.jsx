@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import { updateBoardOptimistic } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
-import { getInitials } from '../services/util.service'
+import { MemberAvatar } from './MemberAvatar'
 import { Icon } from './Icon'
 import { InlineEdit } from './InlineEdit'
 
@@ -68,7 +68,7 @@ export function BoardInfo({ board }) {
                     <li className="info-item">
                         <span className="row-label">Owner</span>
                         <button className="row-value">
-                            <MemberAvatar member={creator} className="owner-avatar" />
+                            <CreatorAvatar member={creator} className="owner-avatar" />
                             {creator.fullname}
                         </button>
                     </li>
@@ -78,7 +78,7 @@ export function BoardInfo({ board }) {
                     <li className="info-item">
                         <span className="row-label">Created by</span>
                         <button className="row-value">
-                            <MemberAvatar member={creator} className="creator-avatar" />
+                            <CreatorAvatar member={creator} className="creator-avatar" />
                             {creator.fullname}
                         </button>
                     </li>
@@ -96,7 +96,6 @@ export function BoardInfo({ board }) {
     )
 }
 
-function MemberAvatar({ member, className }) {
-    if (member.imgUrl) return <img className={`info-avatar ${className}`} src={member.imgUrl} alt={member.fullname} />
-    return <span className={`info-avatar ${className}`}>{getInitials(member.fullname)}</span>
+function CreatorAvatar({ member, className }) {
+    return <MemberAvatar member={member} className={`info-avatar ${className}`} initialsClassName="" withTitle={false} />
 }
