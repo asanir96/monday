@@ -58,7 +58,12 @@ export function TaskUpdates({ task }) {
                 <button className="btn-update" disabled={!txt.trim() || isSending}>Update</button>
             </form>
 
-            {!comments.length && <p className="task-details-empty">No updates yet for this item</p>}
+            {!comments.length && (
+                <div className="task-details-empty">
+                    <h3>No updates yet</h3>
+                    <p>Share progress, mention a teammate,<br />or upload a file to get things moving</p>
+                </div>
+            )}
 
             <ul className="update-list">
                 {comments.map(comment => (
