@@ -12,6 +12,7 @@ export const userService = {
 	update,
 	getLoggedinUser,
 	saveLoggedinUser,
+	googleLogin
 }
 
 function getUsers(filterBy = {}) {
@@ -52,6 +53,10 @@ async function signup(userCred) {
 	return saveLoggedinUser(user)
 }
 
+async function googleLogin(credentials) {
+	const user = await httpService.post('auth/google', {credentials})
+	if (user) return saveLoggedinUser(user)
+}
 async function logout() {
 	sessionStorage.removeItem(STORAGE_KEY_LOGGEDIN_USER)
 	return await httpService.post('auth/logout')
@@ -69,7 +74,7 @@ function saveLoggedinUser(user) {
 		imgUrl: user.imgUrl,
 		score: user.score,
 		isAdmin: user.isAdmin,
-		isGuest:user.isGuest
+		isGuest: user.isGuest
 	}
 	sessionStorage.setItem(STORAGE_KEY_LOGGEDIN_USER, JSON.stringify(user))
 	return user
