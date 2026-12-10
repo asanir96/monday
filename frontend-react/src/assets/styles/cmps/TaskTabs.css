@@ -155,9 +155,10 @@
         list-style: none;
     }
 
+    /* monday's post card has the darker ui border (monday-task-panel-update-card-rest.json) */
     .update-card {
         padding: var(--spacing-medium);
-        border: 1px solid var(--layout-border-color);
+        border: var(--border-width) solid var(--ui-border-color);
         border-radius: var(--border-radius-medium);
         background-color: var(--primary-background-color);
     }

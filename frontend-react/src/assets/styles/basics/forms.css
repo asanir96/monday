@@ -7,6 +7,4 @@ button {
 	background-color: white;
 }
 
-button:hover {
-	transition: 0.3s;
-}
+/* No hover fade: monday's buttons change color at once (their only transition is a 0.07s press scale) */

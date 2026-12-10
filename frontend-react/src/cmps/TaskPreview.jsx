@@ -7,6 +7,7 @@ import { showErrorMsg } from '../services/event-bus.service'
 import { InlineEdit } from './InlineEdit'
 import { DynamicColumn } from './DynamicColumn'
 import { Popover } from './Popover'
+import { Icon } from './Icon'
 import { useSelector } from 'react-redux'
 import { boardService, columnTypeOptions } from '../services/board'
 // One task row. Title is editable, status, priority + due date have pickers; owner is display-only for now (picker comes later)
@@ -72,7 +73,7 @@ export function TaskPreview({ task, idx, groupId }) {
                             }
                         >
 
-                            <button className="menu-item danger" onClick={onRemoveTask}>Delete item</button>
+                            <button className="menu-item" onClick={onRemoveTask}><Icon name="delete" section="menu" />Delete item</button>
                         </Popover>
                     </td>
 

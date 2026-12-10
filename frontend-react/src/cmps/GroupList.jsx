@@ -7,6 +7,7 @@ import { filterTasks, getActiveSortRules, getViewSortBy, sortTasks } from '../se
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { useBoardDnd } from '../customHooks/useBoardDnd'
 import { GroupPreview } from './GroupPreview'
+import { Icon } from './Icon'
 
 export function GroupList({ board, view }) {
     const groups = board.groups || []
@@ -64,7 +65,7 @@ export function GroupList({ board, view }) {
                 <p className="no-groups-msg">No items match "{taskFilterBy.txt.trim()}"</p>
             )}
 
-            <button className="btn-add-group" onClick={onAddGroup}>+ Add new group</button>
+            <button className="btn-add-group" onClick={onAddGroup}><Icon name="add" section="menu" />Add new group</button>
         </section>
     )
 }

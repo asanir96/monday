@@ -9,6 +9,7 @@ import { showErrorMsg } from '../services/event-bus.service'
 import { useNewTaskMsg } from '../customHooks/useNewTaskMsg'
 import { KanbanCard } from './KanbanCard'
 import { Popover } from './Popover'
+import { Icon } from './Icon'
 import { ColumnLimitModal } from './ColumnLimitModal'
 
 // monday's slide: the other cards and columns make room in 0.2s
@@ -132,22 +133,22 @@ export function KanbanColumnContent({
                             animation="expand"
                             trigger={
                                 <button className="btn-column-action" title="Column actions" onClick={() => setIsMenuOpen(isOpen => !isOpen)}>
-                                    <span className="glyph glyph-ellipsis" aria-hidden="true" />
+                                    <Icon name="menu" section="menu" />
                                 </button>
                             }
                         >
                             <button className="menu-item" onClick={onAddFromMenu}>
-                                <span className="glyph glyph-plus" aria-hidden="true" />
+                                <Icon name="add" section="menu" />
                                 Add new task
                             </button>
                             <button className="menu-item" onClick={onOpenLimitModal}>
-                                <span className="menu-item-icon" aria-hidden="true">¹₂₃</span>
+                                <Icon name="counter" section="menu" />
                                 Set column limit
                             </button>
                         </Popover>
 
                         <button className="btn-column-action" title="New Task" onClick={() => onAddTask('New Task', true)}>
-                            <span className="glyph glyph-plus" aria-hidden="true" />
+                            <Icon name="add" section="menu" />
                         </button>
                     </div>
                 )}

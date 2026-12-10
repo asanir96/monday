@@ -136,39 +136,58 @@
         }
     }
 
+    /* monday's view menus (its older ds-menu - monday-board-header-view-tab-menu-open.json, -add-view-menu-open.json):
+       220px (a tab's ⋯) / 280px (+), 8px under the ⋯ / right under the + and 8px in, a softer wider shadow,
+       sections split by a line, 16px grey icons. The items themselves are the shared .menu-item (Popover.css) */
     .popover {
-        min-width: 180px;
+        padding: 0;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 17px 6px;
+    }
+
+    /* The tab's menu lines up with the tab itself, not its ⋯: the wrapper steps aside so .view-tab anchors it.
+       34px down = 8px under the ⋯ (centred in the tab's 32px padding box) */
+    .view-tab .popover-wrapper {
+        position: static;
+    }
+
+    .view-tab-menu {
+        top: calc(100% + 2px);
+        inset-inline-start: 0;
+        width: 220px;
+        min-width: 0;
+    }
+
+    /* .btn-add-view sits 4px in, so 12px here lands the menu 8px past the + */
+    .add-view-menu {
+        top: 100%;
+        inset-inline-start: 12px;
+        width: 280px;
+        min-width: 0;
+    }
+
+    .menu-section {
         padding: var(--spacing-small);
+
+        & + .menu-section {
+            border-top: var(--border-width) solid var(--application-border-color);
+        }
     }
 
     .menu-title {
-        margin: 0;
-        padding: .4rem .6rem;
+        margin: 0 0 var(--spacing-small);
+        padding-inline-start: var(--spacing-small);
 
         color: var(--secondary-text-color);
         font-size: var(--font-size-subtext);
         font-weight: var(--font-weight-normal);
+        line-height: 21px;
     }
 
-    .menu-item {
-        display: block;
-        width: 100%;
-        padding: .4rem .6rem;
-        border: none;
-        border-radius: var(--border-radius-small);
-        background: none;
+    /* .popover here to outweigh the shared 18px rule */
+    .popover .menu-item .icon {
+        width: 16px;
+        height: 16px;
 
-        color: var(--primary-text-color);
-        text-align: start;
-
-        cursor: pointer;
-
-        &:hover {
-            background-color: var(--primary-background-hover-color);
-        }
-
-        &.danger {
-            color: var(--negative-color);
-        }
+        color: var(--icon-color);
     }
 }

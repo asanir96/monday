@@ -55,6 +55,9 @@
         font-size: 14px;
         line-height: 24px;
         white-space: nowrap;
+
+        /* monday's main part changes color at once - only its arrow fades (monday-toolbar-new-task-hover.json) */
+        transition: transform 0.07s;
     }
 
     .btn-new-task-menu {

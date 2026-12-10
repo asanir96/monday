@@ -5,6 +5,7 @@ import { updateGroup, removeGroup } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { InlineEdit } from './InlineEdit'
 import { Popover } from './Popover'
+import { Icon } from './Icon'
 import { TaskList } from './TaskList'
 
 import { GroupHeader } from './GroupHeader'
@@ -60,7 +61,7 @@ export function GroupPreview({ group, idx, tasksToShow = group.tasks }) {
                             </button>
                         }
                     >
-                        <button className="menu-item danger" onClick={onRemoveGroup}>Delete group</button>
+                        <button className="menu-item" onClick={onRemoveGroup}><Icon name="delete" section="menu" />Delete group</button>
                     </Popover>
                     {/* The header is the drag handle */}
                     {isGroupExpanded && <GroupHeader
