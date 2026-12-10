@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react'
 
+import { useBoardCrud } from '../customHooks/useBoardCrud'
+import { updateBoardOptimistic } from '../store/actions/board.actions'
+import { showErrorMsg } from '../services/event-bus.service'
+import { BoardActions } from './BoardActions'
+
 import { BoardInfo } from './BoardInfo'
 import { BoardMembers } from './BoardMembers'
 import { BoardToolbar } from './BoardToolbar'
@@ -11,6 +16,10 @@ import { Popover } from './Popover'
 export function BoardHeader({ board, activeView, onToggleViewSettings }) {
     // The title opens the board-info popup (name editing and the favorite star live there, as in monday)
     const [isInfoOpen, setIsInfoOpen] = useState(false)
+    // "Rename board" in the options menu opens that popup with the name already being edited
+    const [isRenaming, setIsRenaming] = useState(false)
+    const [isOptionsOpen, setIsOptionsOpen] = useState(false)
+    const { onRemoveBoard } = useBoardCrud()
     // The arrow at the toolbar's end folds the view tabs away, like monday's. Remembered per board in this browser
     const [isCollapsed, setIsCollapsed] = useState(() => loadIsCollapsed(board._id))
 
@@ -25,13 +34,42 @@ export function BoardHeader({ board, activeView, onToggleViewSettings }) {
         saveIsCollapsed(board._id, isNowCollapsed)
     }
 
+    function onStartRename() {
+        setIsOptionsOpen(false)
+        setIsRenaming(true)
+        setIsInfoOpen(true)
+    }
+
+    // Quietly, like the star in the title popup (BoardInfo): a "Board updated" message would cover these buttons
+    async function onStarToggle() {
+        setIsOptionsOpen(false)
+        try {
+            await updateBoardOptimistic({ ...board, isStarred: !board.isStarred })
+        } catch (err) {
+            showErrorMsg('Cannot update board')
+        }
+    }
+
+    async function onDeleteBoard(boardId) {
+        setIsOptionsOpen(false)
+        if (!confirm(`Delete board "${board.title}"?`)) return
+        try {
+            await onRemoveBoard(boardId)
+        } catch (err) {
+            // onRemoveBoard already showed the error
+        }
+    }
+
     return (
         <header className={`board-header full${isCollapsed ? ' collapsed' : ''}`}>
             <div className="info-row">
                 <div className="board-info">
                     <Popover
                         isOpen={isInfoOpen}
-                        onClose={() => setIsInfoOpen(false)}
+                        onClose={() => {
+                            setIsInfoOpen(false)
+                            setIsRenaming(false)
+                        }}
                         className="board-info-popover"
                         animation="expand"
                         trigger={
@@ -48,7 +86,7 @@ export function BoardHeader({ board, activeView, onToggleViewSettings }) {
                             </h1>
                         }
                     >
-                        <BoardInfo board={board} />
+                        <BoardInfo board={board} isRenaming={isRenaming} onRenameEnd={() => setIsRenaming(false)} />
                     </Popover>
                 </div>
 
@@ -68,9 +106,29 @@ export function BoardHeader({ board, activeView, onToggleViewSettings }) {
 
                     <BoardMembers board={board} />
 
-                    <button className="btn-board-icon btn-more" title="Options">
-                        <Icon name="more" section="boardHeader" />
-                    </button>
+                    <Popover
+                        isOpen={isOptionsOpen}
+                        onClose={() => setIsOptionsOpen(false)}
+                        className="board-options-menu"
+                        trigger={
+                            <button
+                                className={`btn-board-icon btn-more${isOptionsOpen ? ' is-open' : ''}`}
+                                title="Options"
+                                onClick={() => setIsOptionsOpen(isOpen => !isOpen)}
+                                aria-haspopup="menu"
+                                aria-expanded={isOptionsOpen}
+                            >
+                                <Icon name="more" section="boardHeader" />
+                            </button>
+                        }
+                    >
+                        <BoardActions
+                            board={board}
+                            title="Board options"
+                            onStartEdit={onStartRename}
+                            onStarToggle={onStarToggle}
+                            onRemoveBoard={onDeleteBoard} />
+                    </Popover>
                 </div>
             </div>
 

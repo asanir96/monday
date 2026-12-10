@@ -1,35 +1,28 @@
-import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
-import { Divider } from '@mui/material';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faStar } from '@fortawesome/free-regular-svg-icons'
+import { Icon } from './Icon'
 
-import { faCircleUser, faPen } from '@fortawesome/free-solid-svg-icons'
-import { useSelector } from 'react-redux';
+// The board's "…" menu, in the sidebar and in the board header, built like monday's board options menu
+// (monday-board-header-options-menu-open.json): sections split by a line, 16px grey icons, an optional title.
+export function BoardActions({ board, title, onRemoveBoard, onStartEdit, onStarToggle }) {
+    return (
+        <div className="board-actions-menu">
+            <div className="menu-section">
+                {title && <h4 className="menu-title">{title}</h4>}
+                <button className="menu-item" onClick={onStartEdit}>
+                    <Icon name="edit" section="menu" />
+                    Rename board
+                </button>
+                <button className="menu-item" onClick={onStarToggle}>
+                    <Icon name="favorite" section="menu" />
+                    {board.isStarred ? 'Remove from favorites' : 'Add to favorites'}
+                </button>
+            </div>
 
-export function BoardActions({ board, onRemoveBoard, onStartEdit,onStarToggle }) {
-
-    return <div className='board-actions-menu'>
-        <div className="actions-update">
-            <button className="board-action" onClick={onStartEdit} >
-                <FontAwesomeIcon icon={faPen} />
-                Rename
-            </button>
-            <button className="board-action" onClick={onStarToggle}>
-                <FontAwesomeIcon icon={faStar} />
-                {`${board.isStarred?'Remove from':'Add to'} favorites`}
-            </button>
+            <div className="menu-section">
+                <button className="menu-item" onClick={() => onRemoveBoard(board._id)}>
+                    <Icon name="delete" section="menu" />
+                    Delete board
+                </button>
+            </div>
         </div>
-
-        <Divider />
-        <div className="actions-remove">
-            <button className="board-action" onClick={() => onRemoveBoard(board._id)}>
-                <DeleteOutlinedIcon />
-                Delete
-            </button>
-            <button className="board-action">
-                <DeleteOutlinedIcon />
-                Archive
-            </button>
-        </div>
-    </div>
+    )
 }

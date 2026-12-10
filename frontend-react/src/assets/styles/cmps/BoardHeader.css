@@ -150,6 +150,11 @@
         height: 24px;
     }
 
+    /* While its options menu is open the "..." stays grey, like monday's (monday-board-header-options-menu-open.png) */
+    .btn-more.is-open {
+        background-color: var(--primary-background-hover-color);
+    }
+
     /* Row 2 is the view tabs - BoardViewTabs.css */
     /* Row 3 is the toolbar - its own component (BoardToolbar.css) */
 

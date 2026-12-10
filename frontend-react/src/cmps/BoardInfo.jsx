@@ -8,7 +8,8 @@ import { InlineEdit } from './InlineEdit'
 
 // The board-info popup that opens from the board title (monday-design-values-3.json -> boardInfoPopup):
 // editable name + favorite star, description, then the board's info rows.
-export function BoardInfo({ board }) {
+// isRenaming: opens with the name being edited (the header menu's "Rename board"); onRenameEnd runs when that ends
+export function BoardInfo({ board, isRenaming = false, onRenameEnd }) {
     const creator = board.createdBy
     // 'star' / 'unstar' while the star's click animation runs (BoardInfo.css), '' otherwise
     const [starAnimation, setStarAnimation] = useState('')
@@ -34,6 +35,8 @@ export function BoardInfo({ board }) {
                     value={board.title}
                     placeholder="Board name"
                     onSave={title => onUpdateBoardField('title', title)}
+                    isEditingOnMount={isRenaming}
+                    onEditEnd={onRenameEnd}
                 />
 
                 <button
