@@ -25,8 +25,8 @@
 
 /* monday's menu item (its Menu inside a popover - monday-row-menu-item-hover-delete.json, monday-kanban-column-menu-open.json):
    32px, 4px 8px, 14px/24px in the main text color, an 18px grey icon 8px before the text, the hover grey.
-   Every monday menu's text line is 24px (ds-menu-item in all the captures). The 1px see-through border
-   comes out of the padding, so the text and icon start exactly 4px and 8px in, like monday's.
+   Every monday menu's text line is 24px (ds-menu-item in all the captures), with no border, so the text and
+   icon start exactly 4px and 8px in (ours-add-view-menu-vs-monday.json).
    Buttons and links only - the column picker's items are its own (<li>, ColumnPicker.css) */
 .popover :is(button, a).menu-item {
     display: flex;
@@ -35,8 +35,8 @@
     width: 100%;
     min-height: 32px;
     margin: 0;
-    padding: 3px 7px;
-    border: var(--border-width) solid transparent;
+    padding: 4px 8px;
+    border: 0;
     border-radius: var(--border-radius-small);
     background: none;
 

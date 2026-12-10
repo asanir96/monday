@@ -140,14 +140,14 @@
     }
 
     /* monday's menu item: 32px, 4px 8px, 14px/24px in the main text color - Delete too (monday's isn't red).
-       The 1px see-through border comes out of the padding (Popover.css) */
+       No border, like monday's (Popover.css) */
     .menu-item {
         display: block;
         width: 100%;
         min-height: 32px;
         margin: 0;
-        padding: 3px 7px;
-        border: var(--border-width) solid transparent;
+        padding: 4px 8px;
+        border: 0;
         border-radius: var(--border-radius-small);
         background: none;
 
