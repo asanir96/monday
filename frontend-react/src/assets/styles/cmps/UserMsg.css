@@ -1,21 +1,36 @@
 .user-msg {
     position: fixed;
-    top: 70px;
-    right: 0;
-
     display: flex;
     align-items: center;
-
+    justify-content: center;
+    top: 0.5rem;
     padding: .2em;
+    padding: var(--spacing-small);
     padding-inline-end: 1.5em;
     background-color: var(--gray3);
-
+    border-radius: var(--border-radius-small);
     color: white;
     font-size: .9em;
 
-    opacity: 0;
-    translate: 150%;
-    transition: 600ms;
+
+    opacity: 1;
+    /* translate: 150%; */
+    /* transition: 600ms; */
+    /* min-width: 200px; */
+    min-width: 200px;
+
+    .msg-txt {
+        /* width: min-content; */
+            text-wrap: nowrap;
+
+        text-overflow: nowrap;
+        height: 2rem;
+        line-height: 2rem;
+    }
+
+    .icon {
+        margin-inline: 0.5rem;
+    }
 
     &.visible {
         opacity: 1;
@@ -23,6 +38,7 @@
     }
 
     &.success {
+        color: white;
         background-color: var(--success);
     }
 
@@ -48,4 +64,8 @@
         }
     }
 
+}
+
+.MuiSnackbar-root{
+    width: fit-content;
 }
