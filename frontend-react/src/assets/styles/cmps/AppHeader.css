@@ -75,9 +75,9 @@
         border-radius: 100px;
         background-color: var(--primary-background-hover-color);
 
-        /* Room on both ends, so the icon and the text stay clear of the rounded ends */
-        padding-inline: 14px;
-        gap: var(--spacing-small);
+        /* monday's: the icon 8px in, the text 4px after it (monday-app-header-rest.json) */
+        padding-inline: var(--spacing-small) 14px;
+        gap: var(--spacing-xs);
 
         cursor: pointer;
 
@@ -116,8 +116,9 @@
             font-size: 14px;
             line-height: 20px;
 
+            /* monday's "Search for anything..." is in the main text color */
             &::placeholder {
-                color: var(--secondary-text-color);
+                color: var(--primary-text-color);
             }
 
             &::-webkit-search-decoration {

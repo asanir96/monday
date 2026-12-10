@@ -14,7 +14,7 @@
 }
 
 .boards-sidebar.expanded {
-    width: 281px;
+    width: 279px;
 }
 
 .boards-sidebar.collapsed {
@@ -68,6 +68,7 @@
             grid-row: 1;
             color: var(--secondary-text-color);
             font-size: 0.875rem;
+            line-height: 20px;
         }
 
         .workspace-dropdown {
@@ -81,7 +82,7 @@
             display: flex;
             align-items: center;
             border-radius: var(--border-radius-small);
-            border: 1px solid #c3c6d4;
+            border: 1px solid var(--ui-border-color);
 
             .workspace-title {
                 padding-inline-start: 9px;
@@ -133,14 +134,25 @@
 
 
 
+    /* monday's board icon: a 16px icon in a 20px box */
     .board-icon {
-        font-size: 1rem;
-        width: 14px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+
+        & svg {
+            width: 16px;
+            height: 16px;
+        }
     }
 }
 
 .board-list-header {
+    color: var(--primary-text-color);
     font-size: var(--font-text3-medium);
+    line-height: 16px;
     border-radius: var(--border-radius-small);
     font-weight: 600;
     margin-inline: 1rem;
@@ -152,15 +164,13 @@
 }
 
 .board-list-header span {
-    padding-inline-start: 7px;
+    padding-inline-start: var(--spacing-small);
     display: flex;
     align-items: center;
 }
 
-.board-list-header:hover,
-.board-list-header:hover .add-board-btn {
-    background-color: rgb(242, 239, 239);
-
+.board-list-header:hover {
+    background-color: var(--primary-background-hover-color);
 }
 
 .add-board-btn {
@@ -182,5 +192,5 @@
 }
 
 .board-list-header:hover .add-board-btn:hover {
-    background-color: rgb(229, 226, 226)
+    background-color: var(--primary-background-hover-color);
 }

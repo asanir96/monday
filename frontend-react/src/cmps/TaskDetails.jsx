@@ -51,10 +51,6 @@ export function TaskDetails() {
                 <button className="btn-close" title="Close" aria-label="Close" onClick={onClose}>✕</button>
 
                 <InlineEdit className="task-details-title" value={task.title} placeholder="Item name" onSave={onRenameTask} />
-
-                <span className="task-details-group" style={{ '--group-color': group.style?.color || '#c4c4c4' }}>
-                    {group.title}
-                </span>
             </header>
 
             <TaskTabs task={task} />

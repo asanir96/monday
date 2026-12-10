@@ -1,7 +1,6 @@
 import { useRef } from "react"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPlus, faX } from '@fortawesome/free-solid-svg-icons'
-import { faFile } from '@fortawesome/free-regular-svg-icons'
 import { Tooltip } from "@mui/material"
 
 import { EmptyCellTrigger } from "./EmptyCellTrigger"
@@ -68,11 +67,7 @@ export function TaskFile({ value = [], onChange, onOpenFiles }) {
                 </button>}
             </div>
             :
-            <EmptyCellTrigger
-                onStartEdit={onStartEdit}>
-                <FontAwesomeIcon icon={faFile} />
-                <FontAwesomeIcon icon={faPlus} />
-            </EmptyCellTrigger>}
+            <EmptyCellTrigger type="file" onStartEdit={onStartEdit} />}
     </div >
 
 }
