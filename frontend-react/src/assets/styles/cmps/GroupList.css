@@ -119,12 +119,18 @@
         min-width: 236px;
     }
 
-    /* It opens to the right of its ⋯, 4px past it and 4px under its top (the ⋯ ends 4px before the wrapper's edge) */
+    /* monday's opens level with its ⋯ box, 1px inside its right edge (the box ends 4px before the wrapper's edge).
+       The card has no padding of its own: its sections carry the 8px, like monday's ds-menu */
     .popover.group-menu {
-        top: 4px;
-        inset-inline-start: 100%;
+        top: 0;
+        inset-inline-start: calc(100% - 5px);
         min-width: 264px;
+        padding: 0;
         box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 17px 6px;
+
+        .menu-section {
+            padding: var(--spacing-small);
+        }
 
         /* monday's older menu here: 16px icons (the row menu's are 18px) */
         .menu-item .icon {
@@ -227,14 +233,30 @@
     }
 
     /* The ⋯ button only shows when hovering the header (or while its menu is open) */
+    /* monday's: a white 24px box with the ⋯ in the main text color (monday-table-group-hover-group-title.json,
+       .group-menu--three-dots-style), 4px from the gutter's edge */
     .btn-group-menu {
+        width: 24px;
+        height: 24px;
         margin-inline-start: auto;
         margin-inline-end: 4px;
+        padding-bottom: 2px;
+        background-color: var(--primary-background-color);
+
+        color: var(--primary-text-color);
+        font-size: 14px;
+
         opacity: 0;
     }
 
     .popover-wrapper:has(.popover) .btn-group-menu {
         opacity: 1;
+    }
+
+    /* monday-table-group-menu-box-hover.json: the box turns the layout border grey, the dots stay dark.
+       As heavy as the shared btn-icon hover (its :not counts two classes), and later, so it wins */
+    .popover-wrapper .btn-icon.btn-group-menu:hover {
+        background-color: var(--layout-border-color);
     }
 
     >.popover-wrapper {
@@ -579,9 +601,32 @@
     z-index: 2;
 }
 
-/* A dragged group covers what's under it with the board's own background */
+/* A dragged group covers what's under it with the board's own background. Like monday's (monday-table-group-drag-findings.json):
+   faded to 0.8 and tilted 1deg (GroupPreview's getDragStyle), no shadow */
 .group-preview.is-dragging {
     background-color: var(--primary-background-color);
+    opacity: 0.8;
+}
+
+/* Where the dragged group would land (GroupList's dropSlot): monday's dashed slot, white with a 4px corner, in the
+   gap the other groups open - it starts in the dragged group's own place. The library's placeholder sits at the
+   list's end, hidden, so it can't be it. Lined up with the cards, after the 44px gutter */
+.group-list-groups.group-dragging {
+    position: relative;
+
+    .group-drop-slot {
+        position: absolute;
+        inset-inline: 44px 0;
+        border: var(--border-width) dashed var(--ui-border-color);
+        border-radius: var(--border-radius-small);
+        background-color: var(--primary-background-color);
+        transition: top 0.2s ease;
+    }
+}
+
+/* monday's collapsed group card is 60px (its 74px slot less the 14px gap) */
+.group-list-groups>.group-preview .task-list.collapsed {
+    height: 60px;
 }
 
 .task-list .task-preview {
