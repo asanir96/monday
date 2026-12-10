@@ -161,13 +161,7 @@
         text-align: start;
     }
 
-    /* An empty value's "+" icons (text, number, files), centered, shown on hover */
-    .empty-cell-trigger {
-        gap: 4px;
-        color: var(--icon-color);
-        font-size: 14px;
-    }
-
+    /* An empty value's "+" and type icons (text, number, files), shown on hover */
     & dd:hover .empty-cell-trigger {
         opacity: 1;
     }

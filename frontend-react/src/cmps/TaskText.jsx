@@ -1,6 +1,4 @@
 import { useState, useRef } from "react"
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faT, faPlus } from '@fortawesome/free-solid-svg-icons'
 import { EmptyCellTrigger } from "./EmptyCellTrigger"
 
 export function TaskText({ value, onChange }) {
@@ -25,11 +23,7 @@ export function TaskText({ value, onChange }) {
     }
 
     if (!txtToEdit && !isEditing) return (
-        <EmptyCellTrigger
-            onStartEdit={onStartEdit}>
-            <FontAwesomeIcon icon={faT} />
-            <FontAwesomeIcon icon={faPlus} />
-        </EmptyCellTrigger>)
+        <EmptyCellTrigger type="text" onStartEdit={onStartEdit} />)
 
     return <input
         autoFocus={isEditing}

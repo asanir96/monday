@@ -1,8 +1,5 @@
 import { useState, useRef } from "react"
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faT, faPlus } from '@fortawesome/free-solid-svg-icons'
 import { EmptyCellTrigger } from "./EmptyCellTrigger"
-import NumbersIcon from '@mui/icons-material/Numbers';
 
 export function NumberPicker({ value, onChange }) {
     const [numToEdit, setNumToEdit] = useState(value || '')
@@ -26,11 +23,7 @@ export function NumberPicker({ value, onChange }) {
     }
 
     if (!numToEdit && !isEditing) return (
-        <EmptyCellTrigger
-            onStartEdit={onStartEdit}>
-            <NumbersIcon />
-            <FontAwesomeIcon icon={faPlus} />
-        </EmptyCellTrigger>)
+        <EmptyCellTrigger type="numbers" onStartEdit={onStartEdit} />)
 
     return <input
         autoFocus={isEditing}
