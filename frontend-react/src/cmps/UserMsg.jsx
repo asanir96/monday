@@ -3,10 +3,17 @@ import { eventBus } from '../services/event-bus.service'
 import { useState, useEffect, useRef } from 'react'
 // Backend (socket) part - re-enable together with the backend
 // import { socketService, SOCKET_EVENT_REVIEW_ABOUT_YOU } from '../services/socket.service'
-
+import Snackbar from '@mui/material/Snackbar';
+import Slide from '@mui/material/Slide';
+import { Icon } from './Icon';
+import Alert from '@mui/material/Alert';
+	function SlideTransition(props) {
+		return <Slide {...props} direction="down" />;
+	}
 export function UserMsg() {
 	const [msg, setMsg] = useState(null)
 	const timeoutIdRef = useRef()
+
 
 	useEffect(() => {
 		const unsubscribe = eventBus.on('show-msg', msg => {
@@ -36,14 +43,29 @@ export function UserMsg() {
 		closeMsg()
 	}
 
-    function msgClass() {
-        return msg ? 'visible' : ''
-    }
+	function msgClass() {
+		return msg ? 'visible' : ''
+	}
+
 	return (
-		<section className={`user-msg ${msg?.type} ${msgClass()}`}>
-			<button onClick={closeMsg}>x</button>
-			{msg?.txt}
-			{msg?.btn && <button className="btn-msg-action" onClick={onMsgBtnClick}>{msg.btn.txt}</button>}
-		</section>
+		<Snackbar
+			anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+			open={!!msg}
+			slots={{ transition: SlideTransition }}
+			onClose={closeMsg}
+			message={msg?.txt}
+		>
+			<div className={`user-msg ${msg?.type} ${msgClass()}`}>
+				<Icon name={msg?.type} section="userMsg"/>
+				<div className='msg-txt'>{msg?.txt}</div>
+			</div>
+
+		</Snackbar>
+
+		// <section className={`user-msg ${msg?.type} ${msgClass()}`}>
+		// 	<button onClick={closeMsg}>x</button>
+		// 	{msg?.txt}
+		// 	{msg?.btn && <button className="btn-msg-action" onClick={onMsgBtnClick}>{msg.btn.txt}</button>}
+		// </section>
 	)
 }
