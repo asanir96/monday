@@ -2,7 +2,8 @@ import { getInitials } from '../services/util.service'
 
 const MAX_AVATARS = 2
 
-// The people cell (a 'members' column - monday's Owner): the task's people as avatars, "?" when there are none.
+// The people cell (a 'members' column - monday's Owner): the task's people as avatars, monday's empty-person icon
+// (public/img/person-column.svg, from monday's CDN) when there are none.
 // value: the task's member ids, members: the board's people. Display-only for now (the picker comes later)
 // <TaskMembers value={task.values[columnId]} members={board.members} />
 export function TaskMembers({ value = [], members = [] }) {
@@ -10,7 +11,7 @@ export function TaskMembers({ value = [], members = [] }) {
 
     return (
         <>
-            {!owners.length && <span className="avatar avatar-placeholder" title="No owner">?</span>}
+            {!owners.length && <img className="avatar avatar-empty" src="/img/person-column.svg" alt="" title="No owner" />}
             {owners.slice(0, MAX_AVATARS).map(member => (
                 member.imgUrl
                     ? <img key={member._id} className="avatar" src={member.imgUrl} alt={member.fullname} title={member.fullname} />
