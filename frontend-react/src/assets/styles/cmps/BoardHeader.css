@@ -5,6 +5,12 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 32px 42px 64px;
 
+    /* Collapsed (the arrow at the toolbar's end): the view tabs' row is gone - the title row stays as it is,
+       the toolbar moves up under it (monday's: 156px -> 114px, at once, no animation) */
+    &.collapsed {
+        grid-template-rows: 32px 64px;
+    }
+
     /* ---- Row 1: board info (title, star) + actions ---- */
     .info-row {
         display: flex;
@@ -171,6 +177,10 @@
 @media (max-width: 639px) {
     .board-header {
         grid-template-rows: auto 42px auto;
+
+        &.collapsed {
+            grid-template-rows: auto auto;
+        }
 
         /* Title on its own line, actions on the next one (right-aligned, so popovers stay on screen) */
         .info-row {

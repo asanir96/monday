@@ -165,21 +165,9 @@
         min-width: 0;
     }
 
-    .menu-section {
-        padding: var(--spacing-small);
-
-        & + .menu-section {
-            border-top: var(--border-width) solid var(--application-border-color);
-        }
-    }
-
-    .menu-title {
-        margin: 0 0 var(--spacing-small);
-        padding-inline-start: var(--spacing-small);
-
-        color: var(--secondary-text-color);
-        font-size: var(--font-size-subtext);
-        font-weight: var(--font-weight-normal);
+    /* The sections and titles are the shared ones (Popover.css); this title sits at the top, 21px tall */
+    .popover .menu-title {
+        margin-top: 0;
         line-height: 21px;
     }
 

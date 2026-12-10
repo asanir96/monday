@@ -268,8 +268,101 @@
 
         transition: transform 0.07s;
 
+        &:hover {
+            background-color: var(--primary-background-hover-color);
+        }
+
         &:active {
             transform: scale(0.95);
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+
+            & svg {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        /* Collapsed, it points down (monday swaps in a down chevron - the same picture turned over) */
+        &.is-collapsed .icon {
+            rotate: 180deg;
+        }
+    }
+
+    /* ---- Header collapsed (monday-board-header-collapsed-findings.json): the open view's name, then a line ---- */
+    .btn-view-switcher {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        /* monday's is this wide, the arrow at its end, whatever the view's name */
+        width: 166px;
+        height: 32px;
+        margin-inline-end: var(--spacing-medium);
+        padding: var(--spacing-small) var(--spacing-xs) var(--spacing-small) var(--spacing-small);
+        border: var(--border-width) solid var(--layout-border-color);
+        border-radius: var(--border-radius-small);
+
+        font-size: 14px;
+        font-weight: var(--font-weight-normal);
+        line-height: 20px;
+        white-space: nowrap;
+
+        &:hover,
+        &.is-open {
+            background-color: var(--primary-background-hover-color);
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+            color: var(--icon-color);
+
+            & svg {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .view-name {
+            flex: 1;
+            overflow: hidden;
+            text-align: start;
+            text-overflow: ellipsis;
+        }
+
+        .switcher-arrow {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    .toolbar-divider {
+        flex: none;
+        width: 1px;
+        height: 32px;
+        /* monday's: 4px before, 4px + 16px after, to the next item */
+        margin: 0 20px 0 var(--spacing-xs);
+        background-color: var(--layout-border-color);
+    }
+
+    /* The views list: monday's menu card (the items are the shared .menu-item, Popover.css) */
+    .popover.view-switcher-menu {
+        top: calc(100% + 4px);
+        min-width: 220px;
+        padding: 0;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 17px 6px;
+
+        .menu-item .icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* The open view */
+        .menu-item.is-selected {
+            background-color: var(--primary-selected-color);
         }
     }
 }

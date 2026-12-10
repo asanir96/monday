@@ -66,6 +66,26 @@
     }
 }
 
+/* monday's menus come in sections: 8px around their items, a light line between two (ds-menu-section),
+   and an optional grey title on top (monday-board-header-options-menu-open.json: "Board options") */
+.popover .menu-section {
+    padding: var(--spacing-small);
+
+    & + .menu-section {
+        border-top: var(--border-width) solid var(--application-border-color);
+    }
+}
+
+.popover .menu-title {
+    margin: var(--spacing-small) 0;
+    padding-inline-start: var(--spacing-small);
+
+    color: var(--secondary-text-color);
+    font-size: var(--font-size-subtext);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+}
+
 /* ---- How a popover appears (monday-design-values-5.json -> summary, keyframes) ----
    Monday picks one per popup and none of them animates on close. They grow from the middle of the
    edge that touches the trigger. scale / translate (not transform) so they add to any transform a

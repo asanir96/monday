@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { BoardInfo } from './BoardInfo'
 import { BoardMembers } from './BoardMembers'
@@ -11,9 +11,22 @@ import { Popover } from './Popover'
 export function BoardHeader({ board, activeView, onToggleViewSettings }) {
     // The title opens the board-info popup (name editing and the favorite star live there, as in monday)
     const [isInfoOpen, setIsInfoOpen] = useState(false)
+    // The arrow at the toolbar's end folds the view tabs away, like monday's. Remembered per board in this browser
+    const [isCollapsed, setIsCollapsed] = useState(() => loadIsCollapsed(board._id))
+
+    // Another board opened in the same header: show it the way it was left
+    useEffect(() => {
+        setIsCollapsed(loadIsCollapsed(board._id))
+    }, [board._id])
+
+    function onToggleCollapsed() {
+        const isNowCollapsed = !isCollapsed
+        setIsCollapsed(isNowCollapsed)
+        saveIsCollapsed(board._id, isNowCollapsed)
+    }
 
     return (
-        <header className="board-header full">
+        <header className={`board-header full${isCollapsed ? ' collapsed' : ''}`}>
             <div className="info-row">
                 <div className="board-info">
                     <Popover
@@ -61,9 +74,27 @@ export function BoardHeader({ board, activeView, onToggleViewSettings }) {
                 </div>
             </div>
 
-            <BoardViewTabs board={board} activeView={activeView} />
+            {/* Collapsed, the tabs make way: the toolbar row shows the open view's name instead (BoardViewSwitcher) */}
+            {!isCollapsed && <BoardViewTabs board={board} activeView={activeView} />}
 
-            <BoardToolbar board={board} activeView={activeView} onToggleViewSettings={onToggleViewSettings} />
+            <BoardToolbar
+                board={board}
+                activeView={activeView}
+                onToggleViewSettings={onToggleViewSettings}
+                isHeaderCollapsed={isCollapsed}
+                onToggleHeaderCollapsed={onToggleCollapsed} />
         </header>
     )
+}
+
+// localStorage, so it survives a reload (monday keeps it the same way, per board)
+const COLLAPSED_KEY_PREFIX = 'boardHeaderCollapsed_'
+
+function loadIsCollapsed(boardId) {
+    return localStorage.getItem(COLLAPSED_KEY_PREFIX + boardId) === 'true'
+}
+
+function saveIsCollapsed(boardId, isCollapsed) {
+    if (isCollapsed) localStorage.setItem(COLLAPSED_KEY_PREFIX + boardId, 'true')
+    else localStorage.removeItem(COLLAPSED_KEY_PREFIX + boardId)
 }
