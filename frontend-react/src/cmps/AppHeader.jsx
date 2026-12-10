@@ -103,7 +103,10 @@ export function AppHeader({ onToggleSidebar }) {
                         <button className="btn-header-icon optional"
                             title={user ? `${user.username}'s profile` : 'Guest'}
                             onClick={onOpenUserMenu}>
-                            <MondayImg name="userAvatar" section="appHeader" className="user-avatar-icon" />
+                            {user && user.imgUrl ?
+                                <img className='user-avatar-icon' src={user.imgUrl} alt="" /> :
+                                <MondayImg name="userAvatar" section="appHeader" className="user-avatar-icon" />
+                            }
                         </button>
                     }>
 

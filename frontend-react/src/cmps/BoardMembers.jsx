@@ -68,9 +68,9 @@ export function BoardMembers({ board }) {
     // }
 
     async function onInvite(user) {
+        console.log('onInvite-> user',user)
 
         const { username, fullname, _id: userId } = user
-
         if (userId && members.find(member => member._id === userId)) {
             showErrorMsg(`${fullname} is already a member`)
             return

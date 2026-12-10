@@ -8,9 +8,13 @@
     padding: 0 var(--spacing-large) 0 var(--spacing-xs);
 
     /* The header has no background of its own: it sits on the app surface (--allgrey-background-color) */
+    .btn-header-icon:has(>.user-avatar-icon){
+        border-radius: 50%;
+    }
     .user-avatar-icon {
         height: 32px;
-        width: 32px
+        width: 32px;
+        border-radius:50%;
     }
 
     .header-start {

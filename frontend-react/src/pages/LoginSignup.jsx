@@ -1,18 +1,17 @@
 import { Outlet, useNavigate } from 'react-router'
 import { NavLink, useMatch } from 'react-router-dom'
 import CircularProgress from '@mui/material/CircularProgress';
-import { GoogleLogin, useGoogleLogin } from '@react-oauth/google';
+import { GoogleLogin } from '@react-oauth/google';
 import { useState, useEffect, useRef } from 'react'
 import { TextField } from '@mui/material'
 import { userService } from '../services/user'
-import { login, signup } from '../store/actions/user.actions'
-import { ImgUploader } from '../cmps/ImgUploader'
+import { login, signup, loginWithGoogle } from '../store/actions/user.actions'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { MondayImg } from '../cmps/MondayImg'
 import { Formik, useFormik } from 'formik';
 import { clearBoards } from '../store/actions/board.actions';
 import { Icon } from '../cmps/Icon';
-import { jwtDecode } from 'jwt-decode'
+
 export function LoginSignup({ clientId }) {
     const [isLoading, setIsLoading] = useState(true)
     const isSignup = !!useMatch('/auth/signup')
@@ -44,15 +43,7 @@ export function LoginSignup({ clientId }) {
 
 export function Login({ clientId }) {
     const [users, setUsers] = useState([])
-    const [credentials, setCredentials] = useState({ username: '', password: '', fullname: '' })
     const navigate = useNavigate()
-
-    const googleLogin = useGoogleLogin({
-        onSuccess: response => {
-            console.log(response)
-        },
-        onError: () => console.log('Login Failed'),
-    })
 
     useEffect(() => {
         clearBoards()
@@ -75,28 +66,6 @@ export function Login({ clientId }) {
         }
 
     }
-
-    function handleChange(ev) {
-        const field = ev.target.name
-        const value = ev.target.value
-        setCredentials({ ...credentials, [field]: value })
-    }
-
-
-    function handleGoogleLogin() {
-
-        const params = new URLSearchParams({
-            client_id: clientId,
-            redirect_uri: 'http://localhost:3000/api/auth/google/callback',
-            response_type: 'code',
-            scope: 'openid email profile',
-        })
-
-        window.location.href =
-            `https://accounts.google.com/o/oauth2/v2/auth?${params}`
-    }
-
-
 
     return (
 
@@ -143,6 +112,7 @@ export function Login({ clientId }) {
                     handleBlur,
                     handleSubmit,
                     isSubmitting,
+                    setSubmitting
                 }) => (
                     <form className='login-form' onSubmit={handleSubmit}>
                         <label htmlFor="username">Enter your username</label>
@@ -177,10 +147,32 @@ export function Login({ clientId }) {
                             <Icon name="arrow" section='signup' className='cta-btn-icon' />
                         </button>
 
-                        {/* <button className={`login-form-cta-btn${isSubmitting ? ' submitting' : ''}`} type="button" disabled={isSubmitting} onClick={()=>googleLogin()}>
-                            {isSubmitting && <CircularProgress size="30px" aria-label="Loading…" color="white" />}
-                            Login with google
-                        </button> */}
+                        <GoogleLogin
+                            onSuccess={async response => {
+                                setSubmitting(true)
+                                try {
+                                    await loginWithGoogle(response.credential)
+                                    navigate('/board')
+                                } catch (err) {
+                                    showErrorMsg('Login failed')
+                                    console.log('Login Failed', err)
+                                }
+                                finally{
+                                    setSubmitting(false)
+                                }
+                            }}
+                            onError={(err) => {
+                                showErrorMsg('Login failed')
+                                console.log('Login Failed', err)
+                                setSubmitting(false)
+                            }}
+                            shape="rectangular"
+                            locale="en"
+                            text="continue_with"
+                            theme="outline"
+                            size="large"
+                            width="360"
+                        />
                     </form>
                 )}
             </Formik>
@@ -189,21 +181,7 @@ export function Login({ clientId }) {
                 Don't have an account yet?
                 <NavLink to="/auth/signup"> Signup</NavLink>
             </nav>
-            <GoogleLogin
-                onSuccess={response => {
-                    navigate('/board')
-                    console.log(jwtDecode(response.credential))
-                }}
-                onError={() => {
-                    console.log('Login Failed')
-                }}
-                shape="rectangular"
-                locale="en"
-                text="continue_with"
-                theme="outline"
-                size="large"
-                width="360"
-            />
+
             <Outlet />
         </div>
 

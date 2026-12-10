@@ -47,7 +47,8 @@
     }
 }
 
-.icon.signup-img {
+.icon.signup-img,
+.icon.login-img {
     @media (max-width:900px) {
         display: none;
     }

@@ -5,7 +5,7 @@ import { store } from '../store'
 import { showErrorMsg } from '../../services/event-bus.service'
 import { LOADING_DONE, LOADING_START } from '../reducers/system.reducer'
 import { REMOVE_USER, SET_USER, SET_USERS, SET_WATCHED_USER } from '../reducers/user.reducer'
-import { SET_BOARDS, SET_BOARDS_FILTER_BY,SET_INDEX_BOARDS } from '../reducers/board.reducer'
+import { SET_BOARDS, SET_BOARDS_FILTER_BY, SET_INDEX_BOARDS } from '../reducers/board.reducer'
 
 export async function loadUsers(filterBy = { name: '' }) {
     try {
@@ -31,6 +31,20 @@ export async function removeUser(userId) {
 export async function login(credentials) {
     try {
         const user = await userService.login(credentials)
+        store.dispatch({
+            type: SET_USER,
+            user
+        })
+        // socketService.login(user._id)
+        return user
+    } catch (err) {
+        console.log('Cannot login', err)
+        throw err
+    }
+}
+export async function loginWithGoogle(credentials) {
+    try {
+        const user = await userService.googleLogin(credentials)
         store.dispatch({
             type: SET_USER,
             user
