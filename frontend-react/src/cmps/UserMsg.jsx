@@ -7,9 +7,9 @@ import Snackbar from '@mui/material/Snackbar';
 import Slide from '@mui/material/Slide';
 import { Icon } from './Icon';
 import Alert from '@mui/material/Alert';
-	function SlideTransition(props) {
-		return <Slide {...props} direction="down" />;
-	}
+function SlideTransition(props) {
+	return <Slide {...props} direction="down" />;
+}
 export function UserMsg() {
 	const [msg, setMsg] = useState(null)
 	const timeoutIdRef = useRef()
@@ -56,16 +56,15 @@ export function UserMsg() {
 			message={msg?.txt}
 		>
 			<div className={`user-msg ${msg?.type} ${msgClass()}`}>
-				<Icon name={msg?.type} section="userMsg"/>
+				<Icon name={msg?.type} section="userMsg" />
+
 				<div className='msg-txt'>{msg?.txt}</div>
+
+				<button className="icon-btn" onClick={closeMsg}>
+					<Icon name="closeMsgBtn" section="userMsg" />
+				</button>
 			</div>
 
 		</Snackbar>
-
-		// <section className={`user-msg ${msg?.type} ${msgClass()}`}>
-		// 	<button onClick={closeMsg}>x</button>
-		// 	{msg?.txt}
-		// 	{msg?.btn && <button className="btn-msg-action" onClick={onMsgBtnClick}>{msg.btn.txt}</button>}
-		// </section>
 	)
 }
