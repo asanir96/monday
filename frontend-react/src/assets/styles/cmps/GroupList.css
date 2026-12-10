@@ -3,7 +3,7 @@
 }
 
 .group-list {
-    color: #323338;
+    color: var(--primary-text-color);
 
     /* The board's scroller: scrolls both ways (the vertical bar always shown, like monday). It fills the panel
        under the board header (BoardDetails.css), so its sideways scrollbar is always at the bottom of the screen */
@@ -43,7 +43,7 @@
 
     .no-groups-msg {
         margin: 0;
-        color: #676879;
+        color: var(--secondary-text-color);
     }
 
     .btn-add-group {
@@ -52,12 +52,12 @@
         align-self: flex-start;
         margin: 0;
         padding: .4rem .8rem;
-        border: 1px solid #c3c6d4;
-        border-radius: 4px;
+        border: 1px solid var(--ui-border-color);
+        border-radius: var(--border-radius-small);
         background: none;
 
         &:not(.coming-soon):hover {
-            background-color: #f0f1f5;
+            background-color: var(--primary-background-hover-color);
         }
     }
 
@@ -71,11 +71,11 @@
         padding: 0;
         border-radius: 4px;
         background: none;
-        color: #676879;
+        color: var(--icon-color);
 
         &:hover:not(.group-header .btn-icon) {
             opacity: 1;
-            background-color: #dcdfec;
+            background-color: var(--primary-background-hover-color);
         }
     }
 
@@ -92,21 +92,35 @@
         top: 28px
     }
 
+    /* monday's menu widths: the row menu 236px, the group menu 264px with its softer, wider shadow
+       (monday-row-menu-open.json, monday-group-menu-open.json) */
+    .popover.task-menu {
+        min-width: 236px;
+    }
+
+    .popover.group-menu {
+        min-width: 264px;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 17px 6px;
+    }
+
+    /* monday's menu item: 32px, 4px 8px, 14px/20px in the main text color - Delete too (monday's isn't red) */
     .menu-item {
         display: block;
         width: 100%;
+        min-height: 32px;
         margin: 0;
-        padding: .4rem .6rem;
-        border-radius: 4px;
+        padding: 4px 8px;
+        border: var(--border-width) solid transparent;
+        border-radius: var(--border-radius-small);
         background: none;
+
+        color: var(--primary-text-color);
+        font-size: 14px;
+        line-height: 20px;
         text-align: start;
 
         &:not(.coming-soon):hover {
-            background-color: #f0f1f5;
-        }
-
-        &.danger {
-            color: #d83a52;
+            background-color: var(--primary-background-hover-color);
         }
     }
 }
@@ -125,18 +139,18 @@
     text-overflow: ellipsis;
 
     &:not(.editing):hover {
-        border-color: #c3c6d4;
+        border-color: var(--ui-border-color);
     }
 
     &.editing {
-        border-color: #0073ea;
+        border-color: var(--primary-color);
         outline: none;
         font: inherit;
         color: inherit;
     }
 
     .placeholder {
-        color: #9699a6;
+        color: var(--placeholder-color);
     }
 }
 
@@ -166,12 +180,12 @@
 
 
 
+    /* monday's group title row: 40px, the table starts right under it (monday-table-group-rest.json) */
     .group-header {
         display: flex;
         align-items: center;
-        gap: .25rem;
+        height: 40px;
         padding: 1px;
-        margin-bottom: 6px;
         left: 38px;
         color: var(--group-color);
 
@@ -203,22 +217,48 @@
         z-index: 100;
     }
 
+    /* monday's collapse chevron: 22px, in the group's color, turns 90deg when the group is open */
+    .btn-collapse-group {
+        width: 22px;
+        height: 30px;
+        margin-inline: -4px 2px;
+        color: inherit;
+
+        .icon {
+            width: 22px;
+            height: 22px;
+            transition: transform .2s;
+        }
+
+        &.open .icon {
+            transform: rotate(90deg);
+        }
+    }
+
+    /* monday's group name: Poppins 18px/500 */
     .group-title {
-        margin-block-start: 1px;
-        font-size: 1.1rem;
-        font-weight: 600;
+        padding: 0 4px;
+        border-width: var(--border-width);
+
+        font-family: var(--title-font-family);
+        font-size: var(--font-size-h4);
+        font-weight: var(--font-weight-bold);
+        line-height: 24px;
+        letter-spacing: -0.1px;
     }
 
     .task-count {
-        margin-inline-start: .5rem;
-        color: #676879;
-        font-size: .85rem;
+        margin-inline-start: var(--spacing-xs);
+
+        color: var(--secondary-text-color);
+        font-size: var(--font-size-subtext);
+        line-height: 22px;
     }
 }
 
 .task-list {
     /* The grey of a hovered row (and of a row whose name is being edited) */
-    --task-row-hover-color: #e9ebf1;
+    --task-row-hover-color: var(--value-box-color);
 
     /* Every column has a fixed width except the last (.cell-filler), which takes the rest of the board's width.
        A fixed table never gets narrower than its columns - so on a narrow screen it overflows and scrolls instead of squeezing.
@@ -234,9 +274,10 @@
     .cell {
         height: 36px;
         padding: 0 .5rem;
-        border-bottom: 1px solid var(--ui-border-color);
-        border-inline-end: 1px solid var(--ui-border-color);
+        border-bottom: var(--border-width) solid var(--layout-border-color);
+        border-inline-end: var(--border-width) solid var(--layout-border-color);
         text-align: center;
+        font-size: var(--font-size-subtext);
         font-weight: 400;
     }
 
@@ -329,7 +370,9 @@
         inset-inline-end: 0;
     }
 
+    /* monday's "+": no fill at rest, the icon-button grey on hover */
     .btn-add-column {
+        background-color: transparent;
         font-size: 1.25rem;
         font-weight: 300;
         line-height: 1;
@@ -371,10 +414,12 @@
         z-index: 6
     }
 
+    /* monday's column titles: 14px/20px in the main text color, a white row between 0.8px #d0d4e4 lines */
     & thead .cell:not(.cell-actions) {
-        border-top: 1px solid var(--ui-border-color);
-        color: #676879;
-        font-size: .85rem;
+        border-top: var(--border-width) solid var(--layout-border-color);
+        background-color: var(--primary-background-color);
+        color: var(--primary-text-color);
+        line-height: 20px;
     }
 
     & thead .cell-title {
@@ -394,8 +439,8 @@
         left: -6px;
         width: 6px;
         z-index: 4;
-        border-top: 1px solid var(--ui-border-color);
-        border-left: 1px solid var(--ui-border-color);
+        border-top: var(--border-width) solid var(--layout-border-color);
+        border-left: var(--border-width) solid var(--layout-border-color);
         border-top-left-radius: 6px;
         box-shadow: -10px -5px 5px 7px white;
     }
@@ -407,12 +452,12 @@
 
 
     /* Owner avatars */
+    /* monday's cell avatar: 26px, no ring */
     .avatar {
         display: inline-grid;
         place-items: center;
-        width: 1.75rem;
-        height: 1.75rem;
-        border: 2px solid white;
+        width: 26px;
+        height: 26px;
         border-radius: 50%;
         object-fit: cover;
         vertical-align: middle;
@@ -431,8 +476,7 @@
 
     /* Status cell: background color comes inline from the status option */
     & tbody .cell-status {
-        color: white;
-        font-size: .85rem;
+        color: var(--text-color-on-primary);
     }
 
     /* "+ Add item" row: the input sits in the (sticky) Task column, the rest is empty */
@@ -440,21 +484,41 @@
         border-inline-end: none;
     }
 
+    /* monday's add row: its colored edge is faded to half (as opacity .5 over the white row) until the input
+       has focus, 100ms ease each way */
+    .add-task-row .cell-title {
+        /* no line after the Task cell: monday's add row runs on to the end in one piece */
+        border-inline-end: none;
+        border-inline-start-color: color-mix(in srgb, var(--group-color) 50%, var(--primary-background-color));
+        transition: border-color 100ms ease;
+    }
+
+    .add-task-row:has(.add-task-input:focus) .cell-title {
+        border-inline-start-color: var(--group-color);
+    }
+
     .add-task-input {
         width: 100%;
         max-width: 24rem;
-        padding: 2px 4px;
-        border: 1px solid transparent;
-        border-radius: 4px;
+        height: 24px;
+        /* 6px in, like the task names above it, so "+ Add item" starts where they do */
+        padding: 2px 6px 3px;
+        border: var(--border-width) solid transparent;
+        border-radius: var(--border-radius-small);
         font: inherit;
-        font-size: 14px;
+        font-size: var(--font-size-subtext);
+        line-height: 21px;
+
+        &::placeholder {
+            color: var(--placeholder-color);
+        }
 
         &:hover {
-            border-color: #c3c6d4;
+            border-color: var(--ui-border-color);
         }
 
         &:focus {
-            border-color: #0073ea;
+            border-color: var(--primary-color);
             outline: none;
         }
     }
@@ -469,7 +533,12 @@
 
 /* The groups sit in the drag list now, so their spacing is a margin (the library measures margins, not flex gaps) */
 .group-list-groups>.group-preview {
-    margin-bottom: 2.5rem;
+    /* monday's gap to the next group: 28px under an open group's summary row, 14px under a collapsed group */
+    margin-bottom: 28px;
+
+    &:has(.task-list.collapsed) {
+        margin-bottom: 14px;
+    }
 }
 
 .group-preview .group-header {
@@ -575,14 +644,14 @@
 
     /* The dragged column's place stays, outlined (monday's .column-header.dragging) */
     &.is-drag-source {
-        outline: 1px dashed #d0d4e4;
+        outline: 1px dashed var(--layout-border-color);
         outline-offset: -1px;
-        background-color: #f5f6f8;
+        background-color: var(--value-box-color);
     }
 }
 
 .task-list .column-header:hover {
-    background-color: #f5f6f8;
+    background-color: var(--value-box-color);
 
     .btn-icon {
         opacity: 1;
@@ -601,10 +670,10 @@ body.is-dragging-column {
     position: fixed;
     z-index: 1000001;
     overflow: hidden;
-    border: 1px solid #c3c6d4;
-    border-radius: 4px;
-    background-color: white;
-    box-shadow: 15px 18px 112px -12px #c3c6d4;
+    border: 1px solid var(--ui-border-color);
+    border-radius: var(--border-radius-small);
+    background-color: var(--primary-background-color);
+    box-shadow: 15px 18px 112px -12px var(--ui-border-color);
     opacity: .75;
     rotate: 3deg;
     scale: 1.05;
@@ -614,9 +683,9 @@ body.is-dragging-column {
 .column-drag-card-header {
     padding-inline: 8px;
     text-align: center;
-    border-bottom: 1px solid var(--ui-border-color);
-    color: #676879;
-    font-size: 13px;
+    border-bottom: 1px solid var(--layout-border-color);
+    color: var(--secondary-text-color);
+    font-size: var(--font-size-subtext);
     /* A long title ends with "..." */
     overflow: hidden;
     white-space: nowrap;
@@ -624,7 +693,7 @@ body.is-dragging-column {
 }
 
 .column-drag-card-row {
-    border-bottom: 1px solid var(--ui-border-color);
+    border-bottom: 1px solid var(--layout-border-color);
 }
 
 /* Task title cell: the title, and an "Open" button (opens the task's side panel) that shows on row hover, like monday */
@@ -697,6 +766,11 @@ body.is-dragging-column {
     }
 }
 
+/* While one of its cells has a picker open, monday marks the whole row in the selected blue */
+.task-list .task-preview:has(.popover) .cell:not(.cell-status, .cell-actions) {
+    background-color: var(--primary-selected-color);
+}
+
 /* While the name is being edited, its row stays highlighted too (even when the mouse leaves it) */
 .task-list .task-preview:has(.task-title.editing) .cell:not(.cell-status, .cell-actions) {
     background-color: var(--task-row-hover-color);
@@ -704,7 +778,7 @@ body.is-dragging-column {
 
 /* Hovering the name's cell: the box is outlined and filled, on top of the row's grey */
 .task-list .cell-title:hover .task-title:not(.editing) {
-    border-color: #9699a6;
+    border-color: var(--ui-border-color);
     background-color: var(--primary-background-color);
 }
 

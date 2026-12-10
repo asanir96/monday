@@ -11,10 +11,11 @@
     /* grid-row: 1; */
 }
 
+/* monday's chevron sits 10px in from the table's colored edge */
 .group-preview .group-header {
     grid-column: 2;
     grid-row: 1;
-    padding-inline-start: 6px;
+    padding-inline-start: 20px;
 }
 
 .group-preview .task-list {

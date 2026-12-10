@@ -82,56 +82,44 @@
    the group's color bar and the borders stop at the row above */
 .task-list .summary-row {
 
+    /* monday's empty footer cell under Task: white, no bottom line, a soft shadow along its top edge
+       (monday-table-group-rest.json -> .empty-footer-column.empty-0) */
     .cell-title {
         border-inline-start: none;
-        border-bottom: 1px solid white;
+        border-bottom: 1px solid var(--primary-background-color);
         z-index: 2;
-        /* height:38px; */
 
         box-shadow:
-            0px 10px 10px -4px rgb(255, 255, 255);
+            var(--primary-background-color) 1px 8px 0px -1px,
+            rgba(0, 0, 0, 0.1) 0px 8px 9px -9px inset;
     }
 
+    /* The summary's rounded bottom-left corner, just right of the Task cell: 8px wide, 6px round */
     .cell-title::after {
         content: '';
         position: absolute;
         top: 0;
         bottom: -1px;
-        right: -21px;
-        width: 20px;
+        right: -9px;
+        width: 8px;
         z-index: 4;
-        border-bottom: 1px solid var(--ui-border-color);
-        border-left: 1px solid var(--ui-border-color);
-        border-bottom-left-radius: var(--border-radius-medium);
-        box-shadow: -10px 5px 5px 1px white;
-
-    }
-
-    .cell-title::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: linear-gradient(to bottom,
-                rgba(0, 0, 0, 0.1),
-                transparent);
-        pointer-events: none;
+        border-bottom: var(--border-width) solid var(--layout-border-color);
+        border-left: var(--border-width) solid var(--layout-border-color);
+        border-bottom-left-radius: 6px;
+        background-color: rgba(255, 255, 255, 0.97);
     }
 
     .cell-actions {
-        box-shadow:
-            0 4px 10px -4px rgb(255, 255, 255),
-            0px 10px 10px -4px rgb(255, 255, 255);
+        box-shadow: var(--primary-background-color) 1px 8px 0px -1px;
     }
 }
 
 
 
 
+/* monday's soft shadow under the summary cells */
 .task-list .summary-row .cell:not(.cell-title, .cell-actions) {
-    box-shadow: var(--box-shadow-xs)
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 8px 8px -8px;
 }
 
 .task-list.collapsed .cell-title {
@@ -145,8 +133,9 @@
 .task-list.collapsed .cell {
     vertical-align: top;
 
+    /* monday's collapsed column title: 3px under the row's top edge */
     .column-title {
-        margin-top: 0.5em;
+        margin-top: 3px;
     }
 }
 
@@ -160,7 +149,7 @@
     padding-top: 3px;
 
     .collapsed-title {
-        color: rgb(50, 51, 56);
+        color: var(--primary-text-color);
         font-size: 14px;
         line-height: 21px;
         text-align: center;
