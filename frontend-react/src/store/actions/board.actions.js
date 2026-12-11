@@ -19,17 +19,21 @@ import {
     SET_TASK_FILTER_BY,
     SET_TASK_SORT_BY,
     SET_FILE_UPLOAD_PROGRESS,
-    SET_CURR_UPLOADING_FILES
+    SET_CURR_UPLOADING_FILES,
+    IS_BOARD_LIST_LOADING
 } from '../reducers/board.reducer'
 
 // The sidebar's list (boardModule.boards), filtered by boardsFilterBy
 export async function loadBoards(filterBy = store.getState().boardModule.boardsFilterBy) {
+    store.dispatch({ type: IS_BOARD_LIST_LOADING, isBoardListLoading: true })
     try {
         const boards = await boardService.query(filterBy)
         store.dispatch(getCmdSetBoards(boards))
     } catch (err) {
         console.log('Cannot load boards', err)
         throw err
+    } finally {
+        store.dispatch({ type: IS_BOARD_LIST_LOADING, isBoardListLoading: false })
     }
 }
 
