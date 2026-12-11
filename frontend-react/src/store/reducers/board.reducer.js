@@ -16,7 +16,8 @@ export const SET_INDEX_FILTER_BY = 'SET_INDEX_FILTER_BY'
 export const SET_TASK_FILTER_BY = 'SET_TASK_FILTER_BY'
 export const SET_TASK_SORT_BY = 'SET_TASK_SORT_BY'
 export const CLEAR_BOARDS = 'CLEAR_BOARDS'
-export const IS_BOARD_LIST_LOADING = 'IS_BOARD_LIST_LOADING'
+export const IS_INDEX_BOARDS_LOADING = 'IS_INDEX_BOARDS_LOADING'
+export const IS_SIDEBAR_BOARDS_LOADING = 'IS_SIDEBAR_BOARDS_LOADING'
 // Two board lists, each with its own filter. Both filters go to the same backend query (GET /api/board),
 // so filtering one list never changes the other
 const initialState = {
@@ -35,7 +36,8 @@ const initialState = {
     sidebarView: 'workspace',
     fileUploadProgress: null,
     currUploadingFiles: [],
-    isBoardListLoading: false,
+    isIndexBoardsLoading: false,
+    isSidebarBoardsLoading: false,
 }
 
 export function boardReducer(state = initialState, action) {
@@ -43,11 +45,14 @@ export function boardReducer(state = initialState, action) {
     var boards
     var indexBoards
     switch (action.type) {
-        case IS_BOARD_LIST_LOADING:
-            newState = { ...state, isBoardListLoading:action.isBoardListLoading }
+        case IS_INDEX_BOARDS_LOADING:
+            newState = { ...state, isIndexBoardsLoading: action.isIndexBoardsLoading }
+            break
+        case IS_SIDEBAR_BOARDS_LOADING:
+            newState = { ...state, isSidebarBoardsLoading: action.isSidebarBoardsLoading }
             break
         case CLEAR_BOARDS:
-            newState = { ...state, indexBoards: [], boards:[] }
+            newState = { ...state, indexBoards: [], boards: [] }
             break
         case SET_CURR_UPLOADING_FILES:
             newState = { ...state, currUploadingFiles: action.currUploadingFiles }
