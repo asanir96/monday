@@ -7,10 +7,11 @@ export function BoardList({ boards }) {
     const isAddingBoard = useSelector(storedState => storedState.boardModule.isAddingBoard)
     const isSidebarBoardsLoading = useSelector(storeState => storeState.boardModule.isSidebarBoardsLoading)
 
+    console.log('isAddingBoard',isAddingBoard)
 
     return <ul className="board-list">
         {boards && boards.map(board => <BoardListItem board={board} />)}
-        {isAddingBoard || isSidebarBoardsLoading &&
+        {(isAddingBoard || isSidebarBoardsLoading) &&
             <li className='add-board-loader'>
                 <Skeleton variant="circular" width={14} height={14} />
                 <Skeleton variant="text" width={145} sx={{ fontSize: '1rem' }} />
