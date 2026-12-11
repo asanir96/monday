@@ -20,12 +20,13 @@ import {
     SET_TASK_SORT_BY,
     SET_FILE_UPLOAD_PROGRESS,
     SET_CURR_UPLOADING_FILES,
-    IS_BOARD_LIST_LOADING
+    IS_INDEX_BOARDS_LOADING,
+    IS_SIDEBAR_BOARDS_LOADING
 } from '../reducers/board.reducer'
 
 // The sidebar's list (boardModule.boards), filtered by boardsFilterBy
 export async function loadBoards(filterBy = store.getState().boardModule.boardsFilterBy) {
-    store.dispatch({ type: IS_BOARD_LIST_LOADING, isBoardListLoading: true })
+    store.dispatch({ type: IS_SIDEBAR_BOARDS_LOADING, isSidebarBoardsLoading: true })
     try {
         const boards = await boardService.query(filterBy)
         store.dispatch(getCmdSetBoards(boards))
@@ -33,19 +34,24 @@ export async function loadBoards(filterBy = store.getState().boardModule.boardsF
         console.log('Cannot load boards', err)
         throw err
     } finally {
-        store.dispatch({ type: IS_BOARD_LIST_LOADING, isBoardListLoading: false })
+        store.dispatch({ type: IS_SIDEBAR_BOARDS_LOADING, isSidebarBoardsLoading: false })
     }
 }
 
 // The boards page's list (boardModule.indexBoards), filtered by indexFilterBy.
 // filterBy: { txt, isStarred } - the board service sends it to the backend, which does the filtering
 export async function loadIndexBoards(filterBy = store.getState().boardModule.indexFilterBy) {
+    store.dispatch({ type: IS_INDEX_BOARDS_LOADING, isIndexBoardsLoading: true })
+
     try {
         const indexBoards = await boardService.query(filterBy)
         store.dispatch(getCmdSetIndexBoards(indexBoards))
     } catch (err) {
         console.log('Cannot load boards', err)
         throw err
+    } finally {
+        store.dispatch({ type: IS_INDEX_BOARDS_LOADING, isIndexBoardsLoading: false })
+
     }
 }
 
