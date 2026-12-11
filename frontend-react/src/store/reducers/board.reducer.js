@@ -43,6 +43,9 @@ export function boardReducer(state = initialState, action) {
     var boards
     var indexBoards
     switch (action.type) {
+        case IS_BOARD_LIST_LOADING:
+            newState = { ...state, isBoardListLoading:action.isBoardListLoading }
+            break
         case CLEAR_BOARDS:
             newState = { ...state, indexBoards: [], boards:[] }
             break
