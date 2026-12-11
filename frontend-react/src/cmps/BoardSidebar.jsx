@@ -30,7 +30,7 @@ export function BoardSidebar({ isOpen, setIsSidebarOpen }) {
         <div className='workspace-header'>
             <Tooltip title="Close workspace menu">
                 <button className='btn-icon close-sidbar-btn' onClick={() => setIsSidebarOpen(false)}>
-                   <Icon name="collapseSidebar" section="boardSidebar" />
+                    <Icon name="collapseSidebar" section="boardSidebar" />
                 </button>
             </Tooltip>
 
@@ -59,7 +59,7 @@ export function BoardSidebar({ isOpen, setIsSidebarOpen }) {
 
                         <NavLink to={`board`} className='board-link aligned-center board-index-link' >
                             <div className='board-link-icon' >
-                                <Icon name="manageWorkspace" section="boardSidebar"/>
+                                <Icon name="manageWorkspace" section="boardSidebar" />
                             </div>
                             <div className='board-link-title'>Manage workspace</div>
                         </NavLink>

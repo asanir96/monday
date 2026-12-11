@@ -13,7 +13,7 @@
 
 .expand-siderbar-btn.expanded {
     height: 32px;
-    border: 1px solid #c3c6d4;
+    border: 1px solid var(--ui-border-color);
     margin-block-end: 24px;
 
 }
@@ -21,7 +21,7 @@
 .expand-siderbar-btn.collapsed {
     height: 0;
     overflow: hidden;
-    border: 0px solid #c3c6d4;
+    border: 0px solid var(--ui-border-color);
 
     >.icon {
         height: 0;
@@ -114,7 +114,10 @@
 
 
 .sidebar-btn-title {
-    letter-spacing: -.03em;
-    height: 1em;
+    /* monday's rail label: 11px on a 16px line (the item comes out 58x64, like monday's) */
+    height: 16px;
     margin: auto;
+
+    letter-spacing: -.03em;
+    line-height: 16px;
 }

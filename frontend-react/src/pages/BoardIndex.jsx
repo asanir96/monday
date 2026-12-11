@@ -17,7 +17,7 @@ export function BoardIndex() {
     const filterBy = useSelector(storeState => storeState.boardModule.indexFilterBy)
     const [isLoading, setIsLoading] = useState(true)
     const { onAddEmptyBoard, onUpdateBoard, onRemoveBoard } = useBoardCrud()
-
+    const isBoardListLoading = useSelector(storeState => storeState.boardModule.isBoardListLoading)
     useEffect(() => {
         onLoadBoards(filterBy)
     }, [filterBy])
@@ -55,7 +55,7 @@ export function BoardIndex() {
         return 'No boards yet - create your first one.'
     }
 
-    if (!boards || !boards.length) return <div className='loader-container'><MondayImg section="main-loader" name="loader" className='monday-loader' /></div>
+    if (isBoardListLoading) return <div className='loader-container'><MondayImg section="main-loader" name="loader" className='monday-loader' /></div>
 
 
     return (

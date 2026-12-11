@@ -22,7 +22,7 @@
         align-items: center;
         gap: var(--spacing-small);
         height: 40px;
-        padding: 8px var(--spacing-medium);
+        padding: 8px var(--spacing-small);
         border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
         /* monday lightens the label color by about 20% */
         background-color: color-mix(in srgb, var(--label-color), white 20%);

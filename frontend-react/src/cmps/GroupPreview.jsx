@@ -101,12 +101,13 @@ export function GroupPreview({ group, idx, tasksToShow = group.tasks }) {
 
                                     </th>
 
-                                    {/* Like monday: the column's title, and its summary (the progress bar) under it */}
+                                    {/* Like monday: the column's title, and its summary (the progress bar) under it.
+                                        A column with no summary stays empty - monday shows no title there either */}
                                     {shownColumns.map(column => {
                                         const type = column.type
                                         return <th key={column.id} className={`cell cell-${type}`}>
 
-                                            <div className='column-title'>{column.title}</div>
+                                            {SUMMARY_COLUMN_TYPES.includes(type) && <div className='column-title'>{column.title}</div>}
                                             <DynamicColumnSummary
                                                 type={type}
                                                 tasks={tasksToShow}
@@ -144,6 +145,9 @@ function getDragStyle(style, isDragging) {
     }
 }
 
+
+// The column types that have a summary under a group (DynamicColumnSummary)
+const SUMMARY_COLUMN_TYPES = ['status', 'priority', 'number']
 
 function DynamicColumnSummary(props) {
     const cmpMap = {

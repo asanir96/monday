@@ -3,8 +3,6 @@ import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
 import { useState } from 'react'
 import { useBoardCrud } from '../customHooks/useBoardCrud';
 import { NavLink } from 'react-router-dom'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faEllipsis } from '@fortawesome/free-solid-svg-icons'
 import { useMatch } from 'react-router-dom'
 
 import { BoardPreview } from './BoardPreview'
@@ -87,7 +85,7 @@ export function BoardListItem({ board }) {
                 onClick={onMoreOptionsToggle}
                 id="board-more-options"
                 className="board-more-options">
-                <FontAwesomeIcon icon={faEllipsis} />
+                <Icon name="more" section="boardHeader" />
             </button>}
             className={"board-actions"}>
 
