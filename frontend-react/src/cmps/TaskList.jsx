@@ -124,6 +124,7 @@ export function TaskList({ group, tasks = group.tasks }) {
                                     key={columnId}
                                     className={`cell cell-${type} position-relative column-header${columnId === columnDrag?.columnId ? ' is-drag-source' : ''}`}
                                     data-title={title}
+                                    style={{width:column.width}}
                                     onPointerDown={ev => onColumnPointerDown(ev, columnId)}
                                 >
                                     {title}
