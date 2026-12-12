@@ -128,7 +128,8 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings, isHeader
 
             {isKanban && (
                 <button className="btn-toolbar-more btn-view-settings" title="Kanban settings" onClick={onToggleViewSettings}>
-                    <Icon name="searchSettings" section="boardToolbar" />
+                    {/* monday's gear, the same one as the panel's title */}
+                    <Icon name="gear" section="kanbanSettings" />
                 </button>
             )}
 
