@@ -1,0 +1,33 @@
+.timeline-bar {
+    width: 100%;
+    background-color: rgb(171, 171, 171);
+    ;
+    color: white;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    border-radius: 15px;
+    /* margin-inline:var(--spacing-medium); */
+    text-overflow: ellipsis;
+    overflow: hidden;
+    text-wrap: nowrap;
+    padding-inline: 1em;
+
+
+    .days {
+        display: none;
+    }
+
+
+
+}
+
+.timeline-bar:hover {
+    .days {
+        display: unset;
+    }
+
+    .dates {
+        display: none;
+    }
+}

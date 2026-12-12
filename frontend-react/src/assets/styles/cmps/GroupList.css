@@ -364,29 +364,29 @@
 
     /* Each column type is as wide as what it shows: label buttons need room, a date or a few avatars don't */
     .cell-members {
-        width: 110px;
+        /* width: 110px; */
     }
 
     .cell-status,
     .cell-priority,
     .cell-labels {
-        width: 140px;
+        /* width: 140px; */
         padding: 0;
     }
 
     .cell-text {
-        width: 160px;
+        /* width: 160px; */
         padding: 0;
     }
 
     .cell-date,
     .cell-files {
-        width: 120px;
+        /* width: 120px; */
         padding: 0;
     }
 
     .cell-number {
-        width: 100px;
+        /* width: 100px; */
         padding: 0;
     }
 
