@@ -15,17 +15,17 @@
 
 
 
-        nav {
+        & nav {
             display: flex;
             justify-content: center;
 
             gap: var(--spacing-xs);
 
-            a {
+            & a {
                 color: var(--primary-color)
             }
 
-            a:hover {
+            & a:hover {
                 text-decoration: underline;
             }
         }

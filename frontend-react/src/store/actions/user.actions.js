@@ -35,7 +35,8 @@ export async function login(credentials) {
             type: SET_USER,
             user
         })
-        // socketService.login(user._id)
+        // Reconnects with the new login cookie - the server then knows whose socket this is
+        socketService.login(user._id)
         return user
     } catch (err) {
         console.log('Cannot login', err)

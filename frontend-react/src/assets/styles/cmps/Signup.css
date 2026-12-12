@@ -47,7 +47,7 @@
             justify-self: start;
         }
 
-        h2 {
+        & h2 {
             font-size: 27.2px;
             letter-spacing: -.42px;
             font-weight: 500;
@@ -133,7 +133,7 @@
                     padding-block: 0.53em;
                     border-radius: var(--border-radius-small);
 
-                    input {
+                    & input {
                         height: 100%;
                         width: 100%;
                         padding-inline: 0;
@@ -142,7 +142,7 @@
                         padding-block: 0.53em;
                     }
 
-                    input::placeholder{
+                    & input::placeholder{
                         opacity: 1;
                         font-weight: 300;
                     }
@@ -150,12 +150,12 @@
 
                 }
 
-                input:focus-visible {
+                & input:focus-visible {
                     outline: 0;
                     border-color: var(--primary-color);
                 }
 
-                input:focus-visible:hover {
+                & input:focus-visible:hover {
                     outline: 0;
                     border-color: var(--primary-text-color);
                 }
@@ -163,7 +163,7 @@
             }
 
 
-            label {
+            & label {
                 font-size: 0.875rem;
                 margin-block-end: var(--spacing-xs);
             }
