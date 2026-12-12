@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 
 import { DateField } from '@mui/x-date-pickers/DateField';
 import { PickerDay } from '@mui/x-date-pickers/PickerDay';
@@ -11,21 +11,51 @@ import { Popover } from "./Popover"
 import { TimelineBar } from "./TimelineBar";
 
 export function TimelinePicker({ value, onChange, groupStyle }) {
-    const [draftTimeline, setDraftTimeline] = useState(value || {
+    const [draftTimeline, setDraftTimeline] = useState({
+        startDate: dayjs(value?.startDate),
+        endDate: dayjs(value?.endDate)
+    } || {
         startDate: null,
         endDate: null
     })
+    console.log()
     const start = dayjs(draftTimeline.startDate)
     const end = dayjs(draftTimeline.endDate)
 
     const daysDiff = start && end ? end.diff(start, 'day') : null
     const [isEditing, setIsEditing] = useState(false)
-    const inputRef = useRef(null)
+
+    const popoverRef = useRef(null)
+    const onCloseRef = useRef(onClosePicker)
+    onCloseRef.current = onClosePicker
+
+    useEffect(() => {
+        if (!isEditing) return
+
+        function closeIfUnderFirstCol() {
+            const popoverEl = popoverRef.current
+            const firstColEl = popoverEl?.closest('tr')?.querySelector('.cell-title')
+
+            if (!popoverEl || !firstColEl) return
+            if (popoverEl.getBoundingClientRect().left < firstColEl.getBoundingClientRect().right) {
+                onCloseRef.current()
+            }
+        }
+
+        closeIfUnderFirstCol()
+        window.addEventListener('scroll', closeIfUnderFirstCol, { passive: true, capture: true })
+        window.addEventListener('resize', closeIfUnderFirstCol)
+        return () => {
+            window.removeEventListener('scroll', closeIfUnderFirstCol, { capture: true })
+            window.removeEventListener('resize', closeIfUnderFirstCol)
+        }
+    }, [isEditing]);
 
     function handleChange(date, selectionState, selectedView) {
         if (selectedView !== 'day' || selectionState !== 'finish') return
         if (!date) return
 
+        console.log('date', date)
 
         const formattedDate = [
             date.$d.getFullYear(),
@@ -51,23 +81,41 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
             newTimline.startDate = dayjs(formattedDate)
             newTimline.endDate = null
         }
+        console.log('newTimline', newTimline)
+
         setDraftTimeline(newTimline)
     }
 
 
     function handleStartDateChange(ev) {
-        console.log('ev', ev)
         let newTimline = { ...draftTimeline }
         newTimline.startDate = ev
         if (newTimline.endDate) {
             newTimline.endDate = null
         }
         setDraftTimeline(newTimline)
+    }
 
+    function handleDateFieldBlur(name) {
+        let newTimline = { ...draftTimeline }
+
+        if (draftTimeline.endDate < draftTimeline.startDate) {
+            newTimline[name] = null
+            setDraftTimeline(newTimline)
+        }
+    }
+    function handleEndDateBlur(ev) {
+        let newTimline = { ...draftTimeline }
+
+        if (draftTimeline.endDate < draftTimeline.startDate) {
+            newTimline.endDate = null
+            setDraftTimeline(newTimline)
+        }
     }
     function handleEndDateChange(ev) {
         let newTimline = { ...draftTimeline }
 
+        // if (ev<newTimline.startDate) return 
         newTimline.endDate = ev
         setDraftTimeline(newTimline)
 
@@ -77,21 +125,24 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
         setIsEditing(true)
     }
 
-    function onStopEditing(ev) {
-        if (ev.key && ev.key !== 'Enter') return
-        inputRef.current.blur()
-        setIsEditing(false)
-        onChange(txtToEdit)
-    }
-
 
     function onClosePicker(reason) {
         setIsEditing(false)
         if (reason === 'escape') return
-        onChange({
-             startDate: draftTimeline.startDate?.format('YYYY-MM-DD') ?? null ,
-             endDate: draftTimeline.endDate?.format('YYYY-MM-DD') ?? null 
-            })
+
+        console.log('draftTimeline', draftTimeline)
+        console.log('draftTimeline.startDate', draftTimeline.startDate)
+        const newTimline = {
+            startDate: draftTimeline.startDate,
+            endDate: draftTimeline.endDate
+        }
+
+
+        newTimline.startDate = newTimline.startDate ? newTimline.startDate.format('YYYY-MM-DD') : null
+        newTimline.endDate = newTimline.endDate ? newTimline.endDate.format('YYYY-MM-DD') : null
+
+        console.log('newTimline', newTimline)
+        onChange(newTimline)
     }
 
     return <Popover
@@ -106,37 +157,44 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
                 groupStyle={groupStyle} />
         }
     >
-        <LocalizationProvider dateAdapter={AdapterDayjs}>
-            <div className="timeline-picker-header">
-                <h4>Set dates</h4>
-                <div className="day-counter">{daysDiff ? `${daysDiff} days selected` : ''}</div>
+        <div ref={popoverRef}>
+            <LocalizationProvider dateAdapter={AdapterDayjs} >
+                <div className="timeline-picker-header">
+                    <h4>Set dates</h4>
+                    <div className="day-counter">{daysDiff ? `${daysDiff} days selected` : ''}</div>
 
-            </div>
-            <div className='column-picker-date-fields'>
-                <DateField
-                    label="Start date"
-                    value={dayjs(draftTimeline.startDate) || null}
-                    onChange={handleStartDateChange} />
-                <DateField
-                    label="End date"
-                    value={dayjs(draftTimeline.endDate) || null}
-                    onChange={handleEndDateChange} />
-            </div>
-            <DateCalendar
-                value={null}
-                showDaysOutsideCurrentMonth
-                fixedWeekNumber={6}
-                onChange={handleChange}
-                slots={{
-                    day: TimelinePickerDay,
-                }}
-                slotProps={{
-                    day: {
-                        startDate: draftTimeline.startDate,
-                        endDate: draftTimeline.endDate,
-                    }
-                }} />
-        </LocalizationProvider>
+                </div>
+                <div className='column-picker-date-fields'>
+                    <DateField
+                        name="startDate"
+                        label="Start date"
+                        value={dayjs(draftTimeline.startDate) || null}
+                        onChange={handleStartDateChange}
+                        onBlur={() => handleDateFieldBlur('startDate')} />
+                    <DateField
+                        name="endDate"
+                        label="End date"
+                        value={dayjs(draftTimeline.endDate) || null}
+                        onChange={handleEndDateChange}
+                        onBlur={() => handleDateFieldBlur('endDate')} />
+                </div>
+                <DateCalendar
+                    value={null}
+                    showDaysOutsideCurrentMonth
+                    fixedWeekNumber={6}
+                    onChange={handleChange}
+                    slots={{
+                        day: TimelinePickerDay,
+                    }}
+                    slotProps={{
+                        day: {
+                            startDate: draftTimeline.startDate,
+                            endDate: draftTimeline.endDate,
+                        }
+                    }} />
+            </LocalizationProvider>
+        </div>
+
     </Popover>
 }
 

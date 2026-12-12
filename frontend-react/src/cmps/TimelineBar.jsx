@@ -10,7 +10,6 @@ export function TimelineBar({ onStartEdit, timeline, groupStyle }) {
     let formattedEndDate = endDayJS
     let percPassed = 0
 
-
     if (startDayJS.isValid()) formattedStartDate = startDayJS.format('MMM D')
     if (endDayJS.isValid()) formattedEndDate = endDayJS.format('D')
 
