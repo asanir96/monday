@@ -169,7 +169,8 @@ export function TaskList({ group, tasks = group.tasks }) {
                                     key={task.id}
                                     task={task}
                                     idx={idx}
-                                    groupId={group.id} />
+                                    groupId={group.id}
+                                    groupStyle={group.style} />
                             ))}
                             {provided.placeholder}
 

@@ -86,7 +86,8 @@ export function TaskModal() {
                                         members={board.members}
                                         value={task.values[column.id]}
                                         emptyTitle="Not Started"
-                                        onChange={value => onUpdateTaskField(column, value)} />
+                                        onChange={value => onUpdateTaskField(column, value)} 
+                                        groupStyle={group.style}/>
                                 </dd>
                             </div>
                         ))}
