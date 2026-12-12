@@ -1,21 +1,32 @@
+/* Values from monday's Kanban "Widget settings" drawer (read from monday.com, Dec 2026) */
 .kanban-settings {
     display: flex;
     flex-direction: column;
-    width: 360px;
-    padding: var(--spacing-medium) var(--spacing-large);
-    border-inline-start: 1px solid var(--layout-border-color);
+    gap: 12px;
+    width: 400px;
+    padding: var(--spacing-medium);
+    border-inline-start: var(--border-width) solid var(--ui-border-color);
     background-color: var(--primary-background-color);
 
     overflow-y: auto;
+
+    /* The app's global button style (forms.css) pads and spaces every button: none of that here */
+    & button {
+        margin: 0;
+        padding: 0;
+    }
 
     .settings-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        padding-inline-start: var(--spacing-small);
 
         > h3 {
             margin: 0;
-            font-size: var(--font-size-h4);
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 24px;
         }
     }
 
@@ -35,16 +46,27 @@
         }
     }
 
+    /* Each section is a bordered box with a grey title bar */
     .settings-section {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-small);
-        padding-block: var(--spacing-medium);
-        border-block-end: 1px solid var(--layout-border-color);
+        gap: 12px;
+        padding: 0 var(--spacing-medium) var(--spacing-medium);
+        border: var(--border-width) solid var(--layout-border-color);
+        border-radius: var(--border-radius-medium);
+        overflow: hidden;
+
+        font-size: 14px;
+        line-height: 20px;
 
         > h4 {
-            margin: 0;
-            font-size: 16px;
+            margin: 0 calc(-1 * var(--spacing-medium)) 4px;
+            padding: 8px var(--spacing-medium);
+            background-color: rgb(103 104 121 / 0.1);
+
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 21px;
         }
     }
 
@@ -54,10 +76,12 @@
         gap: 4px;
 
         > select {
-            height: 32px;
-            padding-inline: var(--spacing-small);
-            border: 1px solid var(--ui-border-color);
+            height: 40px;
+            padding-inline: 12px;
+            border: var(--border-width) solid var(--ui-border-color);
             border-radius: var(--border-radius-small);
+
+            font-size: 14px;
         }
     }
 
@@ -67,50 +91,70 @@
         gap: var(--spacing-small);
 
         cursor: pointer;
+
+        > input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: var(--primary-color);
+        }
     }
 
     .hint {
         margin: 0;
-        color: var(--secondary-text-color);
-        font-size: var(--font-size-subtext);
+        font-size: 14px;
+        line-height: 21px;
     }
 
     .column-chips {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--spacing-small);
+        gap: 8px;
     }
 
+    /* monday's column chips: 24px, a thin solid border, small grey text */
     .column-chip {
         height: 24px;
-        padding-inline: var(--spacing-small);
-        border: 1px dashed var(--ui-border-color);
+        padding-inline: 4px;
+        border: var(--border-width) solid var(--ui-border-color);
         border-radius: var(--border-radius-small);
-        background: none;
+        background-color: var(--primary-background-color);
 
         color: var(--secondary-text-color);
+        font-size: 14px;
+        line-height: 16px;
 
         cursor: pointer;
 
-        &.on-card {
-            border-style: solid;
+        &:hover {
             background-color: var(--primary-background-hover-color);
-
-            color: var(--primary-text-color);
         }
+    }
+
+    .preview-area {
+        display: flex;
+        justify-content: center;
+        margin-block-start: 12px;
+        padding: var(--spacing-medium);
+        border: var(--border-width) dashed var(--ui-border-color);
+        border-radius: var(--border-radius-small);
+        background-color: var(--allgrey-background-color);
     }
 
     .preview-card {
         display: flex;
         flex-direction: column;
         gap: var(--spacing-small);
-        padding: var(--spacing-small);
-        border: 1px solid var(--layout-border-color);
+        width: 244px;
+        padding: 12px;
+        border: var(--border-width) solid var(--ui-border-color);
         border-radius: var(--border-radius-medium);
+        background-color: var(--primary-background-color);
     }
 
     .preview-title {
         margin: 0;
-        color: var(--secondary-text-color);
+        font-size: 14px;
+        line-height: 21px;
     }
 }

@@ -66,14 +66,17 @@ export function KanbanSettings({ board, view, onClose }) {
                     ))}
                 </div>
 
-                <div className="preview-card">
-                    <p className="preview-title">Your task name...</p>
-                    <div className="column-chips">
-                        {cardColumns.map(column => (
-                            <button key={column.id} className="column-chip on-card" onClick={() => onToggleCardColumn(column.id)}>
-                                {column.title}
-                            </button>
-                        ))}
+                {/* monday shows the card on a grey, dashed drop area */}
+                <div className="preview-area">
+                    <div className="preview-card">
+                        <p className="preview-title">Your task name...</p>
+                        <div className="column-chips">
+                            {cardColumns.map(column => (
+                                <button key={column.id} className="column-chip on-card" onClick={() => onToggleCardColumn(column.id)}>
+                                    {column.title}
+                                </button>
+                            ))}
+                        </div>
                     </div>
                 </div>
 
