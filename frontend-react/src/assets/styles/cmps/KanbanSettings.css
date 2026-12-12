@@ -19,7 +19,6 @@
     .settings-header {
         display: flex;
         align-items: center;
-        justify-content: space-between;
         padding-inline-start: var(--spacing-small);
 
         > h3 {
@@ -36,22 +35,6 @@
                 width: 18px;
                 height: 18px;
             }
-        }
-    }
-
-    .btn-close {
-        width: 32px;
-        height: 32px;
-        border: none;
-        border-radius: var(--border-radius-small);
-        background: none;
-
-        color: var(--icon-color);
-
-        cursor: pointer;
-
-        &:hover {
-            background-color: var(--primary-background-hover-color);
         }
     }
 

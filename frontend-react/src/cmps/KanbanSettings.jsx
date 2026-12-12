@@ -5,9 +5,9 @@ import { updateView } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { Icon } from './Icon'
 
-// The Kanban view's settings panel (monday's "Widget settings", from the toolbar's settings button).
-// Every change is saved on the view at once, and the cards update live
-export function KanbanSettings({ board, view, onClose }) {
+// The Kanban view's settings panel (monday's "Widget settings"). Like monday, it has no close button:
+// the toolbar's settings button opens and closes it. Every change is saved on the view at once
+export function KanbanSettings({ board, view }) {
     // Like monday: one section is open at a time
     const [openSection, setOpenSection] = useState('kanban')
     const settings = getKanbanSettings(view, board)
@@ -51,7 +51,6 @@ export function KanbanSettings({ board, view, onClose }) {
                     <Icon name="gear" section="kanbanSettings" />
                     Widget settings
                 </h3>
-                <button className="btn-close" title="Close" aria-label="Close" onClick={onClose}>✕</button>
             </header>
 
             <SettingsSection title="Kanban" isOpen={openSection === 'kanban'} onToggle={() => onToggleSection('kanban')}>

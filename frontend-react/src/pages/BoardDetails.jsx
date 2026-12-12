@@ -66,7 +66,7 @@ export function BoardDetails() {
                 : <GroupList board={board} view={activeView} />}
 
             {isKanban && isViewSettingsOpen && (
-                <KanbanSettings board={board} view={activeView} onClose={() => setIsViewSettingsOpen(false)} />
+                <KanbanSettings board={board} view={activeView} />
             )}
 
             {/* The open task's side panel (/board/:boardId/task/:taskId) - empty on the board's own url */}
