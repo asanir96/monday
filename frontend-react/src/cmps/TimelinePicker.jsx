@@ -115,11 +115,11 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
             <div className='column-picker-date-fields'>
                 <DateField
                     label="Start date"
-                    value={draftTimeline.startDate || null}
+                    value={dayjs(draftTimeline.startDate) || null}
                     onChange={handleStartDateChange} />
                 <DateField
                     label="End date"
-                    value={draftTimeline.endDate || null}
+                    value={dayjs(draftTimeline.endDate) || null}
                     onChange={handleEndDateChange} />
             </div>
             <DateCalendar
