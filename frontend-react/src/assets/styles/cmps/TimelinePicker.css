@@ -34,6 +34,11 @@
 .MuiInputLabel-root:not(.MuiInputLabel-shrink) {
     transform: translate(14px, 6px) scale(1);
 }
+.MuiDateCalendar-root{
+.MuiYearCalendar-root{
+    width: 100%;
+}
+}
 
 .timeline-picker {
     width: 264px;
