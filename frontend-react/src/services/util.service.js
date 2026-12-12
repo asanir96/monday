@@ -1,3 +1,4 @@
+import dayjs from "dayjs"
 export function makeId(length = 6) {
     var txt = ''
     var possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
@@ -92,4 +93,34 @@ export function timeAgo(timestamp) {
     const options = { month: 'short', day: 'numeric' }
     if (date.getFullYear() !== new Date().getFullYear()) options.year = 'numeric'
     return date.toLocaleDateString('en-US', options)
+}
+
+
+export function getDatesBetween(startDate, endDate) {
+    const dates = [];
+
+
+    //   let currentDate = new Date(
+    //     startDate.$y,
+    //     startDate.$m,
+    //     startDate.$d
+    //   );
+    let currentDate = new Date(startDate.$d+1);
+    const end =new Date(endDate.$d)
+    console.log('end', end)
+
+    //   const end = new Date(
+    //     endDate.$y,
+    //     endDate.$m,
+    //     endDate.$d
+    //   );
+
+    while (currentDate < end) {
+        console.log('currentDate', currentDate )
+        console.log('currentDate < end', currentDate < end)
+        dates.push(dayjs(new Date(currentDate)));
+        currentDate.setDate(currentDate.getDate() + 1);
+    }
+
+    return dates;
 }
