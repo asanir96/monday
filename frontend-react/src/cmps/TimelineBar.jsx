@@ -15,9 +15,9 @@ export function TimelineBar({ onStartEdit, timeline, groupStyle }) {
     if (endDayJS.isValid()) formattedEndDate = endDayJS.format('D')
 
     if (formattedEndDate && formattedStartDate) {
-        const diff = startDayJS.diff(endDayJS, 'day')
+        const diff = endDayJS.diff(startDayJS, 'day')
         const currDate = dayjs(new Date())
-        const timePassed = currDate.diff(endDayJS, 'day')
+        const timePassed = currDate.diff(startDayJS, 'day')
         percPassed = (timePassed / diff) * 100
 
         if (diff >= 365) {
