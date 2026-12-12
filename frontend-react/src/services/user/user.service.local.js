@@ -61,7 +61,7 @@ async function login(userCred) {
 }
 
 async function signup(userCred) {
-    if (!userCred.imgUrl) userCred.imgUrl = 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png'
+    if (!userCred.imgUrl) userCred.imgUrl = 'https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/pixabay-default.png'
 
     const users = await getUsers()
     const matchedUser = users.find(user => user.username === userCred.username)
@@ -107,7 +107,7 @@ async function _createAdmin() {
         username: 'admin',
         password: 'admin',
         fullname: 'Mustafa Adminsky',
-        imgUrl: 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png',
+        imgUrl: 'https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/pixabay-default.png',
         isAdmin: true,
     }
 
@@ -124,7 +124,7 @@ async function _createGuest() {
         password: 'guest',
         fullname: 'Guest',
         isGuest: true,
-        imgUrl: 'https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_1280.png',
+        imgUrl: 'https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/pixabay-default.png',
     }
 
     const newUser = await storageService.post('user', user)

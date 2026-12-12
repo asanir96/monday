@@ -1,6 +1,6 @@
 {
     "appHeader": {
-        "userAvatar": "https://cdn1.monday.com/dapulse_default_photo.png"
+        "userAvatar": "/img/default-avatar.png"
     },
     "loginSignup": {
         "loginImg": "https://dapulse-res.cloudinary.com/image/upload/uploads/growth-pla/login-page-50-50-ab-test-right-side-image-v2.png",

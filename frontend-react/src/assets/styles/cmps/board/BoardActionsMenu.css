@@ -1,39 +1,38 @@
-.board-actions {
-    width: 240px;
-     inset-inline-start: 50px;
-     inset-block-start: 0;
+/* The board's "…" menu (BoardActions) - monday's board options menu (monday-board-header-options-menu-open.json):
+   a 264px card with no padding of its own (its sections carry the 8px), the softer wide shadow, 16px icons */
+.popover:has(> .board-actions-menu) {
+    width: 264px;
+    min-width: 0;
+    padding: 0;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 17px 6px;
+}
+
+/* monday wraps its title in a 38px block: 1px more above and below */
+.popover .board-actions-menu .menu-title {
+    padding-block: 1px;
+}
+
+/* .popover to outweigh the shared 18px icon */
+.popover .board-actions-menu .menu-item .icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* In the sidebar: beside the board's row */
+.popover.board-actions {
+    inset-inline-start: 50px;
+    inset-block-start: 0;
 }
 
 @media (max-width: 1023px) {
-    .board-actions{
+    .popover.board-actions {
         inset-inline-start: -214px;
-        inset-block-start:37px
+        inset-block-start: 37px;
     }
 }
 
-.board-actions>* {
-    width: 100%;
-}
-
-.board-actions>*,
-.board-actions button {
-
-    font-size: var(--font-size-medium)
-}
-
-.board-actions button {
-    padding-inline: 8px;
-    padding-block: 4px;
-    margin: 0;
-    gap: 0.5em;
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-        width: 100%;
-
-}
-
-.board-actions .board-action:hover {
-    background-color: rgb(242, 239, 239);
-
+/* In the board header: under the "…", its right edge on the button's, 3px down */
+.popover.board-options-menu {
+    top: calc(100% + 3px);
+    inset-inline: auto 0;
 }

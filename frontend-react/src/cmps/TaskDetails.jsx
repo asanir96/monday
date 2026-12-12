@@ -6,6 +6,7 @@ import { updateTask } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { InlineEdit } from './InlineEdit'
 import { TaskTabs } from './TaskTabs'
+import { Icon } from './Icon'
 
 // The task's side panel (monday's "item card"). A nested route of BoardDetails: /board/:boardId/task/:taskId
 // BoardDetails renders it in its <Outlet />, so the board stays on screen behind it.
@@ -48,7 +49,7 @@ export function TaskDetails() {
     return (
         <aside className="task-details">
             <header className="task-details-header">
-                <button className="btn-close" title="Close" aria-label="Close" onClick={onClose}>✕</button>
+                <button className="btn-close" title="Close" aria-label="Close" onClick={onClose}><Icon name="close" section="menu" /></button>
 
                 <InlineEdit className="task-details-title" value={task.title} placeholder="Item name" onSave={onRenameTask} />
             </header>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 
 import { Icon } from './Icon'
 import { Popover } from './Popover'
+import { MemberAvatar } from './MemberAvatar'
 
 const MAX_AVATARS = 3
 
@@ -75,9 +76,7 @@ export function BoardTableRow({ board, onRename, onDelete, onToggleStar }) {
             <td className="col-created-by">
                 {owner
                     ? <div className="board-owner">
-                        {owner.imgUrl
-                            ? <img className="board-owner-img" src={owner.imgUrl} alt="" />
-                            : <span className="board-owner-img">{owner.fullname?.charAt(0)}</span>}
+                        <MemberAvatar member={owner} className="board-owner-img" initialsClassName="" withTitle={false} />
                         <span>{owner.fullname}</span>
                     </div>
                     : '-'}
@@ -87,9 +86,7 @@ export function BoardTableRow({ board, onRename, onDelete, onToggleStar }) {
                 {members.length
                     ? <div className="board-members">
                         {members.slice(0, MAX_AVATARS).map(member => (
-                            member.imgUrl
-                                ? <img key={member._id} className="board-owner-img" src={member.imgUrl} alt={member.fullname} title={member.fullname} />
-                                : <span key={member._id} className="board-owner-img" title={member.fullname}>{member.fullname?.charAt(0)}</span>
+                            <MemberAvatar key={member._id} member={member} className="board-owner-img" initialsClassName="" />
                         ))}
                         {members.length > MAX_AVATARS && <span className="board-owner-img board-members-more">+{members.length - MAX_AVATARS}</span>}
                     </div>

@@ -2,13 +2,14 @@ import { useState } from 'react'
 
 import { updateBoardOptimistic } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
-import { getInitials } from '../services/util.service'
+import { MemberAvatar } from './MemberAvatar'
 import { Icon } from './Icon'
 import { InlineEdit } from './InlineEdit'
 
 // The board-info popup that opens from the board title (monday-design-values-3.json -> boardInfoPopup):
 // editable name + favorite star, description, then the board's info rows.
-export function BoardInfo({ board }) {
+// isRenaming: opens with the name being edited (the header menu's "Rename board"); onRenameEnd runs when that ends
+export function BoardInfo({ board, isRenaming = false, onRenameEnd }) {
     const creator = board.createdBy
     // 'star' / 'unstar' while the star's click animation runs (BoardInfo.css), '' otherwise
     const [starAnimation, setStarAnimation] = useState('')
@@ -34,6 +35,8 @@ export function BoardInfo({ board }) {
                     value={board.title}
                     placeholder="Board name"
                     onSave={title => onUpdateBoardField('title', title)}
+                    isEditingOnMount={isRenaming}
+                    onEditEnd={onRenameEnd}
                 />
 
                 <button
@@ -68,7 +71,7 @@ export function BoardInfo({ board }) {
                     <li className="info-item">
                         <span className="row-label">Owner</span>
                         <button className="row-value">
-                            <MemberAvatar member={creator} className="owner-avatar" />
+                            <CreatorAvatar member={creator} className="owner-avatar" />
                             {creator.fullname}
                         </button>
                     </li>
@@ -78,7 +81,7 @@ export function BoardInfo({ board }) {
                     <li className="info-item">
                         <span className="row-label">Created by</span>
                         <button className="row-value">
-                            <MemberAvatar member={creator} className="creator-avatar" />
+                            <CreatorAvatar member={creator} className="creator-avatar" />
                             {creator.fullname}
                         </button>
                     </li>
@@ -96,7 +99,6 @@ export function BoardInfo({ board }) {
     )
 }
 
-function MemberAvatar({ member, className }) {
-    if (member.imgUrl) return <img className={`info-avatar ${className}`} src={member.imgUrl} alt={member.fullname} />
-    return <span className={`info-avatar ${className}`}>{getInitials(member.fullname)}</span>
+function CreatorAvatar({ member, className }) {
+    return <MemberAvatar member={member} className={`info-avatar ${className}`} initialsClassName="" withTitle={false} />
 }

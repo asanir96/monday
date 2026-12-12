@@ -7,9 +7,15 @@
     }
 }
 
+/* monday's sort dialog (monday-toolbar-sort-popover-open.json): 556px, centered right under the Sort button,
+   20px 16px 16px, the softer wide shadow */
 .popover.sort-menu {
-    width: 552px;
-    padding: var(--spacing-medium) var(--spacing-large) var(--spacing-medium) var(--spacing-medium);
+    top: 100%;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    width: 556px;
+    padding: 20px var(--spacing-medium) var(--spacing-medium);
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 17px 6px;
 
     color: var(--primary-text-color);
     font-size: 14px;
@@ -23,31 +29,35 @@
         > h4 {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: var(--spacing-xs);
             margin: 0;
 
-            font-size: 16px;
-            font-weight: var(--font-weight-normal);
+            font-size: 15px;
+            font-weight: var(--font-weight-bold);
+            line-height: 22.5px;
         }
     }
 
+    /* monday's 16px grey info icon */
     .sort-help {
-        display: inline-grid;
-        place-items: center;
+        display: inline-flex;
         width: 16px;
         height: 16px;
-        border: 1px solid var(--icon-color);
-        border-radius: 50%;
 
         color: var(--icon-color);
-        font-size: 11px;
 
         cursor: help;
+
+        .icon,
+        .icon svg {
+            width: 100%;
+            height: 100%;
+        }
     }
 
     .btn-save-sort {
         height: 32px;
-        padding: 0 var(--spacing-small);
+        padding: 4px var(--spacing-small);
         border: 1px solid var(--ui-border-color);
         border-radius: var(--border-radius-small);
         background: none;
@@ -62,29 +72,41 @@
         }
 
         &:disabled {
+            border-color: var(--disabled-text-color);
             color: var(--disabled-text-color);
             cursor: not-allowed;
         }
     }
 
-    /* handle, column, order, remove */
+    /* monday's row: a 20px handle, 4px, the column (282px), 8px, the order (210px).
+       The remove button, when there is one, takes an extra column after them */
     .sort-rule {
         display: grid;
-        grid-template-columns: 24px minmax(0, 1fr) 210px 24px;
+        grid-template-columns: 20px minmax(0, 1fr) 210px;
         align-items: center;
         gap: var(--spacing-small);
         margin-block-end: var(--spacing-small);
         background-color: var(--primary-background-color);
     }
 
-    .sort-rule-titles {
+    /* monday's labels sit in their own 264px + 210px row from the left edge, in grey */
+    .sort-rule.sort-rule-titles {
+        grid-template-columns: 264px 210px;
         margin-block-end: var(--spacing-medium);
-        color: var(--primary-text-color);
+        color: var(--secondary-text-color);
+        line-height: 22px;
+    }
+
+    .btn-drag-rule {
+        width: 20px;
+        margin-inline-end: calc(var(--spacing-xs) * -1);
     }
 
     .btn-drag-rule,
     .btn-remove-rule {
-        width: 24px;
+        height: 24px;
+        margin-block: 0;
+        margin-inline-start: 0;
         height: 24px;
         padding: 0;
         border: none;
@@ -101,6 +123,7 @@
     }
 
     .btn-remove-rule {
+        width: 24px;
         cursor: pointer;
 
         &:hover {
@@ -109,7 +132,9 @@
     }
 
     .btn-add-sort {
+        height: 32px;
         margin-block-start: var(--spacing-small);
+        margin-inline: 0;
         padding: 4px var(--spacing-small);
         border: none;
         border-radius: var(--border-radius-small);

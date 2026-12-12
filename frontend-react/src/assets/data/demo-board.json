@@ -7,7 +7,7 @@
     "createdBy": {
       "_id": "u101",
       "fullname": "Tal Tarablus",
-      "imgUrl": "https://i.pravatar.cc/150?img=12"
+      "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
     },
     "style": {
       "backgroundImage": ""
@@ -38,22 +38,22 @@
       {
         "_id": "u101",
         "fullname": "Tal Tarablus",
-        "imgUrl": "https://i.pravatar.cc/150?img=12"
+        "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
       },
       {
         "_id": "u102",
         "fullname": "Josh Green",
-        "imgUrl": "https://i.pravatar.cc/150?img=11"
+        "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-11.jpg"
       },
       {
         "_id": "u103",
         "fullname": "Sarah Miller",
-        "imgUrl": "https://i.pravatar.cc/150?img=47"
+        "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-47.jpg"
       },
       {
         "_id": "u104",
         "fullname": "Daniel Cohen",
-        "imgUrl": "https://i.pravatar.cc/150?img=13"
+        "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-13.jpg"
       }
     ],
     "columns": [
@@ -126,7 +126,7 @@
             "byMember": {
               "_id": "u101",
               "fullname": "Tal Tarablus",
-              "imgUrl": "https://i.pravatar.cc/150?img=12"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -148,7 +148,7 @@
             "byMember": {
               "_id": "u102",
               "fullname": "Josh Green",
-              "imgUrl": "https://i.pravatar.cc/150?img=11"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-11.jpg"
             },
             "comments": [
               {
@@ -158,7 +158,7 @@
                 "byMember": {
                   "_id": "u102",
                   "fullname": "Josh Green",
-                  "imgUrl": "https://i.pravatar.cc/150?img=11"
+                  "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-11.jpg"
                 }
               }
             ],
@@ -181,7 +181,7 @@
             "byMember": {
               "_id": "u101",
               "fullname": "Tal Tarablus",
-              "imgUrl": "https://i.pravatar.cc/150?img=12"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -214,7 +214,7 @@
             "byMember": {
               "_id": "u101",
               "fullname": "Tal Tarablus",
-              "imgUrl": "https://i.pravatar.cc/150?img=12"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
             },
             "comments": [
               {
@@ -224,7 +224,7 @@
                 "byMember": {
                   "_id": "u103",
                   "fullname": "Sarah Miller",
-                  "imgUrl": "https://i.pravatar.cc/150?img=47"
+                  "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-47.jpg"
                 }
               }
             ],
@@ -270,7 +270,7 @@
             "byMember": {
               "_id": "u102",
               "fullname": "Josh Green",
-              "imgUrl": "https://i.pravatar.cc/150?img=11"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-11.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -292,7 +292,7 @@
             "byMember": {
               "_id": "u104",
               "fullname": "Daniel Cohen",
-              "imgUrl": "https://i.pravatar.cc/150?img=13"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-13.jpg"
             },
             "comments": [
               {
@@ -302,7 +302,7 @@
                 "byMember": {
                   "_id": "u104",
                   "fullname": "Daniel Cohen",
-                  "imgUrl": "https://i.pravatar.cc/150?img=13"
+                  "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-13.jpg"
                 }
               }
             ],
@@ -325,7 +325,7 @@
             "byMember": {
               "_id": "u101",
               "fullname": "Tal Tarablus",
-              "imgUrl": "https://i.pravatar.cc/150?img=12"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -355,7 +355,7 @@
             "byMember": {
               "_id": "u101",
               "fullname": "Tal Tarablus",
-              "imgUrl": "https://i.pravatar.cc/150?img=12"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -375,7 +375,7 @@
             "byMember": {
               "_id": "u102",
               "fullname": "Josh Green",
-              "imgUrl": "https://i.pravatar.cc/150?img=11"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-11.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -392,7 +392,7 @@
         "byMember": {
           "_id": "u102",
           "fullname": "Josh Green",
-          "imgUrl": "https://i.pravatar.cc/150?img=11"
+          "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-11.jpg"
         },
         "group": {
           "id": "g101",
@@ -410,7 +410,7 @@
         "byMember": {
           "_id": "u104",
           "fullname": "Daniel Cohen",
-          "imgUrl": "https://i.pravatar.cc/150?img=13"
+          "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-13.jpg"
         },
         "group": {
           "id": "g102",
@@ -431,7 +431,7 @@
     "createdBy": {
       "_id": "u103",
       "fullname": "Sarah Miller",
-      "imgUrl": "https://i.pravatar.cc/150?img=47"
+      "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-47.jpg"
     },
     "style": {
       "backgroundImage": ""
@@ -462,22 +462,22 @@
       {
         "_id": "u101",
         "fullname": "Tal Tarablus",
-        "imgUrl": "https://i.pravatar.cc/150?img=12"
+        "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
       },
       {
         "_id": "u103",
         "fullname": "Sarah Miller",
-        "imgUrl": "https://i.pravatar.cc/150?img=47"
+        "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-47.jpg"
       },
       {
         "_id": "u105",
         "fullname": "Emily Davis",
-        "imgUrl": "https://i.pravatar.cc/150?img=44"
+        "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-44.jpg"
       },
       {
         "_id": "u106",
         "fullname": "Michael Scott",
-        "imgUrl": "https://i.pravatar.cc/150?img=68"
+        "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-68.jpg"
       }
     ],
     "columns": [
@@ -548,7 +548,7 @@
             "byMember": {
               "_id": "u103",
               "fullname": "Sarah Miller",
-              "imgUrl": "https://i.pravatar.cc/150?img=47"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-47.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -570,7 +570,7 @@
             "byMember": {
               "_id": "u105",
               "fullname": "Emily Davis",
-              "imgUrl": "https://i.pravatar.cc/150?img=44"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-44.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -601,7 +601,7 @@
             "byMember": {
               "_id": "u103",
               "fullname": "Sarah Miller",
-              "imgUrl": "https://i.pravatar.cc/150?img=47"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-47.jpg"
             },
             "comments": [
               {
@@ -611,7 +611,7 @@
                 "byMember": {
                   "_id": "u105",
                   "fullname": "Emily Davis",
-                  "imgUrl": "https://i.pravatar.cc/150?img=44"
+                  "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-44.jpg"
                 }
               }
             ],
@@ -656,7 +656,7 @@
             "byMember": {
               "_id": "u103",
               "fullname": "Sarah Miller",
-              "imgUrl": "https://i.pravatar.cc/150?img=47"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-47.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -678,7 +678,7 @@
             "byMember": {
               "_id": "u103",
               "fullname": "Sarah Miller",
-              "imgUrl": "https://i.pravatar.cc/150?img=47"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-47.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -708,7 +708,7 @@
             "byMember": {
               "_id": "u103",
               "fullname": "Sarah Miller",
-              "imgUrl": "https://i.pravatar.cc/150?img=47"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-47.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -725,7 +725,7 @@
         "byMember": {
           "_id": "u103",
           "fullname": "Sarah Miller",
-          "imgUrl": "https://i.pravatar.cc/150?img=47"
+          "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-47.jpg"
         },
         "group": {
           "id": "g202",
@@ -743,7 +743,7 @@
         "byMember": {
           "_id": "u105",
           "fullname": "Emily Davis",
-          "imgUrl": "https://i.pravatar.cc/150?img=44"
+          "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-44.jpg"
         },
         "group": {
           "id": "g201",
@@ -764,7 +764,7 @@
     "createdBy": {
       "_id": "u101",
       "fullname": "Tal Tarablus",
-      "imgUrl": "https://i.pravatar.cc/150?img=12"
+      "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
     },
     "style": {
       "backgroundImage": ""
@@ -795,22 +795,22 @@
       {
         "_id": "u101",
         "fullname": "Tal Tarablus",
-        "imgUrl": "https://i.pravatar.cc/150?img=12"
+        "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
       },
       {
         "_id": "u102",
         "fullname": "Josh Green",
-        "imgUrl": "https://i.pravatar.cc/150?img=11"
+        "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-11.jpg"
       },
       {
         "_id": "u105",
         "fullname": "Emily Davis",
-        "imgUrl": "https://i.pravatar.cc/150?img=44"
+        "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-44.jpg"
       },
       {
         "_id": "u107",
         "fullname": "Alex Morgan",
-        "imgUrl": "https://i.pravatar.cc/150?img=52"
+        "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-52.jpg"
       }
     ],
     "columns": [
@@ -881,7 +881,7 @@
             "byMember": {
               "_id": "u101",
               "fullname": "Tal Tarablus",
-              "imgUrl": "https://i.pravatar.cc/150?img=12"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -903,7 +903,7 @@
             "byMember": {
               "_id": "u105",
               "fullname": "Emily Davis",
-              "imgUrl": "https://i.pravatar.cc/150?img=44"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-44.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -934,7 +934,7 @@
             "byMember": {
               "_id": "u107",
               "fullname": "Alex Morgan",
-              "imgUrl": "https://i.pravatar.cc/150?img=52"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-52.jpg"
             },
             "comments": [
               {
@@ -944,7 +944,7 @@
                 "byMember": {
                   "_id": "u101",
                   "fullname": "Tal Tarablus",
-                  "imgUrl": "https://i.pravatar.cc/150?img=12"
+                  "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
                 }
               }
             ],
@@ -967,7 +967,7 @@
             "byMember": {
               "_id": "u105",
               "fullname": "Emily Davis",
-              "imgUrl": "https://i.pravatar.cc/150?img=44"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-44.jpg"
             },
             "comments": [],
             "checklists": [
@@ -1024,7 +1024,7 @@
             "byMember": {
               "_id": "u101",
               "fullname": "Tal Tarablus",
-              "imgUrl": "https://i.pravatar.cc/150?img=12"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-12.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -1047,7 +1047,7 @@
             "byMember": {
               "_id": "u102",
               "fullname": "Josh Green",
-              "imgUrl": "https://i.pravatar.cc/150?img=11"
+              "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-11.jpg"
             },
             "comments": [],
             "checklists": [],
@@ -1064,7 +1064,7 @@
         "byMember": {
           "_id": "u105",
           "fullname": "Emily Davis",
-          "imgUrl": "https://i.pravatar.cc/150?img=44"
+          "imgUrl": "https://res.cloudinary.com/cvkpdprz/image/upload/monday/avatars/demo-44.jpg"
         },
         "group": {
           "id": "g302",

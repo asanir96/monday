@@ -9,6 +9,7 @@ import { findTask } from './TaskDetails'
 import { InlineEdit } from './InlineEdit'
 import { DynamicColumn } from './DynamicColumn'
 import { TaskTabs } from './TaskTabs'
+import { Icon } from './Icon'
 
 // A Kanban card's task, like monday: a centered popup with the task's values on the left and the
 // same tabs as the table's side panel on the right. /board/:boardId/views/:viewId/task/:taskId
@@ -60,7 +61,7 @@ export function TaskModal() {
     return (
         <div className="task-modal-overlay" onMouseDown={onOverlayMouseDown}>
             <article className="task-modal">
-                <button className="btn-close" title="Close" aria-label="Close" onClick={onClose}>✕</button>
+                <button className="btn-close" title="Close" aria-label="Close" onClick={onClose}><Icon name="close" section="menu" /></button>
 
                 <section className="task-values">
                     <InlineEdit className="task-modal-title" value={task.title} placeholder="Item name" onSave={onRenameTask} />
