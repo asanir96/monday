@@ -135,7 +135,8 @@ function getDynamicField(cmp) {
         'PriorityPicker': 'priority',
         'DatePicker': 'dueDate',
         'TaskText': 'description',
-        'TaskFile': 'files'
+        'TaskFile': 'files',
+        'Timeline':'timeline'
     }
 
     return cmpFieldMap[cmp]
@@ -151,7 +152,8 @@ function getDynamicClassName(cmp) {
         'text': 'status',
         'files': 'status',
         'number': 'status',
-        'members': 'owner'
+        'members': 'owner',
+        'timeline':'status'
     }
 
     return cmpFieldMap[cmp]

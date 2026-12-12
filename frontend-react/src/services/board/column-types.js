@@ -27,7 +27,7 @@ export const COLUMN_TYPES = [
         title: 'Timeline',
         icon: { name: 'timeline', section: 'columnPicker', isMondayImg: false },
         section: 'useful',
-        isAvailable: false
+        isAvailable: true
     },
     {
         type: 'text',

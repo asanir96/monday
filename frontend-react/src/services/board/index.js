@@ -263,7 +263,7 @@ export const columnTypeOptions = [
 
 // The column types the table has a cell for (same list as getDynamicClassName in TaskList / TaskPreview / GroupPreview).
 // The others (timeline) aren't drawn yet
-const SHOWN_COLUMN_TYPES = ['status', 'labels', 'priority', 'date', 'text', 'files', 'number', 'members']
+const SHOWN_COLUMN_TYPES = ['status', 'labels', 'priority', 'date', 'text', 'files', 'number', 'members','timeline']
 
 export function getStatusOption(statusId) {
     return statusOptions.find(option => option.id === statusId) || EMPTY_STATUS
@@ -529,7 +529,7 @@ function _getDefaultColumnValues(columnType) {
         priority: '',
         // One label id, like status (the board's labels)
         labels: '',
-        timeline: { startDate: '', endDate: '' }
+        timeline: { startDate: null, endDate: null }
     }
     return defaultValByType[columnType]
 }
