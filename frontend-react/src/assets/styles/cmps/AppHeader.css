@@ -10,7 +10,17 @@
     /* The header has no background of its own: it sits on the app surface (--allgrey-background-color) */
     .user-avatar-icon {
         height: 32px;
-        width: 32px
+        width: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .user-avatar-initials {
+        display: grid;
+        place-items: center;
+        background-color: var(--primary-color);
+        color: var(--text-color-on-primary);
+        font-size: 13px;
     }
 
     .header-start {

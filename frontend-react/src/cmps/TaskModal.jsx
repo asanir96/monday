@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { useSelector } from 'react-redux'
 
-import { getShownColumns } from '../services/board'
+import { getShownColumns, getGroupColor } from '../services/board'
 import { updateTask } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { findTask } from './TaskDetails'
@@ -70,7 +70,7 @@ export function TaskModal() {
                     <dl className="value-rows">
                         <div className="value-row">
                             <dt>Group</dt>
-                            <dd className="group-value" style={{ '--group-color': group.style?.color || '#c4c4c4' }}>{group.title}</dd>
+                            <dd className="group-value" style={{ '--group-color': getGroupColor(group) }}>{group.title}</dd>
                         </div>
                         <div className="value-row">
                             <dt>Name</dt>

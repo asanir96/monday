@@ -10,7 +10,7 @@ import { TaskList } from './TaskList'
 
 import { GroupHeader } from './GroupHeader'
 import { LabelSummary } from './LabelSummary'
-import { statusOptions, priorityOptions, getShownColumns } from '../services/board'
+import { statusOptions, priorityOptions, getShownColumns, getGroupColor } from '../services/board'
 import { NumbersSummary } from './NumbersSummary'
 
 // idx: the group's place in the board - the drag and drop needs it
@@ -50,7 +50,7 @@ export function GroupPreview({ group, idx, tasksToShow = group.tasks, isForcedCo
                     className={`group-preview${snapshot.isDragging ? ' is-dragging' : ''}`}
                     ref={provided.innerRef}
                     {...provided.draggableProps}
-                    style={getDragStyle({ ...provided.draggableProps.style, '--group-color': group.style?.color || '#c4c4c4' }, snapshot)}
+                    style={getDragStyle({ ...provided.draggableProps.style, '--group-color': getGroupColor(group) }, snapshot)}
                 >
                     <Popover
                         isOpen={isMenuOpen}
