@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { getKanbanColumns, getKanbanSettings, getShownColumns } from '../services/board'
 import { updateView } from '../store/actions/board.actions'
@@ -55,18 +55,17 @@ export function KanbanSettings({ board, view, onClose }) {
             </header>
 
             <SettingsSection title="Kanban" isOpen={openSection === 'kanban'} onToggle={() => onToggleSection('kanban')}>
-                <label className="field">
-                    <span>Kanban Column</span>
-                    <select name="columnId" value={settings.columnId} onChange={handleChange}>
-                        {getKanbanColumns(board).map(column => (
-                            <option key={column.id} value={column.id}>{column.title}</option>
-                        ))}
-                    </select>
-                </label>
-                <label className="checkbox">
-                    <input type="checkbox" name="isBatteryShown" checked={settings.isBatteryShown} onChange={handleChange} />
+                <div className="field">
+                    <span className="field-label">Kanban Column</span>
+                    <ColumnSelect
+                        columns={getKanbanColumns(board)}
+                        value={settings.columnId}
+                        onSelect={columnId => onUpdateSettings({ columnId })} />
+                </div>
+                {/* Like monday: each option under the column sits below a divider */}
+                <SettingsCheckbox className="settings-field" name="isBatteryShown" checked={settings.isBatteryShown} onChange={handleChange}>
                     Show battery
-                </label>
+                </SettingsCheckbox>
             </SettingsSection>
 
             <SettingsSection title="Customize your Kanban card" isOpen={openSection === 'card'} onToggle={() => onToggleSection('card')}>
@@ -106,14 +105,12 @@ export function KanbanSettings({ board, view, onClose }) {
                     </div>
                 </div>
 
-                <label className="checkbox">
-                    <input type="checkbox" name="isColumnNameShown" checked={settings.isColumnNameShown} onChange={handleChange} />
+                <SettingsCheckbox name="isColumnNameShown" checked={settings.isColumnNameShown} onChange={handleChange}>
                     Show column name
-                </label>
-                <label className="checkbox">
-                    <input type="checkbox" name="isCoverImageShown" checked={settings.isCoverImageShown} onChange={handleChange} />
+                </SettingsCheckbox>
+                <SettingsCheckbox name="isCoverImageShown" checked={settings.isCoverImageShown} onChange={handleChange}>
                     Display cover image
-                </label>
+                </SettingsCheckbox>
             </SettingsSection>
         </aside>
     )
@@ -149,5 +146,76 @@ function ColumnChip({ column, onToggleCardColumn }) {
             {type === 'files' && <Icon name="file" section="emptyCell" />}
             <span className="chip-title">{column.title}</span>
         </button>
+    )
+}
+
+// monday's dropdown: a 40px field with the column's type icon, and a menu of the columns under it
+function ColumnSelect({ columns, value, onSelect }) {
+    const [isOpen, setIsOpen] = useState(false)
+    const selectRef = useRef()
+    const selectedColumn = columns.find(column => column.id === value)
+
+    // Close on a click outside or on Escape
+    useEffect(() => {
+        if (!isOpen) return
+        function onDocMouseDown(ev) {
+            if (!selectRef.current.contains(ev.target)) setIsOpen(false)
+        }
+        function onDocKeyDown(ev) {
+            if (ev.key === 'Escape') setIsOpen(false)
+        }
+        document.addEventListener('mousedown', onDocMouseDown)
+        document.addEventListener('keydown', onDocKeyDown)
+        return () => {
+            document.removeEventListener('mousedown', onDocMouseDown)
+            document.removeEventListener('keydown', onDocKeyDown)
+        }
+    }, [isOpen])
+
+    function onSelectColumn(columnId) {
+        setIsOpen(false)
+        if (columnId !== value) onSelect(columnId)
+    }
+
+    return (
+        <div className={`column-select${isOpen ? ' open' : ''}`} ref={selectRef}>
+            <button className="select-trigger" aria-haspopup="listbox" aria-expanded={isOpen} onClick={() => setIsOpen(prevIsOpen => !prevIsOpen)}>
+                {selectedColumn && <ColumnTypeIcon column={selectedColumn} />}
+                <span className="select-value">{selectedColumn?.title}</span>
+                <Icon name="chevronDown" section="boardHeader" className="select-chevron" />
+            </button>
+
+            {isOpen && (
+                <ul className="select-menu" role="listbox">
+                    {columns.map(column => (
+                        <li key={column.id} role="option" aria-selected={column.id === value}>
+                            <button className={`select-option${column.id === value ? ' selected' : ''}`} onClick={() => onSelectColumn(column.id)}>
+                                <ColumnTypeIcon column={column} />
+                                <span className="select-value">{column.title}</span>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    )
+}
+
+// The Kanban columns are all label columns, which monday marks with its green status icon
+function ColumnTypeIcon({ column }) {
+    const name = LABEL_TYPES.includes(column.type) ? 'status' : column.type
+    return <Icon name={name} section="columnPicker" className="column-type-icon" />
+}
+
+// monday's checkbox: a 16px box that turns blue with a white check
+function SettingsCheckbox({ name, checked, onChange, className = '', children }) {
+    return (
+        <label className={`checkbox ${className}`}>
+            <span className="checkbox-box">
+                <input type="checkbox" name={name} checked={checked} onChange={onChange} />
+                <Icon name="check" section="kanbanSettings" className="checkbox-check" />
+            </span>
+            {children}
+        </label>
     )
 }
