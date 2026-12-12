@@ -13,25 +13,32 @@
         box-shadow: -10px 5px 5px 1px white;
     }
 
+    /* monday's spacing inside the card (monday-table-collapsed-group-rest.json), from the card's outer left edge:
+       the arrow 11px in and 8px down, the name 34px in and 4px down, the item count 40px in and 32px down */
     .group-header {
         display: grid;
-        gap: 0.25rem;
-        justify-content: center;
-        justify-items: center;
-        align-content: center;
-        align-items: center;
-        grid-template-columns: min-content max-content 1fr;
-        padding-inline-start: 0;
+        /* the name takes the rest of the cell, so it only cuts off (…) when it really doesn't fit */
+        grid-template-columns: min-content minmax(0, 1fr);
+        align-content: start;
+        align-items: start;
+        justify-items: start;
+        column-gap: 0;
+        padding-block-start: 4px;
 
         .btn-icon,
         .popover-wrapper {
             grid-row: 1;
         }
 
+        .group-title {
+            margin-inline-start: -1px;
+        }
+
         .task-count {
             grid-row: 2;
             grid-column: 2/3;
-            justify-self: start
+            margin-block-start: -2px;
+            margin-inline-start: 5px;
         }
 
     }
@@ -46,7 +53,7 @@
 
     .group-header {
         height: auto;
-        padding-inline-start: 0;
+        padding-inline-start: 9px;
         margin-block: -1px 0;
     }
 }
@@ -68,4 +75,22 @@
 
 .task-list.collapsed .btn-group-menu {
     /* position: absolute; */
+}
+
+/* monday's soft shadow under a collapsed card */
+.task-list.collapsed thead tr {
+    box-shadow: 0 8px 8px -8px rgb(0 0 0 / 0.1);
+}
+
+/* monday's number summary: the total over a small "sum", short enough to keep a collapsed card at 60px */
+.number-summary {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--secondary-text-color);
+
+    & > div {
+        font-size: 14px;
+        line-height: 16px;
+        color: var(--primary-text-color);
+    }
 }
