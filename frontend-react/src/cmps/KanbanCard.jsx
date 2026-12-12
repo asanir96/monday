@@ -24,11 +24,19 @@ export function KanbanCard({ task, group, board, viewId, settings, isOverlay = f
         .map(columnId => board.columns.find(column => column.id === columnId))
         .filter(Boolean)
 
+    // "Display cover image" in the view settings: the task's first image file tops the card
+    const coverFile = settings.isCoverImageShown && board.columns
+        .filter(column => column.type === 'files')
+        .flatMap(column => task.values[column.id] || [])
+        .find(file => file.type?.startsWith('image/') && file.url)
+
     return (
         <article
             className={`kanban-card${isOverlay ? ' is-overlay' : ''}`}
             onClick={() => navigate(`/board/${board._id}/views/${viewId}/task/${task.id}`)}
         >
+            {coverFile && <img className="card-cover" src={coverFile.url} alt={coverFile.name} loading="lazy" />}
+
             {/* Like monday: the title renames in place, the rest of the card opens the task.
                 Typing in the rename input (selecting text, Space) doesn't drag the card */}
             <h4

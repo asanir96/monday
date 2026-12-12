@@ -49,6 +49,14 @@
         }
     }
 
+    .card-cover {
+        width: 100%;
+        max-height: 160px;
+        border-radius: var(--border-radius-small);
+
+        object-fit: cover;
+    }
+
     .card-chips {
         display: flex;
         flex-wrap: wrap;
