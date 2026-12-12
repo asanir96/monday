@@ -50,14 +50,35 @@
         grid-column: 2;
         justify-self: start;
         align-self: flex-start;
+        /* monday's small secondary button (monday-table-add-group-hover.json): 32px, 4px 8px, 14px/22px,
+           a 20px "+" icon 8px before the text */
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-small);
+        height: 32px;
         margin: 0;
-        padding: .4rem .8rem;
-        border: 1px solid var(--ui-border-color);
+        padding: 4px 8px;
+        border: var(--border-width) solid var(--ui-border-color);
         border-radius: var(--border-radius-small);
         background: none;
 
-        &:not(.coming-soon):hover {
+        color: var(--primary-text-color);
+        font-size: var(--font-size-subtext);
+        line-height: 22px;
+
+        transition: transform 0.07s;
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        &:hover {
             background-color: var(--primary-background-hover-color);
+        }
+
+        &:active {
+            transform: scale(0.95);
         }
     }
 
@@ -98,25 +119,41 @@
         min-width: 236px;
     }
 
+    /* monday's opens level with its ⋯ box, 1px inside its right edge (the box ends 4px before the wrapper's edge).
+       The card has no padding of its own: its sections carry the 8px, like monday's ds-menu */
     .popover.group-menu {
+        top: 0;
+        inset-inline-start: calc(100% - 5px);
         min-width: 264px;
+        padding: 0;
         box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 17px 6px;
+
+        .menu-section {
+            padding: var(--spacing-small);
+        }
+
+        /* monday's older menu here: 16px icons (the row menu's are 18px) */
+        .menu-item .icon {
+            width: 16px;
+            height: 16px;
+        }
     }
 
-    /* monday's menu item: 32px, 4px 8px, 14px/20px in the main text color - Delete too (monday's isn't red) */
+    /* monday's menu item: 32px, 4px 8px, 14px/24px in the main text color - Delete too (monday's isn't red).
+       No border, like monday's (Popover.css) */
     .menu-item {
         display: block;
         width: 100%;
         min-height: 32px;
         margin: 0;
         padding: 4px 8px;
-        border: var(--border-width) solid transparent;
+        border: 0;
         border-radius: var(--border-radius-small);
         background: none;
 
         color: var(--primary-text-color);
         font-size: 14px;
-        line-height: 20px;
+        line-height: 24px;
         text-align: start;
 
         &:not(.coming-soon):hover {
@@ -197,14 +234,30 @@
     }
 
     /* The ⋯ button only shows when hovering the header (or while its menu is open) */
+    /* monday's: a white 24px box with the ⋯ in the main text color (monday-table-group-hover-group-title.json,
+       .group-menu--three-dots-style), 4px from the gutter's edge */
     .btn-group-menu {
+        width: 24px;
+        height: 24px;
         margin-inline-start: auto;
         margin-inline-end: 4px;
+        padding-bottom: 2px;
+        background-color: var(--primary-background-color);
+
+        color: var(--primary-text-color);
+        font-size: 14px;
+
         opacity: 0;
     }
 
     .popover-wrapper:has(.popover) .btn-group-menu {
         opacity: 1;
+    }
+
+    /* monday-table-group-menu-box-hover.json: the box turns the layout border grey, the dots stay dark.
+       As heavy as the shared btn-icon hover (its :not counts two classes), and later, so it wins */
+    .popover-wrapper .btn-icon.btn-group-menu:hover {
+        background-color: var(--layout-border-color);
     }
 
     >.popover-wrapper {
@@ -397,10 +450,10 @@
             opacity: 0;
         }
 
-        /* Last column - open the menu towards the left so it stays on screen */
+        /* Like monday's row menu: from the ⋯'s left edge (centered in the cell), 6px under it */
         .popover {
-            inset-inline-start: 0;
-            inset-inline-end: 0;
+            top: calc(100% + 6px);
+            inset-inline-start: calc(50% - 1.75rem / 2);
             z-index: 4;
 
             >* {
@@ -549,9 +602,32 @@
     z-index: 2;
 }
 
-/* A dragged group covers what's under it with the board's own background */
+/* A dragged group covers what's under it with the board's own background. Like monday's (monday-table-group-drag-findings.json):
+   faded to 0.8 and tilted 1deg (GroupPreview's getDragStyle), no shadow */
 .group-preview.is-dragging {
     background-color: var(--primary-background-color);
+    opacity: 0.8;
+}
+
+/* Where the dragged group would land (GroupList's dropSlot): monday's dashed slot, white with a 4px corner, in the
+   gap the other groups open - it starts in the dragged group's own place. The library's placeholder sits at the
+   list's end, hidden, so it can't be it. Lined up with the cards, after the 44px gutter */
+.group-list-groups.group-dragging {
+    position: relative;
+
+    .group-drop-slot {
+        position: absolute;
+        inset-inline: 44px 0;
+        border: var(--border-width) dashed var(--ui-border-color);
+        border-radius: var(--border-radius-small);
+        background-color: var(--primary-background-color);
+        transition: top 0.2s ease;
+    }
+}
+
+/* monday's collapsed group card is 60px (its 74px slot less the 14px gap) */
+.group-list-groups>.group-preview .task-list.collapsed {
+    height: 60px;
 }
 
 .task-list .task-preview {
@@ -708,8 +784,8 @@ body.is-dragging-column {
     font-size: 14px;
     line-height: 20px;
 
-    /* The name's edit box spans the whole cell (up to the Open button), like monday's: hovering anywhere in the
-       cell outlines it, and while editing it keeps the outline (blue). Same size in both states, so nothing jumps */
+    /* The name never gets a box of its own, like monday's: hovering only tints the row, and while editing the whole
+       cell is outlined (below) around a borderless white input. Same size in both states, so nothing jumps */
     .task-title {
         flex: 1 1 auto;
         min-width: 0;
@@ -721,6 +797,11 @@ body.is-dragging-column {
         white-space: nowrap;
         font-size: inherit;
         line-height: 20px;
+
+        &:not(.editing):hover,
+        &.editing {
+            border-color: transparent;
+        }
 
         &.editing {
             width: 100%;
@@ -776,10 +857,16 @@ body.is-dragging-column {
     background-color: var(--task-row-hover-color);
 }
 
-/* Hovering the name's cell: the box is outlined and filled, on top of the row's grey */
-.task-list .cell-title:hover .task-title:not(.editing) {
-    border-color: var(--ui-border-color);
+/* While the name is edited, monday outlines its whole cell: 1px blue, 2px along the bottom
+   (monday-table-title-editing.json, .itemBorderActive). The cell itself stays white inside the grey row;
+   the extra .task-preview .cell outweighs the row rules above */
+.task-list .task-preview .cell.cell-title:has(.task-title.editing) {
     background-color: var(--primary-background-color);
+    box-shadow:
+        inset 1px 0 0 0 var(--primary-color),
+        inset -1px 0 0 0 var(--primary-color),
+        inset 0 1px 0 0 var(--primary-color),
+        inset 0 -2px 0 0 var(--primary-color);
 }
 
 

@@ -6,7 +6,8 @@ import { Popover } from './Popover'
 import { Icon } from './Icon'
 import { updateBoardOptimistic } from '../store/actions/board.actions'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
-import { makeId, getInitials } from '../services/util.service'
+import { makeId } from '../services/util.service'
+import { MemberAvatar } from './MemberAvatar'
 import { Tooltip } from '@mui/material'
 import { debounce } from '../services/util.service'
 import { useEffectUpdate } from '../customHooks/useEffectUpdate'
@@ -108,7 +109,7 @@ export function BoardMembers({ board }) {
                         aria-expanded={openPopover === 'members'}
                     >
                         {shownMembers.map(member => (
-                            <MemberAvatar key={member._id} member={member} />
+                            <MemberAvatar key={member._id} member={member} initialsClassName="initials" />
                         ))}
                         {hiddenCount > 0 && <span className="members-more">+{hiddenCount}</span>}
                     </button>
@@ -161,7 +162,7 @@ function MemberList({ members }) {
         <ul className="member-list">
             {members.map(member => (
                 <li key={member._id}>
-                    <MemberAvatar member={member} />
+                    <MemberAvatar member={member} initialsClassName="initials" />
                     <span>{member.fullname}</span>
                 </li>
             ))}
@@ -183,7 +184,7 @@ function UserList({ users, onInvite, board }) {
 
                 return <li key={user._id}>
                     <div className='user-preview'>
-                        <MemberAvatar member={user} />
+                        <MemberAvatar member={user} initialsClassName="initials" />
                         <Tooltip title={user.fullname}><div className='user-fullname'>{user.fullname}</div></Tooltip>
                         <Tooltip title={user.username}><div className='user-username'>Username: {user.username}</div></Tooltip>
                     </div>
@@ -204,9 +205,3 @@ function UserList({ users, onInvite, board }) {
     )
 }
 
-function MemberAvatar({ member }) {
-    if (member.imgUrl) {
-        return <img className="member-avatar" src={member.imgUrl} alt={member.fullname} title={member.fullname} />
-    }
-    return <span className="member-avatar initials" title={member.fullname}>{getInitials(member.fullname)}</span>
-}

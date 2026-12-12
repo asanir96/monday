@@ -37,7 +37,7 @@ export function getEmptyBoard() {
                 title: 'New group',
                 archivedAt: null,
                 tasks: [],
-                style: {},
+                style: { color: groupColors[0] },
             },
         ],
         activities: [],
@@ -85,6 +85,7 @@ export function getKanbanSettings(view, board) {
         labelOrder: [],
         isColumnNameShown: false,
         isBatteryShown: true,
+        isCoverImageShown: false,
         columnLimits: {}, // { labelId: maximum tasks } - set from a column's menu
         ...view.kanban,
     }
@@ -219,6 +220,16 @@ export const groupColors = [
     '#579bfc', '#00c875', '#fdab3d', '#e2445c', '#a25ddc', '#ffcb00',
     '#037f4c', '#bb3354', '#ff642e', '#66ccff', '#784bd1', '#9cd326',
 ]
+
+// A group's color. Groups saved without one (older boards, the demo data) get one picked from their id,
+// so it stays the same on every visit instead of showing gray
+export function getGroupColor(group) {
+    if (group?.style?.color) return group.style.color
+    const id = group?.id || ''
+    let hash = 0
+    for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0
+    return groupColors[hash % groupColors.length]
+}
 
 // Task status values (stored on task.status) -> display title + color
 export const statusOptions = [

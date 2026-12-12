@@ -1,4 +1,4 @@
-import { getInitials } from '../services/util.service'
+import { MemberAvatar } from './MemberAvatar'
 
 const MAX_AVATARS = 2
 
@@ -13,9 +13,7 @@ export function TaskMembers({ value = [], members = [] }) {
         <>
             {!owners.length && <img className="avatar avatar-empty" src="/img/person-column.svg" alt="" title="No owner" />}
             {owners.slice(0, MAX_AVATARS).map(member => (
-                member.imgUrl
-                    ? <img key={member._id} className="avatar" src={member.imgUrl} alt={member.fullname} title={member.fullname} />
-                    : <span key={member._id} className="avatar avatar-placeholder" title={member.fullname}>{getInitials(member.fullname)}</span>
+                <MemberAvatar key={member._id} member={member} className="avatar" initialsClassName="avatar-placeholder" />
             ))}
             {owners.length > MAX_AVATARS && <span className="avatar avatar-more">+{owners.length - MAX_AVATARS}</span>}
         </>

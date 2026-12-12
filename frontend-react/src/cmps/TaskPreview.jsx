@@ -7,6 +7,7 @@ import { showErrorMsg } from '../services/event-bus.service'
 import { InlineEdit } from './InlineEdit'
 import { DynamicColumn } from './DynamicColumn'
 import { Popover } from './Popover'
+import { Icon } from './Icon'
 import { useSelector } from 'react-redux'
 import { boardService, columnTypeOptions } from '../services/board'
 // One task row. Title is editable, status, priority + due date have pickers; owner is display-only for now (picker comes later)
@@ -57,7 +58,7 @@ export function TaskPreview({ task, idx, groupId }) {
                     className={`task-row task-preview${snapshot.isDragging ? ' is-dragging' : ''}${snapshot.isDropAnimating ? ' is-dropping' : ''}`}
                     ref={provided.innerRef}
                     {...provided.draggableProps}
-                    style={getDragStyle(provided.draggableProps.style, snapshot.isDragging)}
+                    style={getDragStyle(provided.draggableProps.style, snapshot)}
 
                     {...provided.dragHandleProps}>
 
@@ -72,7 +73,7 @@ export function TaskPreview({ task, idx, groupId }) {
                             }
                         >
 
-                            <button className="menu-item danger" onClick={onRemoveTask}>Delete item</button>
+                            <button className="menu-item" onClick={onRemoveTask}><Icon name="delete" section="menu" />Delete item</button>
                         </Popover>
                     </td>
 
@@ -111,7 +112,11 @@ export function TaskPreview({ task, idx, groupId }) {
 
 const TITLE_STICKY_LEFT = 38 // .cell-title's sticky `left` (GroupList.css)
 
-function getDragStyle(style, isDragging) {
+// (Same as GroupPreview's) Like monday (and our Kanban), a drop lands at once: the library calls onDragEnd only after its drop
+// animation, so with the animation the new order showed up to half a second late. A near-zero duration
+// skips it (the library's documented way - 0 would never fire the transitionend it waits for)
+function getDragStyle(style, { isDragging, isDropAnimating }) {
+    if (isDropAnimating) return { ...style, transitionDuration: '0.001s' }
     if (!isDragging || style.left === undefined) return style
     const scroller = document.querySelector('.group-list').getBoundingClientRect()
     const visibleLeft = scroller.left + TITLE_STICKY_LEFT // where the Task cell sits at rest

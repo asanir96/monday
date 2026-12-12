@@ -2,13 +2,14 @@ import { useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { useSelector } from 'react-redux'
 
-import { getShownColumns } from '../services/board'
+import { getShownColumns, getGroupColor } from '../services/board'
 import { updateTask } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { findTask } from './TaskDetails'
 import { InlineEdit } from './InlineEdit'
 import { DynamicColumn } from './DynamicColumn'
 import { TaskTabs } from './TaskTabs'
+import { Icon } from './Icon'
 
 // A Kanban card's task, like monday: a centered popup with the task's values on the left and the
 // same tabs as the table's side panel on the right. /board/:boardId/views/:viewId/task/:taskId
@@ -60,7 +61,7 @@ export function TaskModal() {
     return (
         <div className="task-modal-overlay" onMouseDown={onOverlayMouseDown}>
             <article className="task-modal">
-                <button className="btn-close" title="Close" aria-label="Close" onClick={onClose}>✕</button>
+                <button className="btn-close" title="Close" aria-label="Close" onClick={onClose}><Icon name="close" section="menu" /></button>
 
                 <section className="task-values">
                     <InlineEdit className="task-modal-title" value={task.title} placeholder="Item name" onSave={onRenameTask} />
@@ -69,7 +70,7 @@ export function TaskModal() {
                     <dl className="value-rows">
                         <div className="value-row">
                             <dt>Group</dt>
-                            <dd className="group-value" style={{ '--group-color': group.style?.color || '#c4c4c4' }}>{group.title}</dd>
+                            <dd className="group-value" style={{ '--group-color': getGroupColor(group) }}>{group.title}</dd>
                         </div>
                         <div className="value-row">
                             <dt>Name</dt>

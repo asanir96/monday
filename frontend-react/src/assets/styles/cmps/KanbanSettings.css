@@ -1,21 +1,41 @@
+/* Values from monday's Kanban "Widget settings" drawer (read from monday.com, Dec 2026) */
 .kanban-settings {
     display: flex;
     flex-direction: column;
-    width: 360px;
-    padding: var(--spacing-medium) var(--spacing-large);
-    border-inline-start: 1px solid var(--layout-border-color);
+    gap: 12px;
+    width: 400px;
+    padding: var(--spacing-medium);
+    border-inline-start: var(--border-width) solid var(--ui-border-color);
     background-color: var(--primary-background-color);
 
     overflow-y: auto;
+
+    /* The app's global button style (forms.css) pads and spaces every button: none of that here */
+    & button {
+        margin: 0;
+        padding: 0;
+    }
 
     .settings-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        padding-inline-start: var(--spacing-small);
 
         > h3 {
+            display: flex;
+            align-items: center;
+            gap: 4px;
             margin: 0;
-            font-size: var(--font-size-h4);
+
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 24px;
+
+            .icon {
+                width: 18px;
+                height: 18px;
+            }
         }
     }
 
@@ -35,82 +55,377 @@
         }
     }
 
+    /* Each section is a bordered box whose title bar opens it; the open one's bar turns grey */
     .settings-section {
-        display: flex;
-        flex-direction: column;
-        gap: var(--spacing-small);
-        padding-block: var(--spacing-medium);
-        border-block-end: 1px solid var(--layout-border-color);
+        border: var(--border-width) solid var(--layout-border-color);
+        border-radius: var(--border-radius-medium);
 
-        > h4 {
-            margin: 0;
-            font-size: 16px;
+        font-size: 14px;
+        line-height: 20px;
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 38px;
+            padding-inline: var(--spacing-medium) 12px;
+            border: none;
+            border-radius: var(--border-radius-medium);
+            background: none;
+
+            color: var(--primary-text-color);
+            font-size: 14px;
+            line-height: 21px;
+            text-align: start;
+
+            &:hover {
+                background-color: var(--primary-background-hover-color);
+            }
+        }
+
+        .section-chevron {
+            width: 16px;
+            height: 16px;
+
+            color: var(--primary-text-color);
+        }
+
+        &.open .section-title {
+            border-end-start-radius: 0;
+            border-end-end-radius: 0;
+            background-color: var(--primary-background-hover-color);
+
+            .section-chevron {
+                transform: rotate(180deg);
+            }
+        }
+
+        .section-content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-medium);
+            padding: var(--spacing-medium);
         }
     }
 
     .field {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: var(--spacing-small);
 
-        > select {
-            height: 32px;
-            padding-inline: var(--spacing-small);
-            border: 1px solid var(--ui-border-color);
-            border-radius: var(--border-radius-small);
+        .field-label {
+            line-height: 21px;
         }
     }
 
+    /* monday's dropdown (values read from monday's Widget settings) */
+    .column-select {
+        position: relative;
+
+        .select-trigger {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 40px;
+            padding: 2px 8px 2px 17px;
+            border: var(--border-width) solid var(--ui-border-color);
+            border-radius: var(--border-radius-small);
+            background-color: var(--primary-background-color);
+
+            color: var(--primary-text-color);
+            font-size: 14px;
+            line-height: 14px;
+            text-align: start;
+
+            cursor: pointer;
+
+            &:hover {
+                border-color: var(--primary-text-color);
+            }
+        }
+
+        &.open .select-trigger {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.5px var(--primary-color);
+        }
+
+        .select-value {
+            flex-grow: 1;
+            margin-inline-start: 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .select-chevron {
+            width: 20px;
+            height: 20px;
+
+            color: var(--icon-color);
+        }
+
+        &.open .select-chevron {
+            transform: rotate(180deg);
+        }
+
+        .column-type-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+
+            > svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+
+        .select-menu {
+            position: absolute;
+            inset-inline: 0;
+            top: 100%;
+            z-index: 10;
+            margin: 8px 0 0;
+            padding: 4px 0;
+            border-radius: var(--border-radius-small);
+            background-color: var(--primary-background-color);
+            box-shadow: var(--box-shadow-small);
+
+            list-style: none;
+        }
+
+        .select-option {
+            display: flex;
+            align-items: center;
+            width: calc(100% - 16px);
+            height: 40px;
+            margin-inline: var(--spacing-small);
+            padding: var(--spacing-small);
+            border: none;
+            border-radius: var(--border-radius-small);
+            background: none;
+
+            color: var(--primary-text-color);
+            font-size: 14px;
+            line-height: 14px;
+            text-align: start;
+
+            cursor: pointer;
+
+            &:hover {
+                background-color: var(--primary-background-hover-color);
+            }
+
+            &.selected {
+                background-color: var(--primary-selected-color);
+            }
+        }
+    }
+
+    /* monday's checkbox: 16px, a thin grey border, blue with a white check when on */
     .checkbox {
         display: flex;
         align-items: center;
         gap: var(--spacing-small);
 
+        line-height: 20px;
+
         cursor: pointer;
+
+        /* An option under the Kanban column sits below a divider */
+        &.settings-field {
+            padding-block-start: var(--spacing-medium);
+            border-block-start: var(--border-width) solid var(--ui-border-color);
+        }
+    }
+
+    .checkbox-box {
+        position: relative;
+        display: flex;
+        flex-shrink: 0;
+
+        > input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            border: var(--border-width) solid var(--ui-border-color);
+            border-radius: 2px;
+            background-color: var(--primary-background-color);
+
+            appearance: none;
+            cursor: pointer;
+
+            &:checked {
+                border-color: transparent;
+                background-color: var(--primary-color);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--primary-color);
+                outline-offset: 1px;
+            }
+        }
+
+        .checkbox-check {
+            position: absolute;
+            inset: 1px;
+            display: none;
+            width: 14px;
+            height: 14px;
+
+            color: var(--text-color-on-primary);
+
+            pointer-events: none;
+
+            > svg {
+                width: 14px;
+                height: 14px;
+            }
+        }
+
+        > input:checked + .checkbox-check {
+            display: flex;
+        }
     }
 
     .hint {
         margin: 0;
-        color: var(--secondary-text-color);
-        font-size: var(--font-size-subtext);
+        font-size: 14px;
+        line-height: 21px;
     }
 
     .column-chips {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--spacing-small);
+        gap: 8px;
+
+        &:empty {
+            display: none;
+        }
     }
 
+    /* monday's column chips: 24px, a thin solid border, small grey text, the column type's icon first */
     .column-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        max-width: 100%;
         height: 24px;
-        padding-inline: var(--spacing-small);
-        border: 1px dashed var(--ui-border-color);
+        padding-inline: 4px;
+        border: var(--border-width) solid var(--ui-border-color);
         border-radius: var(--border-radius-small);
-        background: none;
+        background-color: var(--primary-background-color);
+        overflow: hidden;
 
         color: var(--secondary-text-color);
+        font-size: 14px;
+        line-height: 16px;
 
         cursor: pointer;
 
-        &.on-card {
-            border-style: solid;
+        &:hover {
             background-color: var(--primary-background-hover-color);
-
-            color: var(--primary-text-color);
         }
+
+        .icon {
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+        }
+
+        .chip-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Label columns: a grey bar down the chip's left edge instead of an icon */
+        &.status,
+        &.priority,
+        &.labels {
+            gap: 4px;
+            padding-inline-start: 0;
+        }
+
+        .label-bar {
+            align-self: stretch;
+            width: 4px;
+            background-color: var(--ui-border-color);
+        }
+
+        .number-box {
+            display: flex;
+            align-items: center;
+            height: 16px;
+            padding-inline: 2px;
+            border: var(--border-width) solid var(--ui-border-color);
+            border-radius: var(--border-radius-small);
+
+            font-size: 12px;
+            line-height: 14px;
+        }
+    }
+
+    /* On the preview card a Text chip takes a whole row */
+    .preview-card .column-chip.text {
+        flex-basis: 100%;
+    }
+
+    .preview-area {
+        display: flex;
+        justify-content: center;
+        margin-block-start: 12px;
+        padding: var(--spacing-medium);
+        border: var(--border-width) dashed var(--ui-border-color);
+        border-radius: var(--border-radius-small);
+        background-color: var(--allgrey-background-color);
     }
 
     .preview-card {
         display: flex;
         flex-direction: column;
         gap: var(--spacing-small);
-        padding: var(--spacing-small);
-        border: 1px solid var(--layout-border-color);
+        width: 244px;
+        padding: 12px;
+        border: var(--border-width) solid var(--ui-border-color);
         border-radius: var(--border-radius-medium);
+        background-color: var(--primary-background-color);
+    }
+
+    .preview-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-block-start: 8px;
+
+        color: var(--icon-color);
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    .btn-preview-people {
+        display: flex;
+        border: none;
+        background: none;
+
+        color: var(--primary-text-color);
+
+        cursor: pointer;
+    }
+
+    .preview-actions {
+        display: flex;
+        gap: 18px;
+        margin-inline-start: auto;
+        padding-inline-end: 4px;
     }
 
     .preview-title {
         margin: 0;
-        color: var(--secondary-text-color);
+        font-size: 14px;
+        line-height: 21px;
     }
 }

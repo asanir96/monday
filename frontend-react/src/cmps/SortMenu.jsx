@@ -80,7 +80,7 @@ export function SortMenu({ board, view }) {
             <header className="sort-menu-header">
                 <h4>
                     Sort by
-                    <span className="sort-help" title="Sort the items by one or more columns">?</span>
+                    <span className="sort-help" title="Sort the items by one or more columns"><Icon name="info" section="menu" /></span>
                 </h4>
                 <button
                     className="btn-save-sort"
@@ -93,7 +93,6 @@ export function SortMenu({ board, view }) {
             </header>
 
             <div className="sort-rule sort-rule-titles">
-                <span />
                 <span>Column</span>
                 <span>Order</span>
             </div>
@@ -139,7 +138,7 @@ function SortRule({ rule, columnOptions, isRemovable, onUpdate, onRemove }) {
                 onChange={dir => onUpdate({ ...rule, dir })} />
             {isRemovable
                 ? <button className="btn-remove-rule" title="Remove sort" onClick={() => onRemove(rule.id)}>✕</button>
-                : <span />}
+                : null}
         </div>
     )
 }

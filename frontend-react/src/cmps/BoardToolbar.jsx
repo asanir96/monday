@@ -7,7 +7,10 @@ import { showErrorMsg } from '../services/event-bus.service'
 import { debounce } from '../services/util.service'
 import { useEffectUpdate } from '../customHooks/useEffectUpdate'
 import { useNewTaskMsg } from '../customHooks/useNewTaskMsg'
+import { Tooltip } from '@mui/material'
+
 import { Icon } from './Icon'
+import { BoardViewSwitcher } from './BoardViewSwitcher'
 import { KanbanBattery } from './KanbanBattery'
 import { SortMenu } from './SortMenu'
 
@@ -22,7 +25,8 @@ const VIEW_ITEMS = [
     { icon: 'groupBy', title: 'Group by' },
 ]
 
-export function BoardToolbar({ board, activeView, onToggleViewSettings }) {
+// isHeaderCollapsed / onToggleHeaderCollapsed: the header's fold state (BoardHeader) and the arrow that flips it
+export function BoardToolbar({ board, activeView, onToggleViewSettings, isHeaderCollapsed = false, onToggleHeaderCollapsed }) {
     // Like monday, a Kanban has no New task or Group by
     const isKanban = activeView.type === 'kanban'
     // Focused search grows wider and shows its settings button (monday-design-values-4.json -> boardToolbarSearch)
@@ -75,6 +79,12 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings }) {
 
     return (
         <section className="board-toolbar">
+            {/* With the header collapsed, the view tabs' place: the open view's name, then a line */}
+            {isHeaderCollapsed && <>
+                <BoardViewSwitcher board={board} activeView={activeView} />
+                <span className="toolbar-divider" />
+            </>}
+
             {!isKanban && <div className="new-task-group">
                 <button className="btn-new-task" onClick={onAddNewTask}>New task</button>
                 <button className="btn-new-task-menu" title="More options">
@@ -118,15 +128,41 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings }) {
 
             {isKanban && (
                 <button className="btn-toolbar-more btn-view-settings" title="Kanban settings" onClick={onToggleViewSettings}>
-                    <Icon name="searchSettings" section="boardToolbar" />
+                    {/* monday's gear, the same one as the panel's title */}
+                    <Icon name="gear" section="kanbanSettings" />
                 </button>
             )}
 
-            <button className="btn-collapse-header" title="Collapse header">
-                <Icon name="collapseChevronUp" section="boardToolbar" />
-            </button>
+            {/* monday swaps the up chevron for a down one; turning it over looks the same */}
+            <Tooltip
+                title={isHeaderCollapsed ? 'Expand header tabs' : 'Collapse header tabs'}
+                placement="top"
+                slotProps={{ tooltip: { sx: MONDAY_TOOLTIP_SX } }}
+            >
+                <button
+                    className={`btn-collapse-header${isHeaderCollapsed ? ' is-collapsed' : ''}`}
+                    onClick={onToggleHeaderCollapsed}
+                    aria-label="Header Tabs"
+                    aria-expanded={!isHeaderCollapsed}
+                >
+                    <Icon name="collapseChevronUp" section="boardToolbar" />
+                </button>
+            </Tooltip>
         </section>
     )
+}
+
+// monday's dark tooltip (monday-board-header-collapsed-findings.json) in place of MUI's small grey one
+const MONDAY_TOOLTIP_SX = {
+    padding: '8px 16px',
+    borderRadius: '4px',
+    backgroundColor: 'rgb(50, 51, 56)',
+    boxShadow: '0 6px 20px rgba(0, 0, 0, 0.2)',
+    color: 'white',
+    fontFamily: 'inherit',
+    fontSize: '14px',
+    fontWeight: 400,
+    lineHeight: '20px',
 }
 
 function ToolbarItem({ item }) {

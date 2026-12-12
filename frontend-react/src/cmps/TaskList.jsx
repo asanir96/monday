@@ -8,6 +8,7 @@ import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { TaskPreview } from './TaskPreview'
 import { useSelector } from 'react-redux'
 import { Popover } from './Popover'
+import { Icon } from './Icon'
 import { updateBoardOptimistic, moveColumn } from '../store/actions/board.actions'
 import { useColumnDrag } from '../customHooks/useColumnDrag'
 import { useNewTaskMsg } from '../customHooks/useNewTaskMsg'
@@ -135,7 +136,7 @@ export function TaskList({ group, tasks = group.tasks }) {
                                             <button className="btn-icon" title="Item actions" onClick={() => setCmpIdxMenuOpen(idx)}>⋯</button>
                                         }
                                     >
-                                        <button className="menu-item danger" onClick={() => onRemoveColumn(columnId)}>Delete column</button>
+                                        <button className="menu-item" onClick={() => onRemoveColumn(columnId)}><Icon name="delete" section="menu" />Delete column</button>
                                     </Popover>
                                 </th>
                             )

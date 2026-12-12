@@ -6,7 +6,8 @@ import { showErrorMsg, showSuccessMsg } from "../services/event-bus.service"
 
 export function useBoardCrud() {
     const navigate = useNavigate()
-    const match = useMatch('/board/:boardId')
+    // The board's own pages too (its views, an open task), so deleting the open board leaves it
+    const match = useMatch('/board/:boardId/*')
     const openBoardId = match?.params.boardId
     const view = useSelector(s => s.boardModule.sidebarView)
     const boards = useSelector(s => s.boardModule.boards)

@@ -5,6 +5,7 @@ import { getBoardViews, getEmptyView, viewTypeOptions } from '../services/board'
 import { addView, updateView, removeView } from '../store/actions/board.actions'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { Popover } from './Popover'
+import { Icon } from './Icon'
 
 // The board's view tabs (Main table, Kanban...) and the "+" that adds a view, like monday.
 // The first view is the board's own url, the others are /board/:boardId/views/:viewId
@@ -90,11 +91,19 @@ export function BoardViewTabs({ board, activeView }) {
                                 </button>
                             }
                         >
-                            <button className="menu-item" onClick={() => onStartRename(view.id)}>
-                                Rename view
-                            </button>
+                            <div className="menu-section">
+                                <button className="menu-item" onClick={() => onStartRename(view.id)}>
+                                    <Icon name="edit" section="menu" />
+                                    Rename view
+                                </button>
+                            </div>
                             {views.length > 1 && (
-                                <button className="menu-item danger" onClick={() => onRemoveView(view.id)}>Delete view</button>
+                                <div className="menu-section">
+                                    <button className="menu-item" onClick={() => onRemoveView(view.id)}>
+                                        <Icon name="delete" section="menu" />
+                                        Delete view
+                                    </button>
+                                </div>
                             )}
                         </Popover>
                     </li>
@@ -112,12 +121,15 @@ export function BoardViewTabs({ board, activeView }) {
                             </button>
                         }
                     >
-                        <h4 className="menu-title">Board views</h4>
-                        {viewTypeOptions.map(option => (
-                            <button key={option.type} className="menu-item" onClick={() => onAddView(option.type)}>
-                                {option.title}
-                            </button>
-                        ))}
+                        <div className="menu-section">
+                            <h4 className="menu-title">Board views</h4>
+                            {viewTypeOptions.map(option => (
+                                <button key={option.type} className="menu-item" onClick={() => onAddView(option.type)}>
+                                    <Icon name={option.type} section="menu" />
+                                    {option.title}
+                                </button>
+                            ))}
+                        </div>
                     </Popover>
                 </li>
             </ul>
