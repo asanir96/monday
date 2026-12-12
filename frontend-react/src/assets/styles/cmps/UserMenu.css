@@ -1,7 +1,7 @@
 .popover-wrapper:has(.user-menu-dialog) {
     color: unset;
 
-    img {
+    & img {
         width: 32px;
         height: 32px;
     }
@@ -38,11 +38,11 @@
     .menu-content {
         display: grid;
 
-        section {
+        & section {
             padding: 8px
         }
 
-        h5 {
+        & h5 {
             padding-inline-start: 16px;
             font-size: var(--font-size-general-label);
             color: var(--secondary-text-color);
