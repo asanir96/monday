@@ -12,17 +12,13 @@ import { TimelineBar } from "./TimelineBar";
 
 export function TimelinePicker({ value, onChange, groupStyle }) {
     const [draftTimeline, setDraftTimeline] = useState({
-        startDate: dayjs(value?.startDate),
-        endDate: dayjs(value?.endDate)
-    } || {
-        startDate: null,
-        endDate: null
+        startDate: value?.startDate ? dayjs(value.startDate) : null,
+        endDate: value?.endDate ? dayjs(value.endDate) : null
     })
-    console.log()
-    const start = dayjs(draftTimeline.startDate)
-    const end = dayjs(draftTimeline.endDate)
 
-    const daysDiff = start && end ? end.diff(start, 'day') : null
+    const daysDiff = draftTimeline.startDate && draftTimeline.endDate
+        ? dayjs(draftTimeline.endDate).diff(dayjs(draftTimeline.startDate), 'day')
+        : null
     const [isEditing, setIsEditing] = useState(false)
 
     const popoverRef = useRef(null)
@@ -99,7 +95,7 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
     function handleDateFieldBlur(name) {
         let newTimline = { ...draftTimeline }
 
-        if (draftTimeline.endDate < draftTimeline.startDate) {
+        if (draftTimeline.endDate && draftTimeline.endDate < draftTimeline.startDate) {
             newTimline[name] = null
             setDraftTimeline(newTimline)
         }
@@ -168,13 +164,13 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
                     <DateField
                         name="startDate"
                         label="Start date"
-                        value={dayjs(draftTimeline.startDate) || null}
+                        value={draftTimeline.startDate ?? null}
                         onChange={handleStartDateChange}
                         onBlur={() => handleDateFieldBlur('startDate')} />
                     <DateField
                         name="endDate"
                         label="End date"
-                        value={dayjs(draftTimeline.endDate) || null}
+                        value={draftTimeline.endDate ?? null}
                         onChange={handleEndDateChange}
                         onBlur={() => handleDateFieldBlur('endDate')} />
                 </div>

@@ -6,14 +6,16 @@ export function TimelineBar({ onStartEdit, timeline, groupStyle }) {
     let startDayJS =  dayjs(startDate)
     let endDayJS =  dayjs(endDate)
 
-    let formattedStartDate = startDayJS
-    let formattedEndDate = endDayJS
+    const hasDates = !!startDate && !!endDate && startDayJS.isValid() && endDayJS.isValid()
+
+    let formattedStartDate = ''
+    let formattedEndDate = ''
     let percPassed = 0
 
-    if (startDayJS.isValid()) formattedStartDate = startDayJS.format('MMM D')
-    if (endDayJS.isValid()) formattedEndDate = endDayJS.format('D')
+    if (hasDates) {
+        formattedStartDate = startDayJS.format('MMM D')
+        formattedEndDate = endDayJS.format('D')
 
-    if (formattedEndDate && formattedStartDate) {
         const diff = endDayJS.diff(startDayJS, 'day')
         const currDate = dayjs(new Date())
         const timePassed = currDate.diff(startDayJS, 'day')
@@ -25,7 +27,7 @@ export function TimelineBar({ onStartEdit, timeline, groupStyle }) {
         }
     }
 
-    const style = formattedEndDate && formattedStartDate ?
+    const style = hasDates ?
         {
             background: `linear-gradient(
              90deg, 
@@ -41,11 +43,11 @@ export function TimelineBar({ onStartEdit, timeline, groupStyle }) {
         className="timeline-bar"
         onClick={onStartEdit}>
         <span className="dates">
-            {timeline.startDate && timeline.endDate ?
+            {hasDates ?
                 `${formattedStartDate} - ${formattedEndDate}` : '-'}
         </span>
         <span className="days">
-            {timeline.startDate && timeline.endDate ?
+            {hasDates ?
                 `${endDayJS.diff(startDayJS, 'day')}d` : '-'}
         </span>
 
