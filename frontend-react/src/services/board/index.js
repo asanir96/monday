@@ -85,6 +85,7 @@ export function getKanbanSettings(view, board) {
         labelOrder: [],
         isColumnNameShown: false,
         isBatteryShown: true,
+        isCoverImageShown: false,
         columnLimits: {}, // { labelId: maximum tasks } - set from a column's menu
         ...view.kanban,
     }
