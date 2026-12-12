@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router'
 
 import { Icon } from './Icon'
 import { MondayImg } from './MondayImg'
+import { MemberAvatar } from './MemberAvatar'
 import { UserMenu } from './UserMenu'
 import { Popover } from './Popover'
 // import { Link } from 'react-router-dom'
@@ -103,7 +104,10 @@ export function AppHeader({ onToggleSidebar }) {
                         <button className="btn-header-icon optional"
                             title={user ? `${user.username}'s profile` : 'Guest'}
                             onClick={onOpenUserMenu}>
-                            <MondayImg name="userAvatar" section="appHeader" className="user-avatar-icon" />
+                            {/* The same picture the boards show for this person (initials when it fails to load) */}
+                            {user
+                                ? <MemberAvatar member={user} className="user-avatar-icon" initialsClassName="user-avatar-initials" withTitle={false} />
+                                : <MondayImg name="userAvatar" section="appHeader" className="user-avatar-icon" />}
                         </button>
                     }>
 
