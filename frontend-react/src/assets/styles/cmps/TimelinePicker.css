@@ -39,12 +39,12 @@
     width: 264px;
     left: -50%;
 
-    .timeline-picker-header{
+    .timeline-picker-header {
         display: flex;
         justify-content: space-between;
 
-        .day-counter{
-            color:var(--secondary-text-color)
+        .day-counter {
+            color: var(--secondary-text-color)
         }
     }
 
@@ -91,22 +91,42 @@
         }
     }
 
-    .MuiPickerDay-dayOutsideMonth{
-        color:var(--disabled-text-color)
+    .MuiPickerDay-dayOutsideMonth {
+        color: var(--disabled-text-color)
     }
+
     .MuiPickerDay-root {
         border-radius: 0;
         margin-inline: 0;
         width: 38px;
         height: 34px;
-        font-size:14px;
+        font-size: 14px;
     }
 
-    .MuiPickerDay-root:hover:not(.in-range,.edge){
+    .MuiPickerDay-root:hover:not(.in-range, .edge) {
         background-color: var(--primary-background-hover-color);
         border-radius: var(--border-radius-small);
     }
 
+
+    .MuiPickerDay-today {
+        border: 0px;
+        outline: 0;
+        position: relative;
+    }
+
+     .MuiPickerDay-today:after{
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        content: '';
+        position: absolute;
+
+        top:75%;
+        width:1em;
+        height: 2px;
+        background-color: var(--primary-color);
+     }
 
     .MuiPickerDay-root.in-range {
         background-color: var(--primary-selected-color);
@@ -146,7 +166,7 @@
 
         .MuiPickersCalendarHeader-labelContainer {
             margin-inline-start: var(--spacing-small);
-            font-family:var(--font-family) ;
+            font-family: var(--font-family);
         }
 
         .MuiButtonBase-root {

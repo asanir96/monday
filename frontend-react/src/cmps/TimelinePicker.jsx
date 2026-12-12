@@ -39,7 +39,15 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
         if (!newTimline.startDate && !newTimline.endDate) {
             newTimline.startDate = dayjs(formattedDate)
         } else if (newTimline.startDate && !newTimline.endDate) {
-            newTimline.endDate = dayjs(formattedDate)
+            const isBefore = dayjs(formattedDate).diff(newTimline.startDate, 'day') < 0
+            console.log('isBefore', isBefore)
+            if (isBefore) {
+                newTimline.endDate = newTimline.startDate
+                newTimline.startDate = dayjs(formattedDate)
+            } else {
+                newTimline.endDate = dayjs(formattedDate)
+
+            }
         } else if (newTimline.startDate && newTimline.endDate) {
             newTimline.startDate = dayjs(formattedDate)
             newTimline.endDate = null
@@ -100,7 +108,7 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
             <div className="timeline-picker-header">
                 <h4>Set dates</h4>
                 <div className="day-counter">{daysDiff ? `${daysDiff} days selected` : ''}</div>
-                
+
             </div>
             <div className='column-picker-date-fields'>
                 <DateField
@@ -113,6 +121,7 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
                     onChange={handleEndDateChange} />
             </div>
             <DateCalendar
+                value={null}
                 showDaysOutsideCurrentMonth
                 fixedWeekNumber={6}
                 onChange={handleChange}
@@ -142,7 +151,7 @@ function TimelinePickerDay(props) {
 }
 
 function getDayClass(day, startDate, endDate, outsideCurrentMonth) {
-    if (outsideCurrentMonth) return null
+    // if (outsideCurrentMonth) return null
 
     const isStart = (startDate && day.isSame(startDate, 'day'))
     if (isStart) return 'edge start'
