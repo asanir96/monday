@@ -99,7 +99,8 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
         <LocalizationProvider dateAdapter={AdapterDayjs}>
             <div className="timeline-picker-header">
                 <h4>Set dates</h4>
-                {daysDiff ? `${daysDiff} days selected` : ''}
+                <div className="day-counter">{daysDiff ? `${daysDiff} days selected` : ''}</div>
+                
             </div>
             <div className='column-picker-date-fields'>
                 <DateField
