@@ -2,22 +2,27 @@
 import dayjs from "dayjs"
 export function TimelineBar({ onStartEdit, timeline, groupStyle }) {
     const { startDate, endDate } = timeline
-    let formattedStartDate = startDate
-    let formattedEndDate = endDate
+    
+    let startDayJS =  dayjs(startDate)
+    let endDayJS =  dayjs(endDate)
+
+    let formattedStartDate = startDayJS
+    let formattedEndDate = endDayJS
     let percPassed = 0
 
-    if (formattedStartDate) formattedStartDate = startDate.format('MMM D')
-    if (formattedEndDate) formattedEndDate = endDate.format('D')
+
+    if (startDayJS.isValid()) formattedStartDate = startDayJS.format('MMM D')
+    if (endDayJS.isValid()) formattedEndDate = endDayJS.format('D')
 
     if (formattedEndDate && formattedStartDate) {
-        const diff = endDate.diff(startDate, 'day')
+        const diff = startDayJS.diff(endDayJS, 'day')
         const currDate = dayjs(new Date())
-        const timePassed = currDate.diff(startDate, 'day')
+        const timePassed = currDate.diff(endDayJS, 'day')
         percPassed = (timePassed / diff) * 100
 
         if (diff >= 365) {
-            formattedStartDate = startDate.format('MMM D, YY')
-            formattedEndDate = endDate.format('MMM D, YY')
+            formattedStartDate = startDayJS.format('MMM D, YY')
+            formattedEndDate = endDayJS.format('MMM D, YY')
         }
     }
 
@@ -42,7 +47,7 @@ export function TimelineBar({ onStartEdit, timeline, groupStyle }) {
         </span>
         <span className="days">
             {timeline.startDate && timeline.endDate ?
-                `${endDate.diff(startDate, 'day')}d` : '-'}
+                `${endDayJS.diff(startDayJS, 'day')}d` : '-'}
         </span>
 
     </button>

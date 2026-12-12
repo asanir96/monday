@@ -1,23 +1,22 @@
-import { useState, useRef } from "react"
-import { EmptyCellTrigger } from "./EmptyCellTrigger"
-import { DateField } from '@mui/x-date-pickers/DateField';
-import { TextField } from "@mui/material";
-import { TimelineBar } from "./TimelineBar";
-import { Popover } from "./Popover"
 import dayjs from 'dayjs';
-import { PickerDay } from '@mui/x-date-pickers/PickerDay';
+import { useState, useRef } from "react"
 
+import { DateField } from '@mui/x-date-pickers/DateField';
+import { PickerDay } from '@mui/x-date-pickers/PickerDay';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
+
+import { Popover } from "./Popover"
+import { TimelineBar } from "./TimelineBar";
 
 export function TimelinePicker({ value, onChange, groupStyle }) {
     const [draftTimeline, setDraftTimeline] = useState(value || {
         startDate: null,
         endDate: null
     })
-    const start = draftTimeline.startDate
-    const end = draftTimeline.endDate
+    const start = dayjs(draftTimeline.startDate)
+    const end = dayjs(draftTimeline.endDate)
 
     const daysDiff = start && end ? end.diff(start, 'day') : null
     const [isEditing, setIsEditing] = useState(false)
@@ -40,7 +39,7 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
             newTimline.startDate = dayjs(formattedDate)
         } else if (newTimline.startDate && !newTimline.endDate) {
             const isBefore = dayjs(formattedDate).diff(newTimline.startDate, 'day') < 0
-            console.log('isBefore', isBefore)
+
             if (isBefore) {
                 newTimline.endDate = newTimline.startDate
                 newTimline.startDate = dayjs(formattedDate)
@@ -89,13 +88,16 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
     function onClosePicker(reason) {
         setIsEditing(false)
         if (reason === 'escape') return
-        onChange(draftTimeline)
+        onChange({
+             startDate: draftTimeline.startDate?.format('YYYY-MM-DD') ?? null ,
+             endDate: draftTimeline.endDate?.format('YYYY-MM-DD') ?? null 
+            })
     }
 
     return <Popover
         className="timeline-picker"
         isOpen={isEditing}
-        onClose={() => setIsEditing(false)}
+        onClose={onClosePicker}
         animation="expand"
         trigger={
             <TimelineBar
