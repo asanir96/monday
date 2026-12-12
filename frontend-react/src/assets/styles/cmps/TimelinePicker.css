@@ -13,16 +13,49 @@
     }
 }
 
+.column-picker-date-fields .MuiInputLabel-shrink {
+    display: none;
+}
+
+.column-picker-date-fields .MuiPickersOutlinedInput-notchedOutline legend {
+    display: none;
+}
+
+.MuiFormControl-root {
+    .MuiInputLabel-root {
+        font-size: 14px;
+    }
+
+    .MuiPickersSectionList-section {
+        height: min-content;
+    }
+}
+
+.MuiInputLabel-root:not(.MuiInputLabel-shrink) {
+    transform: translate(14px, 6px) scale(1);
+}
+
 .timeline-picker {
     width: 264px;
     left: -50%;
 
+    .timeline-picker-header{
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .MuiPickersCalendarHeader-label {
+        font-size: 14px;
+    }
+
     .column-picker-date-fields {
         display: flex;
+        gap: var(--spacing-small)
     }
 
     .MuiDateCalendar-root {
         width: 100%;
+        height: fit-content;
     }
 
     .MuiFormControl-root {
@@ -31,14 +64,35 @@
 
     .MuiPickersInputBase-root {
         height: 32px;
-        width: 100%
+        width: 100%;
+        font-size: 14px;
+
+        .MuiPickersSectionList-root {
+            padding: 0;
+        }
+
+        /* .css-1kz4zng-MuiPickersSectionList-root-MuiPickersInputBase-sectionsContainer-MuiPickersOutlinedInput-sectionsContainer,
+        .css-1kz4zng-MuiPickersSectionList-root-MuiPickersInputBase-sectionsContainer-MuiPickersOutlinedInput-sectionsContainer{
+            padding: 0;
+        } */
+
+        fieldset {
+            top: 0;
+            border: 1px solid var(--ui-border-color);
+            height: 32px;
+        }
+
+        fieldset:focus-visible {
+            border: none;
+        }
     }
 
     .MuiPickerDay-root {
         border-radius: 0;
         margin-inline: 0;
-        width: 34px;
-        height: 30px
+        width: 38px;
+        height: 34px;
+        font-size:14px;
     }
 
 
@@ -73,5 +127,22 @@
     }
 
 
+    .MuiPickersCalendarHeader-root {
+        padding-inline: 0;
+        margin-block-start: var(--spacing-small);
+        margin-block-end: 0;
 
+        .MuiPickersCalendarHeader-labelContainer {
+            margin-inline-start: var(--spacing-small);
+        }
+
+        .MuiButtonBase-root {
+            padding: 6px;
+
+            .MuiSvgIcon-root {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    }
 }

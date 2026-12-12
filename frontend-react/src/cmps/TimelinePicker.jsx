@@ -1,6 +1,7 @@
 import { useState, useRef } from "react"
 import { EmptyCellTrigger } from "./EmptyCellTrigger"
 import { DateField } from '@mui/x-date-pickers/DateField';
+import { TextField } from "@mui/material";
 import { TimelineBar } from "./TimelineBar";
 import { Popover } from "./Popover"
 import dayjs from 'dayjs';
@@ -10,11 +11,15 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 
-export function TimelinePicker({ value, onChange,groupStyle }) {
+export function TimelinePicker({ value, onChange, groupStyle }) {
     const [draftTimeline, setDraftTimeline] = useState(value || {
         startDate: null,
         endDate: null
     })
+    const start = draftTimeline.startDate
+    const end = draftTimeline.endDate
+
+    const daysDiff = start && end ? end.diff(start, 'day') : null
     const [isEditing, setIsEditing] = useState(false)
     const inputRef = useRef(null)
 
@@ -79,31 +84,36 @@ export function TimelinePicker({ value, onChange,groupStyle }) {
         onChange(draftTimeline)
     }
 
-    // if (!draftTimeline && !isEditing) return (
-    //     <EmptyCellTrigger type="text" onStartEdit={onStartEdit} />)
-
     return <Popover
         className="timeline-picker"
         isOpen={isEditing}
         onClose={() => setIsEditing(false)}
         animation="expand"
         trigger={
-            <TimelineBar 
-            onStartEdit={onStartEdit} 
-            timeline={draftTimeline}
-            groupStyle={groupStyle} />
+            <TimelineBar
+                onStartEdit={onStartEdit}
+                timeline={draftTimeline}
+                groupStyle={groupStyle} />
         }
     >
         <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <div className="timeline-picker-header">
+                <h4>Set dates</h4>
+                {daysDiff ? `${daysDiff} days selected` : ''}
+            </div>
             <div className='column-picker-date-fields'>
                 <DateField
+                    label="Start date"
                     value={draftTimeline.startDate || null}
                     onChange={handleStartDateChange} />
                 <DateField
+                    label="End date"
                     value={draftTimeline.endDate || null}
                     onChange={handleEndDateChange} />
             </div>
             <DateCalendar
+                showDaysOutsideCurrentMonth
+                fixedWeekNumber={6}
                 onChange={handleChange}
                 slots={{
                     day: TimelinePickerDay,
