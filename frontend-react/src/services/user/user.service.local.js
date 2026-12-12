@@ -1,4 +1,5 @@
 import { storageService } from '../async-storage.service'
+import { jwtDecode } from 'jwt-decode'
 
 const STORAGE_KEY_LOGGEDIN_USER = 'loggedinUser'
 
@@ -12,6 +13,7 @@ export const userService = {
     update,
     getLoggedinUser,
     saveLoggedinUser,
+    googleLogin
 }
 
 async function getUsers(filterBy = { name: '' }) {
@@ -50,6 +52,12 @@ async function update({ _id, score }) {
 
 async function login(userCred) {
     const users = await storageService.query('user')
+    console.log('userCred', userCred)
+    if (userCred.googleId) {
+        console.log('hi')
+        return saveLoggedinUser(userCred)
+    }
+
     const user = users.find(user =>
         user.username === userCred.username &&
         user.password === userCred.password
@@ -80,8 +88,38 @@ function getLoggedinUser() {
     return JSON.parse(sessionStorage.getItem(STORAGE_KEY_LOGGEDIN_USER))
 }
 
+async function googleLogin(credentials) {
+    try {
+        const decodedCreds = jwtDecode(credentials)
+
+        const userCredentials = {
+            googleId: decodedCreds.sub,
+            email: decodedCreds.email,
+            username: decodedCreds.name,
+            fullname: decodedCreds.given_name + decodedCreds.family_name ? ' ' + decodedCreds.family_name : '',
+            imgUrl: decodedCreds.picture,
+        }
+
+        const users = await getUsers()
+        const matchedUser = users.find(user => user.googleId === decodedCreds.sub)
+
+        if (matchedUser) {
+            const user = await login(matchedUser)
+            return user
+        } else {
+            const user = await signup(userCredentials)
+            return user
+        }
+
+    } catch (err) {
+        throw err
+    }
+
+
+}
+
 function saveLoggedinUser(user) {
-    console.log('user', user)
+
     user = {
         _id: user._id,
         username: user.username,

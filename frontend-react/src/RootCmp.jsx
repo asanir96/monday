@@ -21,6 +21,7 @@ import { AppHeader } from './cmps/AppHeader'
 import { UserMsg } from './cmps/UserMsg.jsx'
 import { UploadingDialog } from './cmps/UploadingDialog.jsx'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
+import { listenToBoardSocketEvents } from './store/actions/board.actions'
 
 
 export function RootCmp() {
@@ -80,6 +81,9 @@ function AppLayout() {
     // Open on a wide screen, closed (a drawer) on a small one
     const [isSidebarOpen, setIsSidebarOpen] = useState(() => !SMALL_SCREEN.matches)
     const location = useLocation()
+
+    // Other users' changes to our boards come in while the app is open (socket events -> the store)
+    useEffect(() => listenToBoardSocketEvents(), [])
 
     // Shrinking to a small screen closes it
     useEffect(() => {

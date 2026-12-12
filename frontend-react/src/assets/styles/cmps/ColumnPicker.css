@@ -27,7 +27,7 @@
         .menu-item:not(.coming-soon):hover {
             background-color: #f0f1f5;
 
-            button {
+            & button {
                 background-color: #f0f1f5;
                 transition: none;
             }
@@ -58,7 +58,7 @@
                 height: 16px;
             }
 
-            input {
+            & input {
                 font-family: var(--font-family);
                 font-size: 0.875rem;
                 width: 100%;
@@ -67,7 +67,7 @@
                 border: none;
             }
 
-            input:focus-visible {
+            & input:focus-visible {
                 outline: 0
             }
         }
@@ -85,7 +85,7 @@
             padding-inline: var(--spacing-small);
             padding-block: var(--spacing-xs);
 
-            button {
+            & button {
                 font-size: 0.875rem;
                 padding: 0;
                 margin: 0;

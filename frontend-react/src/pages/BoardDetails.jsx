@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux'
 import { loadBoard, resetTaskSortBy, setTaskFilterBy } from '../store/actions/board.actions'
 import { getBoardViews, getDefaultTaskFilter } from '../services/board'
 import { showErrorMsg } from '../services/event-bus.service'
+import { socketService, SOCKET_EVENT_BOARD_REMOVED } from '../services/socket.service'
 import { BoardHeader } from '../cmps/BoardHeader'
 import { GroupList } from '../cmps/GroupList'
 import { KanbanBoard } from '../cmps/KanbanBoard'
@@ -44,6 +45,24 @@ export function BoardDetails() {
         }
 
         return () => { isLeft = true }
+    }, [boardId])
+
+    // Live changes: while this board is open the server sends us its changes (see listenToBoardSocketEvents).
+    // Deleted by someone, or we were removed from it - it can't stay on the screen
+    useEffect(() => {
+        socketService.watchBoard(boardId)
+
+        function onBoardRemoved(removedBoardId) {
+            if (removedBoardId !== boardId) return
+            showErrorMsg('This board was deleted, or you were removed from it')
+            navigate('/board', { replace: true })
+        }
+        socketService.on(SOCKET_EVENT_BOARD_REMOVED, onBoardRemoved)
+
+        return () => {
+            socketService.off(SOCKET_EVENT_BOARD_REMOVED, onBoardRemoved)
+            socketService.unwatchBoard()
+        }
     }, [boardId])
 
     // The store may still hold the previously open board - never show it under this board's url

@@ -3,6 +3,14 @@ import {
 } from '../../services/board'
 import { useFileUpload } from '../../customHooks/useFileUpload'
 import { moveItem } from '../../services/util.service'
+import {
+    socketService,
+    SOCKET_EVENT_BOARD_ADDED,
+    SOCKET_EVENT_BOARD_REMOVED,
+    SOCKET_EVENT_BOARD_UPDATED,
+    SOCKET_EVENT_TASK_COMMENT_ADDED,
+    SOCKET_EVENT_TASK_COMMENT_REMOVED,
+} from '../../services/socket.service'
 import { store } from '../store'
 import {
     CLEAR_BOARDS,
@@ -158,6 +166,9 @@ export async function updateBoard(board) {
     }
 }
 
+// How many saves of each board this tab is still waiting for: { boardId: count }
+const pendingSaves = {}
+
 // Optimistic update: the store changes immediately, the save happens in the background.
 // If the save fails, the store goes back to the previous version and the error is rethrown.
 export async function updateBoardOptimistic(board) {
@@ -168,16 +179,74 @@ export async function updateBoardOptimistic(board) {
 
     // Runs before the first await, so the screen updates in the same tick
     store.dispatch(getCmdUpdateBoard(board))
+    pendingSaves[board._id] = (pendingSaves[board._id] || 0) + 1
     try {
-        // Not dispatching the saved board: a slow response would overwrite a newer change.
-        // Only its activities are taken - the server logs the changes, so it has the newest ones
         const savedBoard = await boardService.save(board)
-        _mergeActivities(board._id, savedBoard?.activities)
+        pendingSaves[board._id]--
+        // The last save we were waiting for: the server's board is the truth - it may hold another user's change
+        // that came in at the same moment. While newer saves are on the way, this answer is already old: only its
+        // activities are taken (the server logs the changes, so it has the newest ones)
+        const isLastSave = !pendingSaves[board._id]
+        if (!isLastSave || !_applyServerBoard(savedBoard)) _mergeActivities(board._id, savedBoard?.activities)
         return savedBoard
     } catch (err) {
+        pendingSaves[board._id]--
         console.log('Cannot save board, rolling back', err)
         if (prevBoard) store.dispatch(getCmdUpdateBoard(prevBoard))
         throw err
+    }
+}
+
+// ---- Real-time (socket events from the server) ----
+// Someone else changed a board this tab has (open, or in the sidebar / boards page) - the store takes the change.
+// Called once by the app (RootCmp); returns a function that stops listening
+export function listenToBoardSocketEvents() {
+    function onBoardUpdated(board) {
+        _applyServerBoard(board)
+    }
+
+    // A new board, or one we were just invited to
+    function onBoardAdded(board) {
+        const { boards, indexBoards } = store.getState().boardModule
+        if (boards.some(b => b._id === board._id) || indexBoards.some(b => b._id === board._id)) return
+        store.dispatch(getCmdAddBoard(board))
+    }
+
+    // Deleted, or we were removed from it. If it's open, BoardDetails takes us back to the boards page
+    function onBoardRemoved(boardId) {
+        store.dispatch(getCmdRemoveBoard(boardId))
+    }
+
+    function onCommentAdded({ boardId, taskId, comment, rev }) {
+        _updateTaskComments(boardId, taskId, comments =>
+            comments.some(c => c.id === comment.id) ? comments : [...comments, comment], rev)
+    }
+
+    function onCommentRemoved({ boardId, taskId, commentId, rev }) {
+        _updateTaskComments(boardId, taskId, comments => comments.filter(c => c.id !== commentId), rev)
+    }
+
+    // While the connection was down, changes were missed - load again what's on the screen
+    function onReconnect() {
+        const openBoard = store.getState().boardModule.board
+        if (openBoard) loadBoard(openBoard._id).catch(() => { })
+        loadBoards().catch(() => { })
+    }
+
+    socketService.on(SOCKET_EVENT_BOARD_UPDATED, onBoardUpdated)
+    socketService.on(SOCKET_EVENT_BOARD_ADDED, onBoardAdded)
+    socketService.on(SOCKET_EVENT_BOARD_REMOVED, onBoardRemoved)
+    socketService.on(SOCKET_EVENT_TASK_COMMENT_ADDED, onCommentAdded)
+    socketService.on(SOCKET_EVENT_TASK_COMMENT_REMOVED, onCommentRemoved)
+    const stopOnReconnect = socketService.onReconnect(onReconnect)
+
+    return () => {
+        socketService.off(SOCKET_EVENT_BOARD_UPDATED, onBoardUpdated)
+        socketService.off(SOCKET_EVENT_BOARD_ADDED, onBoardAdded)
+        socketService.off(SOCKET_EVENT_BOARD_REMOVED, onBoardRemoved)
+        socketService.off(SOCKET_EVENT_TASK_COMMENT_ADDED, onCommentAdded)
+        socketService.off(SOCKET_EVENT_TASK_COMMENT_REMOVED, onCommentRemoved)
+        stopOnReconnect()
     }
 }
 
@@ -270,15 +339,15 @@ export function updateTaskValue(taskId, columnId, updateValue) {
 
 export async function addTaskComment(taskId, txt) {
     const board = _getOpenBoard()
-    const comment = await boardService.addTaskComment(board._id, taskId, txt)
-    _updateTaskComments(board._id, taskId, comments => [...comments, comment])
+    const { comment, rev } = await boardService.addTaskComment(board._id, taskId, txt)
+    _updateTaskComments(board._id, taskId, comments => [...comments, comment], rev)
     return comment
 }
 
 export async function removeTaskComment(taskId, commentId) {
     const board = _getOpenBoard()
-    await boardService.removeTaskComment(board._id, taskId, commentId)
-    _updateTaskComments(board._id, taskId, comments => comments.filter(comment => comment.id !== commentId))
+    const { rev } = await boardService.removeTaskComment(board._id, taskId, commentId)
+    _updateTaskComments(board._id, taskId, comments => comments.filter(comment => comment.id !== commentId), rev)
 }
 
 // ---- Drag and drop ----
@@ -342,15 +411,33 @@ function _updateGroupTasks(groupId, updateTasks) {
     return updateBoardOptimistic({ ...board, groups })
 }
 
-// Changes one task's comments in the store only (the server already has them)
-function _updateTaskComments(boardId, taskId, updateComments) {
+// Changes one task's comments in the store only (the server already has them).
+// rev: the board's version after the change - a save's answer from before it is then known to be older
+function _updateTaskComments(boardId, taskId, updateComments, rev) {
     const board = store.getState().boardModule.board
     if (board?._id !== boardId) return
     const groups = board.groups.map(group => ({
         ...group,
         tasks: group.tasks.map(task => task.id === taskId ? { ...task, comments: updateComments(task.comments || []) } : task),
     }))
-    store.dispatch(getCmdUpdateBoard({ ...board, groups }))
+    store.dispatch(getCmdUpdateBoard({ ...board, groups, rev: Math.max(board.rev || 0, rev || 0) }))
+}
+
+// Puts the server's copy of a board in the store - only if it's newer than the one we have (its rev is higher).
+// Socket events and save answers can arrive in any order; an older copy would undo a newer change.
+// Returns whether it was put in the store
+function _applyServerBoard(serverBoard) {
+    if (!serverBoard?._id || serverBoard.rev === undefined) return false
+    const { board: openBoard, boards, indexBoards } = store.getState().boardModule
+    const currBoard = (openBoard?._id === serverBoard._id)
+        ? openBoard
+        : boards.find(b => b._id === serverBoard._id) || indexBoards.find(b => b._id === serverBoard._id)
+    // Not on this screen at all (filtered out of the lists) - nothing to update
+    if (!currBoard) return false
+    if (serverBoard.rev <= (currBoard.rev || 0)) return false
+
+    store.dispatch(getCmdUpdateBoard(serverBoard))
+    return true
 }
 
 // Adds the activities the store doesn't have yet (saves can come back in any order - nothing is lost or doubled)

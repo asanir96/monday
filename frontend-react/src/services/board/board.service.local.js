@@ -72,7 +72,8 @@ async function addTaskComment(boardId, taskId, txt) {
     }
     task.comments = [...(task.comments || []), comment]
     await storageService.put(STORAGE_KEY, board)
-    return comment
+    // The same shape as the server's answer (no rev - local mode has no other users to keep in sync)
+    return { comment }
 }
 
 async function removeTaskComment(boardId, taskId, commentId) {
@@ -81,7 +82,7 @@ async function removeTaskComment(boardId, taskId, commentId) {
     if (!task) throw new Error('No such task')
     task.comments = (task.comments || []).filter(comment => comment.id !== commentId)
     await storageService.put(STORAGE_KEY, board)
-    return commentId
+    return { commentId }
 }
 
 function _findTask(board, taskId) {

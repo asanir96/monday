@@ -36,7 +36,8 @@ async function save(board) {
     return savedBoard
 }
 
-// A task's updates (comments) - saved by the server, which returns the saved comment
+// A task's updates (comments) - saved by the server.
+// Add returns { comment, rev }, remove returns { commentId, rev } - rev: the board's version after the change
 function addTaskComment(boardId, taskId, txt) {
     return httpService.post(`board/${boardId}/task/${taskId}/comment`, { txt })
 }

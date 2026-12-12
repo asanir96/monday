@@ -1,19 +1,18 @@
 import { Outlet, useNavigate } from 'react-router'
 import { NavLink, useMatch } from 'react-router-dom'
 import CircularProgress from '@mui/material/CircularProgress';
-
+import { GoogleLogin } from '@react-oauth/google';
 import { useState, useEffect, useRef } from 'react'
 import { TextField } from '@mui/material'
 import { userService } from '../services/user'
-import { login, signup } from '../store/actions/user.actions'
-import { ImgUploader } from '../cmps/ImgUploader'
+import { login, signup, loginWithGoogle } from '../store/actions/user.actions'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { MondayImg } from '../cmps/MondayImg'
 import { Formik, useFormik } from 'formik';
 import { clearBoards } from '../store/actions/board.actions';
 import { Icon } from '../cmps/Icon';
 
-export function LoginSignup() {
+export function LoginSignup({ clientId }) {
     const [isLoading, setIsLoading] = useState(true)
     const isSignup = !!useMatch('/auth/signup')
     const imgRef = useRef(null)
@@ -27,7 +26,7 @@ export function LoginSignup() {
             {isLoading && <div className='loader-container'><MondayImg section="main-loader" name="loader" className='monday-loader' /></div>}
             <section className={`left-pane${isLoading ? ' hidden' : ''}`}>
                 {isSignup ?
-                    <Signup setIsLoading={() => setIsLoading(false)} /> : <Login setIsLoading={setIsLoading} />}
+                    <Signup setIsLoading={() => setIsLoading(false)} /> : <Login setIsLoading={setIsLoading} clientId={clientId} />}
             </section>
             <section className={`right-pane${isLoading ? ' hidden' : ''}`}>
                 <MondayImg
@@ -42,10 +41,8 @@ export function LoginSignup() {
     )
 }
 
-export function Login() {
+export function Login({ clientId }) {
     const [users, setUsers] = useState([])
-    const [credentials, setCredentials] = useState({ username: '', password: '', fullname: '' })
-
     const navigate = useNavigate()
 
     useEffect(() => {
@@ -69,14 +66,6 @@ export function Login() {
         }
 
     }
-
-    function handleChange(ev) {
-        const field = ev.target.name
-        const value = ev.target.value
-        setCredentials({ ...credentials, [field]: value })
-    }
-
-
 
     return (
 
@@ -123,6 +112,7 @@ export function Login() {
                     handleBlur,
                     handleSubmit,
                     isSubmitting,
+                    setSubmitting
                 }) => (
                     <form className='login-form' onSubmit={handleSubmit}>
                         <label htmlFor="username">Enter your username</label>
@@ -156,6 +146,33 @@ export function Login() {
                             Login
                             <Icon name="arrow" section='signup' className='cta-btn-icon' />
                         </button>
+
+                        <GoogleLogin
+                            onSuccess={async response => {
+                                setSubmitting(true)
+                                try {
+                                    await loginWithGoogle(response.credential)
+                                    navigate('/board')
+                                } catch (err) {
+                                    showErrorMsg('Login failed')
+                                    console.log('Login Failed', err)
+                                }
+                                finally{
+                                    setSubmitting(false)
+                                }
+                            }}
+                            onError={(err) => {
+                                showErrorMsg('Login failed')
+                                console.log('Login Failed', err)
+                                setSubmitting(false)
+                            }}
+                            shape="rectangular"
+                            locale="en"
+                            text="continue_with"
+                            theme="outline"
+                            size="large"
+                            width="360"
+                        />
                     </form>
                 )}
             </Formik>
@@ -164,6 +181,7 @@ export function Login() {
                 Don't have an account yet?
                 <NavLink to="/auth/signup"> Signup</NavLink>
             </nav>
+
             <Outlet />
         </div>
 
