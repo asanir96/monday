@@ -1,5 +1,5 @@
 .cell-timeline {
-    .popover-wrapper {
+    .popover-wrapper:not(:has(.btn-icon)) {
         width: 100%;
         height: 100%;
         padding-block: 6px;
