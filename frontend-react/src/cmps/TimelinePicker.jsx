@@ -16,12 +16,22 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
         endDate: value?.endDate ? dayjs(value.endDate) : null
     })
 
-    const daysDiff = draftTimeline.startDate && draftTimeline.endDate
-        ? dayjs(draftTimeline.endDate).diff(dayjs(draftTimeline.startDate), 'day')
-        : null
     const [isEditing, setIsEditing] = useState(false)
 
     const popoverRef = useRef(null)
+    const startDateFieldRef = useRef(null)
+    const endDateFieldRef = useRef(null)
+
+    const lastValidRef = useRef(draftTimeline)
+
+    const isError = draftTimeline.startDate &&
+        draftTimeline.endDate &&
+        draftTimeline.endDate < draftTimeline.startDate
+
+    const daysDiff = draftTimeline.startDate && draftTimeline.endDate
+        ? dayjs(draftTimeline.endDate).diff(dayjs(draftTimeline.startDate), 'day')
+        : null
+
     const onCloseRef = useRef(onClosePicker)
     onCloseRef.current = onClosePicker
 
@@ -51,8 +61,6 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
         if (selectedView !== 'day' || selectionState !== 'finish') return
         if (!date) return
 
-        console.log('date', date)
-
         const formattedDate = [
             date.$d.getFullYear(),
             String(date.$d.getMonth() + 1).padStart(2, '0'),
@@ -77,68 +85,67 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
             newTimline.startDate = dayjs(formattedDate)
             newTimline.endDate = null
         }
-        console.log('newTimline', newTimline)
+
+
+        const isCompleteRange = newTimline.startDate?.isValid() &&
+            newTimline.endDate?.isValid() &&
+            !newTimline.endDate.isSame(newTimline.startDate) &&
+            !newTimline.endDate.isBefore(newTimline.startDate, 'day')
+
+        if (isCompleteRange) lastValidRef.current = newTimline
 
         setDraftTimeline(newTimline)
     }
 
 
-    function handleStartDateChange(ev) {
+    function handleFieldDateChange(fieldName,ev) {
         let newTimline = { ...draftTimeline }
-        newTimline.startDate = ev
-        if (newTimline.endDate) {
-            newTimline.endDate = null
-        }
+        newTimline[fieldName] = ev
+
+        const isCompleteRange = newTimline.startDate?.isValid() &&
+            newTimline.endDate?.isValid() &&
+            !newTimline.endDate.isSame(newTimline.startDate) &&
+            !newTimline.endDate.isBefore(newTimline.startDate, 'day')
+
+        if (isCompleteRange) lastValidRef.current = newTimline
         setDraftTimeline(newTimline)
-    }
-
-    function handleDateFieldBlur(name) {
-        let newTimline = { ...draftTimeline }
-
-        if (draftTimeline.endDate && draftTimeline.endDate < draftTimeline.startDate) {
-            newTimline[name] = null
-            setDraftTimeline(newTimline)
-        }
-    }
-    function handleEndDateBlur(ev) {
-        let newTimline = { ...draftTimeline }
-
-        if (draftTimeline.endDate < draftTimeline.startDate) {
-            newTimline.endDate = null
-            setDraftTimeline(newTimline)
-        }
-    }
-    function handleEndDateChange(ev) {
-        let newTimline = { ...draftTimeline }
-
-        // if (ev<newTimline.startDate) return 
-        newTimline.endDate = ev
-        setDraftTimeline(newTimline)
-
     }
 
     function onStartEdit() {
         setIsEditing(true)
     }
 
-
     function onClosePicker(reason) {
         setIsEditing(false)
         if (reason === 'escape') return
 
-        console.log('draftTimeline', draftTimeline)
-        console.log('draftTimeline.startDate', draftTimeline.startDate)
-        const newTimline = {
-            startDate: draftTimeline.startDate,
-            endDate: draftTimeline.endDate
+        let timeline = draftTimeline
+
+        const isCompleteRange = timeline.startDate?.isValid() &&
+            timeline.endDate?.isValid() &&
+            !timeline.endDate.isSame(timeline.startDate) &&
+            !timeline.endDate.isBefore(timeline.startDate, 'day')
+
+        if (isError || !isCompleteRange) {
+            timeline = lastValidRef.current
+            setDraftTimeline(timeline)
         }
 
+        onChange({
+            startDate: timeline.startDate ? timeline.startDate.format('YYYY-MM-DD') : null,
+            endDate: timeline.endDate ? timeline.endDate.format('YYYY-MM-DD') : null
+        })
+    }
 
-        newTimline.startDate = newTimline.startDate ? newTimline.startDate.format('YYYY-MM-DD') : null
-        newTimline.endDate = newTimline.endDate ? newTimline.endDate.format('YYYY-MM-DD') : null
+    function handleBlurOnClick(ev) {
+        if (startDateFieldRef.current.contains(ev.target) ||
+            endDateFieldRef.current.contains(ev.target)) return
 
-        console.log('newTimline', newTimline)
-        onChange(newTimline)
+        requestAnimationFrame(() => {
+            if (document.activeElement instanceof HTMLElement) {
+                document.activeElement.blur();
+            }
+        });
     }
 
     return <Popover
@@ -153,7 +160,7 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
                 groupStyle={groupStyle} />
         }
     >
-        <div ref={popoverRef}>
+        <div ref={popoverRef} onClick={handleBlurOnClick}>
             <LocalizationProvider dateAdapter={AdapterDayjs} >
                 <div className="timeline-picker-header">
                     <h4>Set dates</h4>
@@ -161,18 +168,27 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
 
                 </div>
                 <div className='column-picker-date-fields'>
+
                     <DateField
+                        ref={startDateFieldRef}
                         name="startDate"
                         label="Start date"
+                        error={isError}
                         value={draftTimeline.startDate ?? null}
-                        onChange={handleStartDateChange}
-                        onBlur={() => handleDateFieldBlur('startDate')} />
+                        onChange={(ev)=>handleFieldDateChange('startDate',ev)}
+                    // onBlur={() => handleDateFieldBlur('startDate')} 
+                    />
+
                     <DateField
+                        ref={endDateFieldRef}
                         name="endDate"
                         label="End date"
+                        error={isError}
                         value={draftTimeline.endDate ?? null}
-                        onChange={handleEndDateChange}
-                        onBlur={() => handleDateFieldBlur('endDate')} />
+                        onChange={(ev)=>handleFieldDateChange('endDate',ev)}
+                    // onBlur={() => handleDateFieldBlur('endDate')}
+                    />
+
                 </div>
                 <DateCalendar
                     value={null}
