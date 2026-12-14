@@ -37,7 +37,8 @@ export function BoardMembers({ board }) {
         setOpenPopover(prev => (prev === popoverName ? null : popoverName))
     }
 
-    function closePopover() {
+    function closePopover(ev) {
+        ev.preventDefault()
         setName('')
         setOpenPopover(null)
     }
@@ -169,7 +170,8 @@ export function BoardMembers({ board }) {
                         setName={setName}
                         onInvite={onInvite}
                         onRemoveUser={onRemoveUser}
-                        onAddBoardOwner={onAddBoardOwner} />
+                        onAddBoardOwner={onAddBoardOwner}
+                        onCloseModal={closePopover} />
                 </Dialog>
 
                 <button className="btn-copy-link" title="Copy board link" onClick={onCopyLink}>

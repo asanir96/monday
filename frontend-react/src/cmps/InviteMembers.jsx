@@ -13,8 +13,14 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
 
     return <section className='members-dialog'>
         <form className="invite-form" onSubmit={onInvite}>
+            <div className='dialog-header'>
+                <h2>Invite to this board</h2>
 
-            <h2>Invite to this board</h2>
+                <button onClick={onCloseModal}>
+                    <Icon name="removeFromBoard" section="inviteDialog" />
+                </button>
+            </div>
+
 
             <Autocomplete
                 inputValue={name}
