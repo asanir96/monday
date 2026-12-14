@@ -34,6 +34,7 @@
 @import "cmps/BoardInfo";
 @import "cmps/BoardMembers";
 @import "cmps/BoardToolbar";
+@import "cmps/VoiceTaskButton";
 @import "cmps/LabelPicker";
 @import "cmps/DatePicker";
 @import "cmps/GroupList";
