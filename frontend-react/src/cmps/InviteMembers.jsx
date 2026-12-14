@@ -93,7 +93,7 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
 
                 getOptionLabel={(option) => option.fullname}
                 renderOption={(props, option) => {
-                    const isInBoard = board.members.some(member => member._id === option._id)
+                    const isInBoard = board.members?.some(member => member._id === option._id)
                     return <li {...props}>
                         <div className='invite-dropdown-option' >
                             <MemberAvatar member={option} />
@@ -125,7 +125,7 @@ function UserList({ users, onInvite, board, onRemoveUser, onAddBoardOwner }) {
     return (
         <ul className="users-list">
             {users && users.length ? users.map(user => {
-                const isOwner = board.owners?.some(owner => owner._id === user._id) || board.createdBy._id === user._id
+                const isOwner = board.owners?.some(owner => owner._id === user._id) || board.createdBy?._id === user._id
 
                 return <li key={user._id}>
                     <div className='user-preview'>
