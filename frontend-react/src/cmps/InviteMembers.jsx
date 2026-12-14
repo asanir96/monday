@@ -1,15 +1,27 @@
-import { useState } from 'react';
+import { useEffect, useState,useRef } from 'react';
+import { useEffectUpdate } from '../customHooks/useEffectUpdate'
+import { debounce } from '../services/util.service';
 import { useSelector } from 'react-redux';
 import { MemberAvatar } from './MemberAvatar'
+
 import { Tooltip } from '@mui/material'
 import { Icon } from './Icon'
+import Divider from '@mui/material/Divider';
 
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 
 
-export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, onAddBoardOwner }) {
+export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, onAddBoardOwner, onCloseModal }) {
     const users = useSelector(storedState => storedState.userModule.users)
+    const [nameDraft, setNameDraft] = useState('')
+
+    const setNameDebounced = useRef(debounce(setName, 300)).current
+
+
+    useEffectUpdate(() => {
+        setNameDebounced(nameDraft)
+    }, [nameDraft])
 
     return <section className='members-dialog'>
         <form className="invite-form" onSubmit={onInvite}>
@@ -23,21 +35,16 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
 
 
             <Autocomplete
-                inputValue={name}
+                inputValue={nameDraft}
                 value={null}
                 forcePopupIcon={false}
                 onChange={(ev, user) => {
                     if (!user) return
-                    setName('')
+                    setNameDraft('')
                     onInvite(user)
                 }}
+
                 groupBy={() => 'Users'}
-                sx={{
-                    '& .MuiAutocomplete-option': {
-                        marginBottom: '4px',
-                        padding: '8px 12px',
-                    },
-                }}
                 renderGroup={(params) => (
                     <li key={params.key}>
                         <div className="dropdown-header">
@@ -79,9 +86,11 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
                 className='invite-members-dropdown'
                 onInputChange={(ev, newValue, reason) => {
                     if (reason === 'selectOption') return
-                    setName(newValue)
+                    setNameDraft(newValue)
                 }}
                 options={users}
+                filterOptions={(options) => options}
+
                 getOptionLabel={(option) => option.fullname}
                 renderOption={(props, option) => {
                     const isInBoard = board.members.some(member => member._id === option._id)
@@ -99,8 +108,9 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
                         {...params} />}
             />
         </form>
-
         <h5>People</h5>
+
+        <Divider variant="middle" component="div" />
         <UserList
             users={board.members}
             onInvite={onInvite}
@@ -110,8 +120,7 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
     </section>
 }
 
-function UserList({ users, onInvite, board, onRemoveUser,onAddBoardOwner }) {
-    const { members } = board
+function UserList({ users, onInvite, board, onRemoveUser, onAddBoardOwner }) {
 
     return (
         <ul className="users-list">

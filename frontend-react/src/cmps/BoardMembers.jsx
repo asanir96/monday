@@ -6,27 +6,19 @@ import { Popover } from './Popover'
 import { Icon } from './Icon'
 import { updateBoardOptimistic } from '../store/actions/board.actions'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
-import { makeId } from '../services/util.service'
 import { MemberAvatar } from './MemberAvatar'
-import { Tooltip } from '@mui/material'
 import Dialog from '@mui/material/Dialog';
 import { InviteMembers } from './InviteMembers'
 import { debounce } from '../services/util.service'
-import { useEffectUpdate } from '../customHooks/useEffectUpdate'
 const MAX_SHOWN = 3
 
 // Members avatars + Invite / copy link buttons of the board header
 export function BoardMembers({ board }) {
     const [openPopover, setOpenPopover] = useState(null) // null | 'members' | 'invite'
     const [name, setName] = useState('')
-    const setNameDebounced = useRef(debounce(setName, 300)).current
 
     useEffect(() => {
         searchUsers()
-    }, [name])
-
-    useEffectUpdate(() => {
-        setNameDebounced(name)
     }, [name])
 
     const members = board.members || []
@@ -51,24 +43,7 @@ export function BoardMembers({ board }) {
         }
     }
 
-    // async function onInvite(ev) {
-    //     ev.preventDefault()
-    //     const fullname = name.trim()
-    //     if (!fullname) return
-    //     if (members.some(member => member.fullname.toLowerCase() === fullname.toLowerCase())) {
-    //         showErrorMsg(`${fullname} is already a member`)
-    //         return
-    //     }
-
-    //     // No users service yet - a new member is just a mini-user {_id, fullname, imgUrl}
-    //     const member = { _id: makeId(), fullname, imgUrl: '' }
-    //     setName('')
-    //     try {
-    //         await updateBoardOptimistic({ ...board, members: [...members, member] })
-    //     } catch (err) {
-    //         showErrorMsg('Cannot invite member')
-    //     }
-    // }
+ 
     async function onRemoveUser(user) {
         const { _id: userId } = user
         if (!userId || !members.some(member => member._id === userId)) {
