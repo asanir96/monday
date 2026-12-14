@@ -1,0 +1,191 @@
+/* The board assistant next to New task: the mic and the chat button, 32px squares like the toolbar's other
+   icon buttons. Recording turns the mic red and pulses. The chat opens under them */
+.board-toolbar .board-assistant {
+    display: flex;
+    gap: 2px;
+    margin-inline-end: 6px;
+
+    & button {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: var(--border-radius-small);
+
+        color: var(--icon-color);
+
+        &:hover:not(:disabled), &.active {
+            background-color: var(--primary-background-hover-color);
+            color: var(--primary-text-color);
+        }
+
+        & svg {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    & .btn-assistant-mic.recording {
+        background-color: var(--negative-color);
+
+        color: var(--text-color-on-primary);
+
+        animation: assistant-pulse 1.2s ease-in-out infinite;
+
+        &:hover {
+            background-color: var(--negative-color);
+            color: var(--text-color-on-primary);
+        }
+    }
+}
+
+.board-toolbar .board-assistant-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+    width: 340px;
+    padding: var(--spacing-medium);
+
+    & .assistant-header {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-small);
+
+        color: var(--primary-color);
+
+        & svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        & h3 {
+            margin: 0;
+
+            color: var(--primary-text-color);
+            font-size: var(--font-size-general-label);
+            font-weight: var(--font-weight-bold);
+        }
+    }
+
+    & .assistant-msgs {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 280px;
+        min-height: 64px;
+        margin: 0;
+        padding: 0;
+        overflow-y: auto;
+
+        list-style: none;
+    }
+
+    & .assistant-hint, & .assistant-status {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        color: var(--secondary-text-color);
+        font-size: var(--font-size-subtext);
+        line-height: var(--font-line-height-subtext);
+    }
+
+    & .assistant-msg {
+        max-width: 85%;
+        padding: 6px 10px;
+        border-radius: var(--border-radius-medium);
+
+        font-size: var(--font-size-general-label);
+        line-height: var(--font-line-height-general-label);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+
+        &.user {
+            align-self: flex-end;
+            background-color: var(--primary-selected-color);
+        }
+
+        &.assistant {
+            align-self: flex-start;
+            background-color: var(--allgrey-background-color);
+        }
+
+        &.error {
+            align-self: flex-start;
+            background-color: var(--allgrey-background-color);
+
+            color: var(--negative-color);
+        }
+    }
+
+    & .spinner {
+        width: 14px;
+        height: 14px;
+        border: 2px solid var(--ui-border-color);
+        border-block-start-color: var(--primary-color);
+        border-radius: 50%;
+
+        animation: assistant-spin 0.8s linear infinite;
+    }
+
+    & .assistant-form {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        padding-block: 2px;
+        padding-inline: 10px 2px;
+        border: var(--border-width) var(--border-style) var(--ui-border-color);
+        border-radius: var(--border-radius-small);
+
+        &:focus-within {
+            border-color: var(--primary-color);
+        }
+
+        & input {
+            flex: 1;
+            min-width: 0;
+            margin: 0;
+            padding: 6px 0;
+            border: 0;
+            outline: 0;
+            background: none;
+
+            font-size: var(--font-size-general-label);
+        }
+
+        & .btn-assistant-send {
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border-radius: var(--border-radius-small);
+
+            color: var(--primary-color);
+
+            &:hover:not(:disabled) {
+                background-color: var(--primary-background-hover-color);
+            }
+
+            &:disabled {
+                color: var(--disabled-text-color);
+                cursor: default;
+            }
+
+            & svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+    }
+}
+
+@keyframes assistant-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 transparent; }
+    50% { box-shadow: 0 0 0 4px var(--primary-background-hover-color); }
+}
+
+@keyframes assistant-spin {
+    to { rotate: 360deg; }
+}

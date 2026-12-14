@@ -1,17 +1,18 @@
 import { httpService } from './http.service'
 
-// The backend's AI routes (api/ai). They work on a board saved on the backend, so there is no local version.
-// Both resolve with the new task's fields: { title, statusId, priorityId, date, memberIds, labelId }
+// The backend's board assistant (api/ai). It works on a board saved on the backend, so there is no local version.
+// Both resolve with { txt, reply, actions }: what was heard or typed, the answer in words, and the board changes
+// to make (applyAiActions in board.actions)
 export const aiService = {
-    getVoiceTask,
-    getTextTask,
+    getVoiceCommand,
+    getTextCommand,
 }
 
 // audioBlob: the raw recording (useVoiceRecorder). The type goes in the URL, the body is only the audio
-function getVoiceTask(boardId, audioBlob, mimeType) {
-    return httpService.post(`ai/board/${boardId}/voice-task?mimeType=${encodeURIComponent(mimeType)}`, audioBlob)
+function getVoiceCommand(boardId, audioBlob, mimeType) {
+    return httpService.post(`ai/board/${boardId}/voice-command?mimeType=${encodeURIComponent(mimeType)}`, audioBlob)
 }
 
-function getTextTask(boardId, txt) {
-    return httpService.post(`ai/board/${boardId}/text-task`, { txt })
+function getTextCommand(boardId, txt) {
+    return httpService.post(`ai/board/${boardId}/text-command`, { txt })
 }

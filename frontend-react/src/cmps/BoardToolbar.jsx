@@ -13,7 +13,7 @@ import { Icon } from './Icon'
 import { BoardViewSwitcher } from './BoardViewSwitcher'
 import { KanbanBattery } from './KanbanBattery'
 import { SortMenu } from './SortMenu'
-import { VoiceTaskButton } from './VoiceTaskButton'
+import { BoardAssistant } from './BoardAssistant'
 
 // The row under the view tabs: New task, Search, Person, Filter, Sort, Hide, Group by.
 // New task, Search and Sort work; the rest is visual only for now - the functionality comes near the end of the project.
@@ -67,24 +67,15 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings, isHeader
     // Adds a task to the board's first group, like the group's "+ Add item" does.
     // A board without groups gets a new group with the task in it.
     async function onAddNewTask() {
+        const task = boardService.getEmptyTask('New task',board)
+        const firstGroup = board.groups?.[0]
         try {
-            await saveNewTask(boardService.getEmptyTask('New task', board))
+            if (firstGroup) await addTask(firstGroup.id, task)
+            else await addGroup({ ...boardService.getEmptyGroup(), tasks: [task] })
+            showNewTaskMsg(task)
         } catch (err) {
             showErrorMsg('Cannot add task')
         }
-    }
-
-    // The mic's task: the fields it heard go into the board's columns, then it's added just like New task.
-    // Errors go back to VoiceTaskButton, which shows them
-    async function onAddVoiceTask(fields) {
-        await saveNewTask(getVoiceTask(fields, board))
-    }
-
-    async function saveNewTask(task) {
-        const firstGroup = board.groups?.[0]
-        if (firstGroup) await addTask(firstGroup.id, task)
-        else await addGroup({ ...boardService.getEmptyGroup(), tasks: [task] })
-        showNewTaskMsg(task)
     }
 
     return (
@@ -102,7 +93,8 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings, isHeader
                 </button>
             </div>}
 
-            {!isKanban && <VoiceTaskButton boardId={board._id} onAddVoiceTask={onAddVoiceTask} />}
+            {/* A new chat on each board */}
+            <BoardAssistant key={board._id} boardId={board._id} />
 
             <label
                 // Stays wide while it has text, so an active search is never hidden
@@ -175,26 +167,6 @@ const MONDAY_TOOLTIP_SX = {
     fontSize: '14px',
     fontWeight: 400,
     lineHeight: '20px',
-}
-
-// The voice task's fields ({ title, statusId, priorityId, date, memberIds, labelId }) -> a new task,
-// each field in the board's first column of its type. A field that wasn't said keeps the column's empty value
-function getVoiceTask(fields, board) {
-    const task = boardService.getEmptyTask(fields.title || 'New task', board)
-    const valueByType = {
-        status: fields.statusId,
-        priority: fields.priorityId,
-        date: fields.date,
-        members: fields.memberIds?.length ? fields.memberIds : null,
-        labels: fields.labelId,
-    }
-
-    const values = { ...task.values }
-    for (const type in valueByType) {
-        const column = board.columns.find(column => column.type === type)
-        if (column && valueByType[type]) values[column.id] = valueByType[type]
-    }
-    return { ...task, values }
 }
 
 function ToolbarItem({ item }) {
