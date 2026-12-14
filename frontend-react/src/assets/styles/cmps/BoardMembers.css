@@ -1,16 +1,41 @@
-/* Values from monday (monday-design-values.json -> boardHeader.actions.membersAvatars / inviteButton / copyLinkButton) */
+/* BoardMembers.jsx + InviteMembers.jsx
+   1. Board header  - the avatars, the Invite / copy link buttons and the members popover
+   2. Invite dialog - MUI renders it in <body>, so it's not inside .board-members
+   3. Search dropdown - MUI renders it in <body> too, so it's not inside the dialog */
+
+
+/* ---- 1. Board header ----
+   Values from monday (monday-design-values.json -> boardHeader.actions.membersAvatars / inviteButton / copyLinkButton) */
 .board-members {
     display: flex;
     align-items: center;
     gap: var(--spacing-small);
+
+    .member-avatar,
+    .members-more {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--primary-background-color);
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .member-avatar.initials,
+    .members-more {
+        background-color: var(--ui-background-color);
+        color: var(--primary-text-color);
+        font-size: 12px;
+    }
 
     .btn-members {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         height: 32px;
-        margin: 0;
         /* forms.css gives every button a margin */
+        margin: 0;
         /* 8px + the first avatar's -8px overlap = 16px on the left */
         padding: var(--spacing-xs) var(--spacing-small) var(--spacing-xs) var(--spacing-medium);
         border: none;
@@ -33,24 +58,6 @@
         .members-more {
             margin-inline-start: -8px;
         }
-    }
-
-    .member-avatar,
-    .members-more {
-        display: grid;
-        place-items: center;
-        width: 28px;
-        height: 28px;
-        border: 1px solid var(--primary-background-color);
-        border-radius: 50%;
-        object-fit: cover;
-    }
-
-    .member-avatar.initials,
-    .members-more {
-        background-color: var(--ui-background-color);
-        color: var(--primary-text-color);
-        font-size: 12px;
     }
 
     /* Invite + copy link: one joined pair of bordered buttons */
@@ -104,342 +111,194 @@
         border-radius: 0 var(--border-radius-small) var(--border-radius-small) 0;
     }
 
-    /* Popover contents - not in the extracted values yet */
-    .member-list {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-
-        & li {
-            display: flex;
-            align-items: center;
-            gap: var(--spacing-small);
-            padding: var(--spacing-xs) 0;
-        }
-
-        .member-avatar {
-            margin: 0;
-        }
+    /* Members popover - not in the extracted values yet */
+    .member-list li {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-small);
+        padding: var(--spacing-xs) 0;
     }
-
-    .users-list {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-
-        .empty-msg {
-            font-size: 12px;
-            color: var(--secondary-text-color)
-        }
-
-        & li {
-
-            .user-preview {
-                display: grid;
-                align-items: center;
-                column-gap: 0.5em;
-
-                & img {
-                    grid-column: 1;
-                    grid-row: 1/3;
-                }
-
-
-                .user-fullname,
-                .user-username {
-                    max-width: 100px;
-                    overflow: clip;
-                    text-overflow: ellipsis;
-                }
-
-
-                .user-fullname {
-                    margin-inline-end: 0.5em;
-                    font-size: 12px;
-                    grid-column: 2;
-                    grid-row: 1;
-                    text-overflow: ellipsis;
-                }
-
-                .user-username {
-                    margin-inline-end: 0.5em;
-
-                    font-size: 12px;
-                    grid-column: 2;
-                    grid-row: 2;
-                    text-wrap: nowrap;
-                }
-            }
-
-            .invite-btn {
-                justify-self: end;
-                margin-block: 0;
-                margin-inline-start: auto;
-                background-color: var(--primary-color);
-                border-radius: var(--border-radius-small);
-                color: white;
-            }
-
-            .invite-btn.disabled {
-                opacity: 0.5;
-                cursor: not-allowed;
-            }
-
-            .invite-btn:not(.disabled):hover {
-                opacity: 0.7;
-            }
-
-            display: flex;
-            align-items: center;
-            /* justify-content: space-between; */
-            margin-block-end: var(--spacing-small);
-            /* gap: var(--spacing-small); */
-            padding: var(--spacing-xs) 0;
-        }
-
-        & li:has(.disabled) {
-            opacity: 0.5;
-        }
-
-        .member-avatar {
-            margin: 0;
-        }
-    }
-
 }
 
-.MuiAutocomplete-root:focus-visible,
-.MuiFormControl-root:focus-visible,
-.MuiInputBase-root:focus-visible,
-fieldset:focus-visible {
-    outline: 0;
-}
 
-.MuiAutocomplete-root:focus,
-.MuiFormControl-root:focus,
-.MuiInputBase-root:focus,
-fieldset:focus {
-    outline: 0;
-}
-
+/* ---- 2. Invite dialog ---- */
 .invite-popover {
-
-    .MuiInputBase-root.Mui-focused {
-        fieldset {
-            border-width: 1px;
-            border-color: rgba(0, 0, 0, 0.23);
-        }
-    }
-
-    .MuiFormControl-root {
-        height: 35px;
-
-
-
-        .MuiInputBase-root {
-            height: 100%;
-
-            input {
-                height: 100%;
-            }
-        }
+    .MuiBackdrop-root {
+        background-color: var(--backdrop-color);
     }
 
     .MuiPaper-root {
-        height: 650px;
         width: 605px;
+        height: 650px;
         border-radius: 15px;
-
     }
 
-    .members-dialog {
-        .dialog-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-block-end: 32px;
-
-            button {
-                width: 32px;
-                height: 32px;
-                padding: 0;
-                margin: 0;
-            }
-        }
-
-        .MuiDivider-root {
-            width: 100%;
-            justify-self: center;
-            border-color: var(--ui-border-color);
-            padding-inline: 32px;
-            margin: auto;
-            margin-block-end: 12px;
-        }
-
-        padding: 32px;
-
-        h5 {
-            margin-top: var(--spacing-medium);
-            margin-bottom: 12px;
-            ;
-            font-size: 14px;
-        }
-
-        & li {
-            height: 52px;
-            padding: var(--spacing-small);
-            justify-content: space-between;
-
-            .user-preview {
-                display: grid;
-                align-items: center;
-                column-gap: 0.5em;
-
-                & img {
-                    grid-column: 1;
-                }
-
-
-                .user-fullname,
-                .user-username {
-                    max-width: 100px;
-                    overflow: clip;
-                    text-overflow: ellipsis;
-                }
-
-
-                .user-fullname {
-                    margin-inline-end: 0.5em;
-                    font-size: 14px;
-                    grid-column: 2;
-                    grid-row: 1;
-                    text-overflow: ellipsis;
-                }
-            }
-
-            .user-actions {
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                justify-content: center;
-
-                .remove-btn {
-                    border-radius: 50%;
-
-                }
-
-                .remove-btn:hover {
-                    background-color: var(--primary-background-hover-color);
-                }
-
-                .owner-btn.owner {
-                    color: var(--primary-color);
-                }
-
-                .owner-btn>.icon {
-                    opacity: 1;
-                    transition: 0.1s ease-in;
-                }
-
-                .owner-btn:not(.disabled, .owner)>.icon:hover {
-                    opacity: 0.5;
-                }
-
-
-                button {
-                    width: 32px;
-                    height: 32px;
-                    margin: 0;
-                    padding: 0;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                }
-            }
-
-
-            .invite-btn {
-                justify-self: end;
-                margin-block: 0;
-                margin-inline-start: auto;
-                background-color: var(--primary-color);
-                border-radius: var(--border-radius-small);
-                color: white;
-            }
-
-            .invite-btn.disabled {
-                opacity: 0.5;
-                cursor: not-allowed;
-            }
-
-            .invite-btn:not(.disabled):hover {
-                opacity: 0.7;
-            }
-
-            display: flex;
-            align-items: center;
-            /* justify-content: space-between; */
-            margin-block-end: var(--spacing-small);
-            /* gap: var(--spacing-small); */
-        }
-
-        .member-avatar,
-        .members-more {
-            display: grid;
-            place-items: center;
-            width: 32px;
-            height: 32px;
-            border: 1px solid var(--primary-background-color);
-            border-radius: 50%;
-            object-fit: cover;
-        }
-    }
-
-    li:not(:has(.invite-dropdown-option)):hover {
-        background-color: var(--primary-background-hover-color);
-    }
-
-    li:not(:has(.invite-dropdown-option)):hover .btn-icon {
-        background-color: inherit;
-    }
-
-    input {
-        width: 100%;
+    /* Search field */
+    .MuiFormControl-root {
         height: 35px;
     }
-}
 
-.invite-form {
-    h2 {
-        line-height: 100%;
-        font: var(--font-h2-medium);
-        color: var(--primary-text-color);
-        /* padding-inline: 32px; */
-        margin-block: 0;
+    .MuiInputBase-root,
+    .MuiInputBase-root input {
+        height: 100%;
     }
 
-    /* display: flex; */
-    gap: var(--spacing-small);
-    margin-bottom: var(--spacing-small);
+    /* Keeps MUI's resting border on focus, instead of its thick primary one */
+    .MuiInputBase-root.Mui-focused fieldset {
+        border-width: 1px;
+        border-color: rgba(0, 0, 0, 0.23);
+    }
 }
 
-.MuiAutocomplete-root.invite-members-dropdown {
-    width: 100%;
+.members-dialog {
+    padding: var(--spacing-xl);
+
+    .dialog-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-block-end: var(--spacing-xl);
+
+        & h2 {
+            margin: 0;
+            color: var(--primary-text-color);
+            font: var(--font-h2-medium);
+        }
+
+        & button {
+            width: 32px;
+            height: 32px;
+            margin: 0;
+            padding: 0;
+        }
+    }
+
+    .invite-form {
+        margin-block-end: var(--spacing-small);
+    }
+
+    & h5 {
+        margin-block: var(--spacing-medium) 12px;
+        font-size: 14px;
+    }
+
+    /* The line under the "People" title. Two classes, to win over MUI's own margins */
+    .MuiDivider-root {
+        margin: 0 0 12px;
+        border-color: var(--ui-border-color);
+    }
+
+    .member-avatar {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--primary-background-color);
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    /* The board's members */
+    .users-list {
+        overflow: scroll;
+
+        & li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 52px;
+            margin-block-end: var(--spacing-small);
+            padding: var(--spacing-small);
+
+            &:hover {
+                background-color: var(--primary-background-hover-color);
+            }
+        }
+    }
+
+    .user-preview {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+    }
+
+    .user-fullname {
+        max-width: 100px;
+        margin-inline-end: 0.5em;
+        overflow: clip;
+        font-size: 14px;
+        text-overflow: ellipsis;
+    }
+
+    .user-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        & button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            margin: 0;
+            padding: 0;
+            /* Lets the row's hover color show through */
+            background-color: transparent;
+        }
+
+        .remove-btn {
+            border-radius: 50%;
+
+            &:hover {
+                background-color: var(--primary-background-hover-color);
+            }
+        }
+
+        .owner-btn {
+            .icon {
+                transition: 0.1s ease-in;
+            }
+
+            &.owner {
+                color: var(--primary-color);
+            }
+
+            &:not(.owner) .icon:hover {
+                opacity: 0.5;
+            }
+        }
+    }
+}
+
+
+/* ---- 3. Search dropdown ---- */
+.dropdown-header {
+    margin-bottom: var(--spacing-medium);
+    padding-inline-start: var(--spacing-medium);
+}
+
+ul.invite-dropdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    /* The ul is needed to win over MUI's own option padding and height */
+    .MuiAutocomplete-option {
+        min-height: 32px;
+        padding: 4px 12px;
+    }
 }
 
 .invite-dropdown-option {
-    width: 100%;
     display: flex;
     align-items: center;
     column-gap: 0.5em;
-    /* height:32px; */
-
-
+    width: 100%;
 
     .member-avatar {
         width: auto;
         height: 32px;
-        align-self: center;
     }
 
     .option-fullname {
@@ -447,39 +306,8 @@ fieldset:focus {
     }
 
     .in-board-msg {
+        margin-inline-start: auto;
         color: var(--secondary-text-color);
         font-size: 12px;
-        margin-inline-start: auto;
-        justify-self: end;
     }
-
-
-}
-
-.dropdown-header {
-    padding-inline-start: var(--spacing-medium);
-    margin-bottom: var(--spacing-medium);
-}
-
-.MuiDialog-root .MuiBackdrop-root {
-    background-color: var(--backdrop-color);
-}
-
-.users-list {
-    overflow: scroll;
-}
-
-/* Space between the autocomplete options */
-ul.invite-dropdown-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-}
-
-/* Size of each option */
-ul.invite-dropdown-list .MuiAutocomplete-option {
-    padding: 4px 12px;
-    min-height: 32px;
 }
