@@ -6,6 +6,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar'
 
 import { Popover } from './Popover'
+import { EmptyCellTrigger } from './EmptyCellTrigger'
 import { formatDate } from '../services/util.service'
 
 // The task due date cell: shows the date ("Nov 10") and opens a monday-style calendar under it.
@@ -66,8 +67,8 @@ export function DatePicker({ value, onChange }) {
                 onClose={onClosePicker}
                 className="date-picker-popover"
                 animation="slide"
-                trigger={
-                    <button
+                trigger={value || isOpen
+                    ? <button
                         type="button"
                         className="date-picker-btn"
                         onClick={onTogglePicker}
@@ -76,6 +77,8 @@ export function DatePicker({ value, onChange }) {
                     >
                         {formatDate(value)}
                     </button>
+                    // An empty cell shows monday's "+ calendar" hint on hover
+                    : <EmptyCellTrigger type="date" onStartEdit={onTogglePicker} />
                 }
             >
                 <input
