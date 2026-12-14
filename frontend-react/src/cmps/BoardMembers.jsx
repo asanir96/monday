@@ -93,6 +93,8 @@ export function BoardMembers({ board }) {
 
         try {
             await updateBoardOptimistic({ ...board, owners: board.owners ? [...board.owners, user] : [user] })
+            showSuccessMsg('A board owner was successfully added')
+
         } catch (err) {
             showErrorMsg('Cannot invite member')
         }
@@ -106,6 +108,8 @@ export function BoardMembers({ board }) {
 
         try {
             await updateBoardOptimistic({ ...board, members: [...members, user] })
+            showSuccessMsg('Successfully invited 1 user')
+
         } catch (err) {
             showErrorMsg('Cannot invite member')
         }
