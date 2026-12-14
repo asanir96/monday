@@ -1,6 +1,6 @@
-/* Structural styles only - final look comes with the monday values pass.
-   The button fills its cell and adds no height of its own, so date rows are as tall as the others */
+/* The button fills its cell and adds no height of its own, so date rows are as tall as the others */
 .date-picker {
+    position: relative;
     height: 100%;
 
     & .popover-wrapper {
@@ -21,8 +21,124 @@
     text-align: center;
 }
 
+/* monday's date picker: a text field on top, the month, then Today / Clear.
+   Opens centered under the cell, since the date column is often near the board's right edge */
 .date-picker-popover {
     display: flex;
-    gap: .5rem;
+    flex-direction: column;
+    gap: var(--spacing-small);
+    width: 296px;
     min-width: auto;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+
+    .date-picker-txt {
+        height: 32px;
+        margin: 0;
+        padding: 0 var(--spacing-small);
+        border: 1px solid var(--ui-border-color);
+        border-radius: var(--border-radius-small);
+        color: var(--primary-text-color);
+        font: inherit;
+        font-size: 14px;
+
+        &:hover {
+            border-color: var(--primary-text-color);
+        }
+
+        &:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        &.error {
+            border-color: var(--negative-color);
+        }
+    }
+
+    .MuiDateCalendar-root {
+        width: 100%;
+        height: fit-content;
+        max-height: none;
+        margin: 0;
+    }
+
+    .MuiPickersCalendarHeader-root {
+        margin-block: 0 var(--spacing-xs);
+        padding-inline: var(--spacing-xs) 0;
+    }
+
+    .MuiPickersCalendarHeader-label {
+        font-family: var(--font-family);
+        font-size: 14px;
+    }
+
+    .MuiDayCalendar-weekDayLabel {
+        width: 38px;
+        color: var(--secondary-text-color);
+        font-family: var(--font-family);
+    }
+
+    .MuiPickerDay-root {
+        width: 38px;
+        height: 32px;
+        margin-inline: 0;
+        border-radius: var(--border-radius-small);
+        font-family: var(--font-family);
+        font-size: 14px;
+
+        &:hover {
+            background-color: var(--primary-background-hover-color);
+        }
+    }
+
+    .MuiPickerDay-dayOutsideMonth {
+        color: var(--disabled-text-color);
+    }
+
+    /* Today: monday underlines it instead of a ring */
+    .MuiPickerDay-today:not(.Mui-selected) {
+        border: 0;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            width: 1em;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+    }
+
+    .MuiPickerDay-root.Mui-selected,
+    .MuiPickerDay-root.Mui-selected:hover,
+    .MuiPickerDay-root.Mui-selected:focus {
+        background-color: var(--primary-color);
+        color: var(--text-color-on-primary);
+    }
+
+    .date-picker-actions {
+        display: flex;
+        justify-content: space-between;
+        padding-block-start: var(--spacing-small);
+        border-block-start: 1px solid var(--layout-border-color);
+
+        button {
+            height: 32px;
+            margin: 0;
+            padding: 0 var(--spacing-small);
+            border: 0;
+            border-radius: var(--border-radius-small);
+            background: none;
+            color: var(--primary-text-color);
+            font: inherit;
+            font-size: 14px;
+            cursor: pointer;
+
+            &:hover {
+                background-color: var(--primary-background-hover-color);
+            }
+        }
+    }
 }
