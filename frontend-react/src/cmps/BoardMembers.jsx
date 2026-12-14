@@ -9,6 +9,8 @@ import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { makeId } from '../services/util.service'
 import { MemberAvatar } from './MemberAvatar'
 import { Tooltip } from '@mui/material'
+import Dialog from '@mui/material/Dialog';
+import { InviteMembers } from './InviteMembers'
 import { debounce } from '../services/util.service'
 import { useEffectUpdate } from '../customHooks/useEffectUpdate'
 const MAX_SHOWN = 3
@@ -17,7 +19,6 @@ const MAX_SHOWN = 3
 export function BoardMembers({ board }) {
     const [openPopover, setOpenPopover] = useState(null) // null | 'members' | 'invite'
     const [name, setName] = useState('')
-    const users = useSelector(storedState => storedState.userModule.users)
     const setNameDebounced = useRef(debounce(setName, 300)).current
 
     useEffect(() => {
@@ -67,20 +68,44 @@ export function BoardMembers({ board }) {
     //         showErrorMsg('Cannot invite member')
     //     }
     // }
+    async function onRemoveUser(user) {
+        const { _id: userId } = user
+        if (!userId || !members.some(member => member._id === userId)) {
+            showErrorMsg(`Something went wrong`)
+            return
+        }
 
+        try {
+            await updateBoardOptimistic({ ...board, members: members.filter(member => member._id !== user._id) })
+            showSuccessMsg('Successfully removed 1 user from board')
+        } catch (err) {
+            showErrorMsg('Cannot remove member')
+        }
+    }
+
+    async function onAddBoardOwner(user) {
+        const { _id: userId } = user
+
+        if (!userId || !members.some(member => member._id === userId)) {
+            showErrorMsg(`Something went wrong`)
+            return
+        }
+
+        try {
+            await updateBoardOptimistic({ ...board, owners: board.owners ? [...board.owners, user] : [user] })
+        } catch (err) {
+            showErrorMsg('Cannot invite member')
+        }
+    }
     async function onInvite(user) {
-        console.log('onInvite-> user',user)
-
-        const { username, fullname, _id: userId } = user
+        const { fullname, _id: userId } = user
         if (userId && members.find(member => member._id === userId)) {
             showErrorMsg(`${fullname} is already a member`)
             return
         }
 
-        // No users service yet - a new member is just a mini-user {_id, fullname, imgUrl}
         try {
             await updateBoardOptimistic({ ...board, members: [...members, user] })
-            setName('')
         } catch (err) {
             showErrorMsg('Cannot invite member')
         }
@@ -119,41 +144,35 @@ export function BoardMembers({ board }) {
             </Popover>
 
             <div className="invite-group">
-                <Popover
-                    isOpen={openPopover === 'invite'}
-                    onClose={closePopover}
-                    className="invite-popover"
-                    trigger={
-                        <button
-                            className="btn-invite"
-                            onClick={() => togglePopover('invite')}
-                            aria-expanded={openPopover === 'invite'}
-                        >
-                            Invite / {members.length}
-                        </button>
-                    }
+                <button
+                    className="btn-invite"
+                    onClick={() => togglePopover('invite')}
+                    aria-expanded={openPopover === 'invite'}
                 >
-                    <form className="invite-form" onSubmit={onInvite}>
-                        <input
-                            type="text"
-                            value={name}
-                            placeholder="Enter a name"
-                            aria-label="Name of the member to invite"
-                            autoFocus
-                            onChange={ev => setName(ev.target.value)}
-                        />
-                    </form>
-                    <h5>Users</h5>
-                    <UserList users={users} onInvite={onInvite} board={board} />
-                    {/* <h5>Members</h5>
-                    <MemberList members={members} /> */}
-                </Popover>
+                    Invite / {members.length}
+                </button>
+
+                <Dialog
+                    fullWidth={605}
+                    // maxWidth={605}
+                    onClose={closePopover}
+                    open={openPopover === 'invite'}
+                    className="invite-popover"
+                >
+                    <InviteMembers
+                        board={board}
+                        name={name}
+                        setName={setName}
+                        onInvite={onInvite}
+                        onRemoveUser={onRemoveUser}
+                        onAddBoardOwner={onAddBoardOwner} />
+                </Dialog>
 
                 <button className="btn-copy-link" title="Copy board link" onClick={onCopyLink}>
                     <Icon name="copyLink" section="boardHeader" />
                 </button>
             </div>
-        </div>
+        </div >
     )
 }
 
@@ -169,39 +188,5 @@ function MemberList({ members }) {
         </ul>
     )
 }
-function UserList({ users, onInvite, board }) {
-    const { members } = board
 
-    return (
-        <ul className="users-list">
-            {users && users.length ? users.map(user => {
-                const { fullname, username, _id: userId } = user
-
-                const isMember = userId ?
-                    members.find(member => member._id === userId)
-                    : (members.some(member => member.fullname?.toLowerCase() === fullname?.toLowerCase() ||
-                        member.username?.toLowerCase() === username?.toLowerCase()))
-
-                return <li key={user._id}>
-                    <div className='user-preview'>
-                        <MemberAvatar member={user} initialsClassName="initials" />
-                        <Tooltip title={user.fullname}><div className='user-fullname'>{user.fullname}</div></Tooltip>
-                        <Tooltip title={user.username}><div className='user-username'>Username: {user.username}</div></Tooltip>
-                    </div>
-                    <Tooltip title={isMember ? 'already a member' : 'Invite to board'}>
-                        <button
-                            className={`invite-btn${isMember ? ' disabled' : ''}`}
-                            disabled={isMember}
-                            title={isMember ? 'already a member' : ''}
-                            onClick={() => onInvite(user)}>Invite</button>
-                    </Tooltip>
-                </li>
-            }) :
-                <div className='empty-msg'>
-                    No users match description..
-                </div>
-                }
-        </ul>
-    )
-}
 

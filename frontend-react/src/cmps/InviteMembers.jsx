@@ -1,0 +1,139 @@
+import { useState } from 'react';
+import { useSelector } from 'react-redux';
+import { MemberAvatar } from './MemberAvatar'
+import { Tooltip } from '@mui/material'
+import { Icon } from './Icon'
+
+import TextField from '@mui/material/TextField';
+import Autocomplete from '@mui/material/Autocomplete';
+
+
+export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, onAddBoardOwner }) {
+    const users = useSelector(storedState => storedState.userModule.users)
+
+    return <section className='members-dialog'>
+        <form className="invite-form" onSubmit={onInvite}>
+
+            <h2>Invite to this board</h2>
+
+            <Autocomplete
+                inputValue={name}
+                value={null}
+                forcePopupIcon={false}
+                onChange={(ev, user) => {
+                    if (!user) return
+                    setName('')
+                    onInvite(user)
+                }}
+                groupBy={() => 'Users'}
+                sx={{
+                    '& .MuiAutocomplete-option': {
+                        marginBottom: '4px',
+                        padding: '8px 12px',
+                    },
+                }}
+                renderGroup={(params) => (
+                    <li key={params.key}>
+                        <div className="dropdown-header">
+                            People
+                        </div>
+                        <ul className="invite-dropdown-list">
+                            {params.children}
+                        </ul>
+                    </li>
+                )}
+                slotProps={{
+                    popper: {
+                        modifiers: [
+                            {
+                                name: 'offset',
+                                options: {
+                                    offset: [2, -1],
+                                },
+                            },
+                        ],
+                    },
+                    paper: {
+                        sx: {
+                            width: '99%',
+                            marginTop: '0px',
+                            top: -2,
+                            borderRadius: '8px',
+                            boxShadow: `
+    0 4px 10px -3px rgba(88, 88, 88, 0.12),
+    0 -2px 0 0 rgb(255, 255, 255),
+    2px 0 10px 4px rgba(88, 88, 88, 0.10),
+    -2px 0 10px 10px rgba(88, 88, 88, 0.10)
+`,
+                            marginTop: '4px',
+                            backgroundColor: '#fff',
+                        },
+                    },
+                }}
+                className='invite-members-dropdown'
+                onInputChange={(ev, newValue, reason) => {
+                    if (reason === 'selectOption') return
+                    setName(newValue)
+                }}
+                options={users}
+                getOptionLabel={(option) => option.fullname}
+                renderOption={(props, option) => {
+                    const isInBoard = board.members.some(member => member._id === option._id)
+                    return <li {...props}>
+                        <div className='invite-dropdown-option' >
+                            <MemberAvatar member={option} />
+                            <div className='option-fullname'>{option.fullname}</div>
+                            {isInBoard && <strong className='in-board-msg'>Already added</strong>}
+                        </div>
+                    </li>
+                }}
+                renderInput={(params) =>
+                    <TextField
+                        placeholder="Search by name"
+                        {...params} />}
+            />
+        </form>
+
+        <h5>People</h5>
+        <UserList
+            users={board.members}
+            onInvite={onInvite}
+            board={board}
+            onRemoveUser={onRemoveUser}
+            onAddBoardOwner={onAddBoardOwner} />
+    </section>
+}
+
+function UserList({ users, onInvite, board, onRemoveUser,onAddBoardOwner }) {
+    const { members } = board
+
+    return (
+        <ul className="users-list">
+            {users && users.length ? users.map(user => {
+                const isOwner = board.owners?.some(owner => owner._id === user._id) || board.createdBy._id === user._id
+
+                return <li key={user._id}>
+                    <div className='user-preview'>
+                        <MemberAvatar member={user} initialsClassName="initials" />
+                        <Tooltip title={user.fullname}><div className='user-fullname'>{user.fullname}</div></Tooltip>
+                    </div>
+                    <div className='user-actions'>
+                        <button className={`btn-icon owner-btn${isOwner ? ' owner' : ''}`} onClick={() => onAddBoardOwner(user)}>
+                            <Icon name="boardOwner" section="inviteDialog" />
+
+                        </button>
+                        <button className='btn-icon remove-btn' onClick={() => onRemoveUser(user)}>
+                            <Icon name="removeFromBoard" section="inviteDialog" />
+
+                        </button>
+                    </div>
+
+                </li>
+            }) :
+                <div className='empty-msg'>
+                    No users match description..
+                </div>
+            }
+        </ul>
+    )
+}

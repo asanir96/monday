@@ -206,9 +206,231 @@
         }
     }
 
-    .invite-form {
-        display: flex;
-        gap: var(--spacing-small);
-        margin-bottom: var(--spacing-small);
+}
+
+.MuiAutocomplete-root:focus-visible,
+.MuiFormControl-root:focus-visible,
+.MuiInputBase-root:focus-visible,
+fieldset:focus-visible {
+    outline: 0;
+}
+
+.MuiAutocomplete-root:focus,
+.MuiFormControl-root:focus,
+.MuiInputBase-root:focus,
+fieldset:focus {
+    outline: 0;
+}
+
+.invite-popover {
+
+    .MuiInputBase-root.Mui-focused {
+        fieldset {
+            border-width: 1px;
+            border-color: rgba(0, 0, 0, 0.23);
+        }
     }
+
+    .MuiFormControl-root {
+        height: 35px;
+
+
+
+        .MuiInputBase-root {
+            height: 100%;
+
+            input {
+                height: 100%;
+            }
+        }
+    }
+
+    .MuiPaper-root {
+        height: 650px;
+        width:605px;
+        border-radius: 15px;
+
+    }
+
+    .members-dialog {
+        
+        padding: 32px;
+
+
+
+        & li {
+            height: 52px;
+            padding: var(--spacing-small);
+            justify-content: space-between;
+
+            .user-preview {
+                display: grid;
+                align-items: center;
+                column-gap: 0.5em;
+
+                & img {
+                    grid-column: 1;
+                }
+
+
+                .user-fullname,
+                .user-username {
+                    max-width: 100px;
+                    overflow: clip;
+                    text-overflow: ellipsis;
+                }
+
+
+                .user-fullname {
+                    margin-inline-end: 0.5em;
+                    font-size: 14px;
+                    grid-column: 2;
+                    grid-row: 1;
+                    text-overflow: ellipsis;
+                }
+            }
+
+            .user-actions {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+
+                .owner-btn.owner {
+                    color: var(--primary-color);
+                }
+
+                .owner-btn>.icon {
+                    opacity: 1;
+                    transition: 0.1s ease-in;
+                }
+
+                .owner-btn:not(.disabled, .owner)>.icon:hover {
+                    opacity: 0.5;
+                }
+
+
+                button {
+                    width: 32px;
+                    height: 32px;
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+            }
+
+
+            .invite-btn {
+                justify-self: end;
+                margin-block: 0;
+                margin-inline-start: auto;
+                background-color: var(--primary-color);
+                border-radius: var(--border-radius-small);
+                color: white;
+            }
+
+            .invite-btn.disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+            .invite-btn:not(.disabled):hover {
+                opacity: 0.7;
+            }
+
+            display: flex;
+            align-items: center;
+            /* justify-content: space-between; */
+            margin-block-end: var(--spacing-small);
+            /* gap: var(--spacing-small); */
+        }
+
+        .member-avatar,
+        .members-more {
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--primary-background-color);
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    }
+
+    li:not(:has( .invite-dropdown-option)):hover {
+        background-color: var(--primary-background-hover-color);
+    }
+
+     li:not(:has( .invite-dropdown-option)):hover .btn-icon {
+        background-color: inherit;
+    }
+
+    input {
+        width: 100%;
+        height: 35px;
+    }
+}
+
+.invite-form {
+    h2 {
+        /* padding-inline: 32px; */
+        margin-block-end: 32px;
+    }
+
+    /* display: flex; */
+    gap: var(--spacing-small);
+    margin-bottom: var(--spacing-small);
+}
+
+.MuiAutocomplete-root.invite-members-dropdown {
+    width: 100%;
+
+    .MuiAutocomplete-option{
+    margin-bottom: 4px;
+    padding: 8px 12px;
+    }
+}
+
+.invite-dropdown-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    column-gap: 0.5em;
+    /* height:32px; */
+    
+
+
+    .member-avatar {
+        width: auto;
+        height: 32px;
+        align-self: center;
+    }
+
+    .option-fullname {
+        font-size: 14px;
+    }
+
+    .in-board-msg {
+        color: var(--secondary-text-color);
+        font-size: 12px;
+        margin-inline-start: auto;
+        justify-self: end;
+    }
+
+
+}
+
+.dropdown-header{
+    padding-inline-start: var(--spacing-medium);
+    margin-bottom: var(--spacing-medium);
+}
+
+.MuiDialog-root .MuiBackdrop-root{
+    background-color: var(--backdrop-color);
+}
+
+.users-list{
+    overflow: scroll;
 }
