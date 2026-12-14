@@ -247,16 +247,43 @@ fieldset:focus {
 
     .MuiPaper-root {
         height: 650px;
-        width:605px;
+        width: 605px;
         border-radius: 15px;
 
     }
 
     .members-dialog {
-        
+        .dialog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-block-end: 32px;
+
+            button {
+                width: 32px;
+                height: 32px;
+                padding: 0;
+                margin: 0;
+            }
+        }
+
+        .MuiDivider-root {
+            width: 100%;
+            justify-self: center;
+            border-color: var(--ui-border-color);
+            padding-inline: 32px;
+            margin: auto;
+            margin-block-end: 12px;
+        }
+
         padding: 32px;
 
-
+        h5 {
+            margin-top: var(--spacing-medium);
+            margin-bottom: 12px;
+            ;
+            font-size: 14px;
+        }
 
         & li {
             height: 52px;
@@ -295,6 +322,15 @@ fieldset:focus {
                 flex-direction: row;
                 align-items: center;
                 justify-content: center;
+
+                .remove-btn {
+                    border-radius: 50%;
+
+                }
+
+                .remove-btn:hover {
+                    background-color: var(--primary-background-hover-color);
+                }
 
                 .owner-btn.owner {
                     color: var(--primary-color);
@@ -359,11 +395,11 @@ fieldset:focus {
         }
     }
 
-    li:not(:has( .invite-dropdown-option)):hover {
+    li:not(:has(.invite-dropdown-option)):hover {
         background-color: var(--primary-background-hover-color);
     }
 
-     li:not(:has( .invite-dropdown-option)):hover .btn-icon {
+    li:not(:has(.invite-dropdown-option)):hover .btn-icon {
         background-color: inherit;
     }
 
@@ -375,8 +411,11 @@ fieldset:focus {
 
 .invite-form {
     h2 {
+        line-height: 100%;
+        font: var(--font-h2-medium);
+        color: var(--primary-text-color);
         /* padding-inline: 32px; */
-        margin-block-end: 32px;
+        margin-block: 0;
     }
 
     /* display: flex; */
@@ -386,11 +425,6 @@ fieldset:focus {
 
 .MuiAutocomplete-root.invite-members-dropdown {
     width: 100%;
-
-    .MuiAutocomplete-option{
-    margin-bottom: 4px;
-    padding: 8px 12px;
-    }
 }
 
 .invite-dropdown-option {
@@ -399,7 +433,7 @@ fieldset:focus {
     align-items: center;
     column-gap: 0.5em;
     /* height:32px; */
-    
+
 
 
     .member-avatar {
@@ -422,15 +456,30 @@ fieldset:focus {
 
 }
 
-.dropdown-header{
+.dropdown-header {
     padding-inline-start: var(--spacing-medium);
     margin-bottom: var(--spacing-medium);
 }
 
-.MuiDialog-root .MuiBackdrop-root{
+.MuiDialog-root .MuiBackdrop-root {
     background-color: var(--backdrop-color);
 }
 
-.users-list{
+.users-list {
     overflow: scroll;
+}
+
+/* Space between the autocomplete options */
+ul.invite-dropdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Size of each option */
+ul.invite-dropdown-list .MuiAutocomplete-option {
+    padding: 4px 12px;
+    min-height: 32px;
 }
