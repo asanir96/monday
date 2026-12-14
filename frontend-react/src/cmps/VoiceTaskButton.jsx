@@ -21,7 +21,7 @@ export function VoiceTaskButton({ boardId, onAddVoiceTask }) {
         }
         document.addEventListener('keydown', onKeyDown)
         return () => document.removeEventListener('keydown', onKeyDown)
-    }, [isRecording])
+    }, [isRecording, cancelRecording])
 
     async function onToggleRecording() {
         if (isProcessing) return

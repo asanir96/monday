@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 // The first type this browser can record: webm/opus in Chrome and Firefox, mp4 in Safari
 const MIME_TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']
@@ -53,14 +53,15 @@ export function useVoiceRecorder() {
         })
     }
 
-    function cancelRecording() {
+    // Stable, so an effect can list it as a dependency
+    const cancelRecording = useCallback(() => {
         const recorder = recorderRef.current
         if (!recorder) return
         recorder.onstop = null
         _stopRecorder(recorder)
         recorderRef.current = null
         setIsRecording(false)
-    }
+    }, [])
 
     return { isRecording, startRecording, stopRecording, cancelRecording }
 }
