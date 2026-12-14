@@ -60,6 +60,8 @@ export function DatePicker({ value, onChange }) {
     }
 
     const calendarDate = typedDate ? dayjs(typedDate) : null
+    // 'YYYY-MM-DD' strings compare in date order; today itself hasn't passed
+    const isPast = !!value && value < dayjs().format('YYYY-MM-DD')
 
     return (
         <div className="date-picker">
@@ -71,7 +73,7 @@ export function DatePicker({ value, onChange }) {
                 trigger={value || isOpen
                     ? <button
                         type="button"
-                        className="date-picker-btn"
+                        className={`date-picker-btn${isPast ? ' is-past' : ''}`}
                         onClick={onTogglePicker}
                         aria-haspopup="dialog"
                         aria-expanded={isOpen}

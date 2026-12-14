@@ -53,6 +53,11 @@
     background: none;
     cursor: pointer;
     text-align: center;
+
+    /* A date that has passed is struck through, like monday */
+    &.is-past {
+        text-decoration: line-through;
+    }
 }
 
 /* monday's date picker: a text field on top, the month, then Today / Clear.
@@ -64,7 +69,9 @@
     width: 296px;
     min-width: auto;
     inset-inline-start: 50%;
-    translate: -50% 0;
+    /* transform, not translate: the slide animation (Popover.css) animates translate, which would
+       override the centering while it runs - the popover opened off to the side, then jumped here */
+    transform: translateX(-50%);
 
     .date-picker-txt {
         height: 32px;
