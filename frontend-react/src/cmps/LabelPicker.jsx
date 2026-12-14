@@ -12,17 +12,19 @@ const EMPTY_LABEL = { id: '', title: '', color: '#c4c4c4' }
 export function LabelPicker({ options, value, onChange, emptyTitle = '' }) {
     const [isOpen, setIsOpen] = useState(false)
     const currentLabel = options.find(option => option.id === value) || { ...EMPTY_LABEL, title: emptyTitle }
-    const popoverRef = useRef(null)
+    const pickerRef = useRef(null)
 
-
+    // A sideways scroll that slides the cell under the sticky Task column closes the picker.
+    // It measures the cell, not the popover: the popover (200px, centered) is wider than a narrow cell,
+    // so next to the Task column it overlaps it as soon as it opens - and closed at once
     useEffect(() => {
         if (!isOpen) return
-        
+
         function closeIfUnderFirstCol() {
-            const popoverEl = popoverRef.current
-            const firstColEl = popoverEl?.closest('tr')?.querySelector('.cell-title')
-            if (!popoverEl || !firstColEl) return
-            if (popoverEl.getBoundingClientRect().left < firstColEl.getBoundingClientRect().right) {
+            const pickerEl = pickerRef.current
+            const firstColEl = pickerEl?.closest('tr')?.querySelector('.cell-title')
+            if (!pickerEl || !firstColEl) return
+            if (pickerEl.getBoundingClientRect().left < firstColEl.getBoundingClientRect().right) {
                 setIsOpen(false)
             }
         }
@@ -42,7 +44,7 @@ export function LabelPicker({ options, value, onChange, emptyTitle = '' }) {
     }
 
     return (
-        <div className="label-picker">
+        <div className="label-picker" ref={pickerRef}>
             <Popover
                 isOpen={isOpen}
                 onClose={() => setIsOpen(false)}
@@ -61,7 +63,7 @@ export function LabelPicker({ options, value, onChange, emptyTitle = '' }) {
                     </button>
                 }
             >
-                <ul className="label-picker-list" ref={popoverRef}>
+                <ul className="label-picker-list">
                     {options.map(option => (
                         <li key={option.id}>
                             <button
