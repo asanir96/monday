@@ -7,6 +7,7 @@ import { DateCalendar } from '@mui/x-date-pickers/DateCalendar'
 
 import { Popover } from './Popover'
 import { EmptyCellTrigger } from './EmptyCellTrigger'
+import { Icon } from './Icon'
 import { formatDate } from '../services/util.service'
 
 // The task due date cell: shows the date ("Nov 10") and opens a monday-style calendar under it.
@@ -113,6 +114,13 @@ export function DatePicker({ value, onChange }) {
                     </button>
                 </div>
             </Popover>
+
+            {/* A filled cell's x, shown on hover: clears the date without opening the calendar */}
+            {value && !isOpen && (
+                <button type="button" className="btn-clear-date" onClick={() => onChange('')} aria-label="Clear date">
+                    <Icon name="close" section="menu" />
+                </button>
+            )}
         </div>
     )
 }

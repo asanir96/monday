@@ -7,6 +7,40 @@
         display: block;
         height: 100%;
     }
+
+    /* The x that clears a filled cell, at its end, shown while the cell is hovered */
+    .btn-clear-date {
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-end: var(--spacing-xs);
+        translate: 0 -50%;
+        display: none;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: var(--border-radius-small);
+        background: none;
+        color: var(--icon-color);
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-background-hover-color);
+            color: var(--primary-text-color);
+        }
+
+        .icon,
+        .icon svg {
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    &:hover .btn-clear-date {
+        display: grid;
+    }
 }
 
 .date-picker-btn {
