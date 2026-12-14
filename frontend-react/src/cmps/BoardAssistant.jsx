@@ -33,11 +33,11 @@ export function BoardAssistant({ boardId }) {
         return () => document.removeEventListener('keydown', onKeyDown)
     }, [isRecording, cancelRecording])
 
-    // The newest message stays in view
+    // The newest message (or the Listening / Working line) stays in view
     useEffect(() => {
         const msgList = msgListRef.current
         if (msgList) msgList.scrollTop = msgList.scrollHeight
-    }, [msgs, isBusy, isOpen])
+    }, [msgs, isBusy, isOpen, isRecording])
 
     function addMsg(from, msgTxt) {
         setMsgs(prevMsgs => [...prevMsgs, { id: makeId(), from, txt: msgTxt }])
