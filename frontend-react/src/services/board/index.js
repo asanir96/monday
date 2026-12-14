@@ -231,22 +231,21 @@ export function getGroupColor(group) {
     return groupColors[hash % groupColors.length]
 }
 
-// Task status values (stored on task.status) -> display title + color
-export const statusOptions = [
-    { id: 'done', title: 'Done', color: '#00c875' },
-    { id: 'workingOnIt', title: 'Working on it', color: '#fdab3d' },
-    { id: 'inProgress', title: 'In progress', color: '#579bfc' },
-    { id: 'stuck', title: 'Stuck', color: '#df2f4a' },
-    { id: 'notStarted', title: 'Not started', color: '#797e93' },
-]
+// The status and priority labels: [{ id, title, color }]. The backend defines them (GET /api/board/options);
+// loadBoardOptions() fills these arrays before the app renders (index.jsx), so they can be read anywhere
+export const statusOptions = []
+export const priorityOptions = []
 
-// Task priority values (stored on task.priority) -> display title + color (monday's default priority labels)
-export const priorityOptions = [
-    { id: 'critical', title: 'Critical', color: '#333333' },
-    { id: 'high', title: 'High', color: '#401694' },
-    { id: 'medium', title: 'Medium', color: '#5559df' },
-    { id: 'low', title: 'Low', color: '#579bfc' },
-]
+// Fills the same arrays, so every module that imported them sees the labels
+export async function loadBoardOptions() {
+    try {
+        const options = await service.getBoardOptions()
+        statusOptions.splice(0, statusOptions.length, ...options.statusOptions)
+        priorityOptions.splice(0, priorityOptions.length, ...options.priorityOptions)
+    } catch (err) {
+        console.error('Could not load the status and priority labels', err)
+    }
+}
 
 const EMPTY_STATUS = { id: '', title: '', color: '#c4c4c4' }
 
