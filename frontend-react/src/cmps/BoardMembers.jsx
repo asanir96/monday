@@ -68,9 +68,9 @@ export function BoardMembers({ board }) {
     async function onAddBoardOwner(user) {
         const { _id: userId } = user
 
-        const matchedOwner = board.owner?.find(owner=>owner._id===user._id)
+        const matchedOwner = board.owners?.find(owner=>owner._id===user._id)
         if (matchedOwner) return 
-        
+
         if (!userId || !members.some(member => member._id === userId)) {
             showErrorMsg(`Something went wrong`)
             return
