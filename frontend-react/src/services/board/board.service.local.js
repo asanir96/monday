@@ -15,9 +15,29 @@ export const boardService = {
     save,
     remove,
     addTaskComment,
-    removeTaskComment
+    removeTaskComment,
+    getBoardOptions,
 }
 window.bs = boardService
+
+// Local mode has no backend, so this stands in for the backend's api/board/board.options.js - keep it in step
+async function getBoardOptions() {
+    return {
+        statusOptions: [
+            { id: 'done', title: 'Done', color: '#00c875' },
+            { id: 'workingOnIt', title: 'Working on it', color: '#fdab3d' },
+            { id: 'inProgress', title: 'In progress', color: '#579bfc' },
+            { id: 'stuck', title: 'Stuck', color: '#df2f4a' },
+            { id: 'notStarted', title: 'Not started', color: '#797e93' },
+        ],
+        priorityOptions: [
+            { id: 'critical', title: 'Critical', color: '#333333' },
+            { id: 'high', title: 'High', color: '#401694' },
+            { id: 'medium', title: 'Medium', color: '#5559df' },
+            { id: 'low', title: 'Low', color: '#579bfc' },
+        ],
+    }
+}
 
 
 // Same filter as the backend: title text (not case sensitive) and starred only
