@@ -35,6 +35,7 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
 
 
             <Autocomplete
+                noOptionsText="No matching users"
                 inputValue={nameDraft}
                 value={null}
                 forcePopupIcon={false}
@@ -109,7 +110,7 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
                         {...params} />}
             />
         </form>
-        <h5>People</h5>
+        <h5>Board members</h5>
 
         <Divider variant="middle" component="div" />
         <UserList
@@ -147,7 +148,7 @@ function UserList({ users, onInvite, board, onRemoveUser, onAddBoardOwner }) {
                 </li>
             }) :
                 <div className='empty-msg'>
-                    No users match description..
+                    No users in this board yet..
                 </div>
             }
         </ul>
