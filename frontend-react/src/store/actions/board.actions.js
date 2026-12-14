@@ -406,23 +406,34 @@ export function moveKanbanTask(taskId, { columnId, labelId, prevPos, nextPos }) 
 
 // Carries out the assistant's actions (aiService) one by one, with the same functions as the board's buttons,
 // so every change is saved, logged and sent to teammates like a click. Stops at the first one that fails.
-// An action: { type: 'add_task' | 'update_task' | 'move_task' | 'delete_task', taskId, groupId, title,
+// An action: { type: 'add_group' | 'add_task' | 'update_task' | 'move_task' | 'delete_task', taskId, groupId, title,
 // statusId, priorityId, date, memberIds, labelId, clearFields } - the backend already dropped unknown ids.
+// An add_task with no groupId goes into the group the last add_group made ("a group with these tasks"),
+// or else the first group.
 // Resolves with how many were done (a task deleted meanwhile is skipped)
 export async function applyAiActions(aiActions) {
     let doneCount = 0
+    const added = { groupId: null }
     for (const aiAction of aiActions) {
-        if (await _applyAiAction(aiAction)) doneCount++
+        if (await _applyAiAction(aiAction, added)) doneCount++
     }
     return doneCount
 }
 
-async function _applyAiAction(aiAction) {
+// added.groupId: the group an earlier add_group of this answer made
+async function _applyAiAction(aiAction, added) {
     const board = _getOpenBoard()
+    if (aiAction.type === 'add_group') {
+        const group = { ...boardService.getEmptyGroup(), title: aiAction.title }
+        await addGroup(group)
+        added.groupId = group.id
+        return true
+    }
+
     if (aiAction.type === 'add_task') {
         const emptyTask = boardService.getEmptyTask(aiAction.title, board)
         const task = { ...emptyTask, values: _getAiTaskValues(emptyTask.values, aiAction, board.columns) }
-        const group = board.groups.find(group => group.id === aiAction.groupId) || board.groups[0]
+        const group = board.groups.find(group => group.id === (aiAction.groupId || added.groupId)) || board.groups[0]
         if (group) await addTask(group.id, task)
         else await addGroup({ ...boardService.getEmptyGroup(), tasks: [task] })
         return true

@@ -13,7 +13,6 @@ import { Icon } from './Icon'
 import { BoardViewSwitcher } from './BoardViewSwitcher'
 import { KanbanBattery } from './KanbanBattery'
 import { SortMenu } from './SortMenu'
-import { BoardAssistant } from './BoardAssistant'
 
 // The row under the view tabs: New task, Search, Person, Filter, Sort, Hide, Group by.
 // New task, Search and Sort work; the rest is visual only for now - the functionality comes near the end of the project.
@@ -93,8 +92,6 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings, isHeader
                 </button>
             </div>}
 
-            {/* A new chat on each board */}
-            <BoardAssistant key={board._id} boardId={board._id} />
 
             <label
                 // Stays wide while it has text, so an active search is never hidden

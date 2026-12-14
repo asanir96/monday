@@ -1,24 +1,87 @@
-/* The board assistant next to New task: the mic and the chat button, 32px squares like the toolbar's other
-   icon buttons. Recording turns the mic red and pulses. The chat opens under them */
-.board-toolbar .board-assistant {
-    display: flex;
-    gap: 2px;
-    margin-inline-end: 6px;
+/* The board assistant: monday's AI bar, a white pill at the bottom of the board (about 206 x 46, measured from
+   monday's board at 1.25 scale): a sparkle and a grey line, and our mic on its right.
+   Open, the same pill widens into a text field, the mic and send at its end - no popup.
+   The latest exchange shows in a small bubble just above the bar. Recording turns the mic red and pulses */
+.board-assistant-dock .board-assistant {
+    position: relative;
+
+    & .assistant-bar {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        box-sizing: border-box;
+        width: 240px;
+        height: 46px;
+        padding-inline: 16px 7px;
+        border: var(--border-width) solid var(--layout-border-color);
+        border-radius: 23px;
+        background-color: var(--primary-background-color);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+        transition: width 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Open: wide enough for a sentence, never wider than the board */
+    &.is-open .assistant-bar {
+        width: min(560px, calc(100vw - 48px));
+        border-color: var(--primary-color);
+    }
 
     & button {
-        display: grid;
-        place-items: center;
-        width: 32px;
-        height: 32px;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        margin: 0;
         padding: 0;
-        border-radius: var(--border-radius-small);
+        border: 0;
+        background: none;
+        cursor: pointer;
+    }
 
-        color: var(--icon-color);
+    & .assistant-sparkle {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        color: var(--primary-color);
+    }
 
-        &:hover:not(:disabled), &.active {
-            background-color: var(--primary-background-hover-color);
+    & .btn-assistant-open {
+        flex: 1;
+        gap: var(--spacing-small);
+        height: 100%;
+
+        color: var(--secondary-text-color);
+        font-size: var(--font-size-general-label);
+        white-space: nowrap;
+
+        &:hover {
             color: var(--primary-text-color);
         }
+    }
+
+    & input {
+        flex: 1;
+        min-width: 0;
+        margin: 0 0 0 var(--spacing-xs);
+        padding: 0;
+        border: 0;
+        outline: 0;
+        background: none;
+
+        color: var(--primary-text-color);
+        font-size: var(--font-size-general-label);
+
+        &::placeholder {
+            color: var(--secondary-text-color);
+        }
+    }
+
+    & .btn-assistant-mic,
+    & .btn-assistant-send {
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
 
         & svg {
             width: 20px;
@@ -26,62 +89,71 @@
         }
     }
 
-    & .btn-assistant-mic.recording {
-        background-color: var(--negative-color);
+    & .btn-assistant-mic {
+        color: var(--icon-color);
 
-        color: var(--text-color-on-primary);
+        &:hover:not(:disabled) {
+            background-color: var(--primary-background-hover-color);
+            color: var(--primary-text-color);
+        }
 
-        animation: assistant-pulse 1.2s ease-in-out infinite;
+        &:disabled {
+            cursor: default;
+            opacity: 0.5;
+        }
 
-        &:hover {
+        &.recording {
             background-color: var(--negative-color);
+
             color: var(--text-color-on-primary);
+
+            animation: assistant-pulse 1.2s ease-in-out infinite;
+
+            &:hover {
+                background-color: var(--negative-color);
+                color: var(--text-color-on-primary);
+            }
         }
     }
-}
 
-.board-toolbar .board-assistant-panel {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-small);
-    width: 340px;
-    padding: var(--spacing-medium);
-
-    & .assistant-header {
-        display: flex;
-        align-items: center;
-        gap: var(--spacing-small);
-
+    & .btn-assistant-send {
         color: var(--primary-color);
+
+        &:hover:not(:disabled) {
+            background-color: var(--primary-background-hover-color);
+        }
+
+        &:disabled {
+            color: var(--disabled-text-color);
+            cursor: default;
+        }
 
         & svg {
             width: 18px;
             height: 18px;
         }
-
-        & h3 {
-            margin: 0;
-
-            color: var(--primary-text-color);
-            font-size: var(--font-size-general-label);
-            font-weight: var(--font-weight-bold);
-        }
     }
 
+    /* The latest exchange, right above the bar and as wide as it */
     & .assistant-msgs {
+        position: absolute;
+        bottom: calc(100% + 8px);
+        left: 0;
+        right: 0;
         display: flex;
         flex-direction: column;
         gap: 6px;
-        max-height: 280px;
-        min-height: 64px;
+        max-height: 240px;
         margin: 0;
-        padding: 0;
+        padding: var(--spacing-small);
         overflow-y: auto;
-
+        border-radius: var(--border-radius-medium);
+        background-color: var(--primary-background-color);
+        box-shadow: var(--box-shadow-medium);
         list-style: none;
     }
 
-    & .assistant-hint, & .assistant-status {
+    & .assistant-status {
         display: flex;
         align-items: center;
         gap: 6px;
@@ -127,57 +199,6 @@
         border-radius: 50%;
 
         animation: assistant-spin 0.8s linear infinite;
-    }
-
-    & .assistant-form {
-        display: flex;
-        align-items: center;
-        gap: var(--spacing-xs);
-        padding-block: 2px;
-        padding-inline: 10px 2px;
-        border: var(--border-width) var(--border-style) var(--ui-border-color);
-        border-radius: var(--border-radius-small);
-
-        &:focus-within {
-            border-color: var(--primary-color);
-        }
-
-        & input {
-            flex: 1;
-            min-width: 0;
-            margin: 0;
-            padding: 6px 0;
-            border: 0;
-            outline: 0;
-            background: none;
-
-            font-size: var(--font-size-general-label);
-        }
-
-        & .btn-assistant-send {
-            display: grid;
-            place-items: center;
-            width: 32px;
-            height: 32px;
-            padding: 0;
-            border-radius: var(--border-radius-small);
-
-            color: var(--primary-color);
-
-            &:hover:not(:disabled) {
-                background-color: var(--primary-background-hover-color);
-            }
-
-            &:disabled {
-                color: var(--disabled-text-color);
-                cursor: default;
-            }
-
-            & svg {
-                width: 18px;
-                height: 18px;
-            }
-        }
     }
 }
 

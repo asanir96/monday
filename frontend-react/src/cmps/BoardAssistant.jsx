@@ -8,49 +8,80 @@ import { aiService } from '../services/ai.service'
 import { makeId } from '../services/util.service'
 import { applyAiActions } from '../store/actions/board.actions'
 import { useVoiceRecorder } from '../customHooks/useVoiceRecorder'
-import { Popover } from './Popover'
 
-// The board assistant, next to New task: say (mic) or write (chat box) what to do -
+// The board assistant, a pill at the bottom of the board like monday's AI bar: say (mic) or write what to do -
 // "Move Login bug to Done and add a review task for tomorrow", "מה תקוע?".
+// Clicking the pill widens it into a text field, the mic staying at its end. No popup: the latest exchange
+// (the command and the answer) shows in a small bubble just above the bar.
+// The mic only turns speech into text: what was heard goes into the field, to read, fix and send (or not).
 // The backend answers in words and with board actions; the actions are carried out here like clicks
-// (applyAiActions), and the answer shows in the chat box. English and Hebrew. Escape while recording cancels.
-// The chat starts empty on each board (the parent keys it by the board).
+// (applyAiActions). English and Hebrew. Escape cancels a recording, or else folds the bar back.
+// Clicking outside folds it back too, unless something is being recorded or done.
+// The exchange starts empty on each board (the parent keys it by the board).
 // <BoardAssistant boardId={board._id} />
 export function BoardAssistant({ boardId }) {
     const { isRecording, startRecording, stopRecording, cancelRecording } = useVoiceRecorder()
     const [isOpen, setIsOpen] = useState(false)
     const [isBusy, setIsBusy] = useState(false)
+    const [isTranscribing, setIsTranscribing] = useState(false)
+    // The latest exchange only: the command, then the answer (or an error)
     const [msgs, setMsgs] = useState([])
     const [txt, setTxt] = useState('')
-    const msgListRef = useRef(null)
+    const elRef = useRef(null)
+    const txtInputRef = useRef(null)
+
+    const isWorking = isRecording || isTranscribing || isBusy
+
+    // Opening puts the cursor in the field
+    useEffect(() => {
+        if (isOpen) txtInputRef.current?.focus()
+    }, [isOpen])
 
     useEffect(() => {
-        if (!isRecording) return
-        function onKeyDown(ev) {
-            if (ev.key === 'Escape') cancelRecording()
+        if (!isOpen) return
+        function onDocMouseDown(ev) {
+            if (elRef.current?.contains(ev.target) || isWorking) return
+            setIsOpen(false)
         }
-        document.addEventListener('keydown', onKeyDown)
-        return () => document.removeEventListener('keydown', onKeyDown)
-    }, [isRecording, cancelRecording])
-
-    // The newest message (or the Listening / Working line) stays in view
-    useEffect(() => {
-        const msgList = msgListRef.current
-        if (msgList) msgList.scrollTop = msgList.scrollHeight
-    }, [msgs, isBusy, isOpen, isRecording])
+        function onDocKeyDown(ev) {
+            if (ev.key !== 'Escape') return
+            if (isRecording) cancelRecording()
+            else if (!isWorking) setIsOpen(false)
+        }
+        document.addEventListener('mousedown', onDocMouseDown)
+        document.addEventListener('keydown', onDocKeyDown)
+        return () => {
+            document.removeEventListener('mousedown', onDocMouseDown)
+            document.removeEventListener('keydown', onDocKeyDown)
+        }
+    }, [isOpen, isWorking, isRecording, cancelRecording])
 
     function addMsg(from, msgTxt) {
         setMsgs(prevMsgs => [...prevMsgs, { id: makeId(), from, txt: msgTxt }])
     }
 
+    function showError(msgTxt) {
+        setMsgs([{ id: makeId(), from: 'error', txt: msgTxt }])
+    }
+
+    // Stopping turns the recording into text in the field - nothing is sent until the user sends it
     async function onToggleRecording() {
-        if (isBusy) return
+        if (isBusy || isTranscribing) return
         if (!isRecording) return onStartRecording()
 
         const recording = await stopRecording()
-        if (!recording?.blob.size) return addMsg('error', 'Nothing was recorded')
-        // What was heard comes back with the answer
-        onSendCommand(() => aiService.getVoiceCommand(boardId, recording.blob, recording.mimeType), true)
+        if (!recording?.blob.size) return showError('Nothing was recorded')
+        setIsTranscribing(true)
+        try {
+            const { txt: heardTxt } = await aiService.getSpeechTxt(recording.blob, recording.mimeType)
+            // Added after anything already written
+            setTxt(prevTxt => (prevTxt.trim() ? `${prevTxt.trim()} ${heardTxt}` : heardTxt).slice(0, 1000))
+        } catch (err) {
+            showError(err.response?.data?.err || 'Could not turn the recording into text')
+        } finally {
+            setIsTranscribing(false)
+            txtInputRef.current?.focus()
+        }
     }
 
     async function onStartRecording() {
@@ -59,27 +90,25 @@ export function BoardAssistant({ boardId }) {
             await startRecording()
         } catch (err) {
             const isBlocked = err.name === 'NotAllowedError'
-            addMsg('error', isBlocked ? 'Allow the microphone to talk to the assistant' : 'Cannot record audio here')
+            showError(isBlocked ? 'Allow the microphone to talk to the assistant' : 'Cannot record audio here')
         }
     }
 
     function onSubmitTxt(ev) {
         ev.preventDefault()
         const txtToSend = txt.trim()
-        if (!txtToSend || isBusy) return
+        if (!txtToSend || isWorking) return
         setTxt('')
-        addMsg('user', txtToSend)
-        onSendCommand(() => aiService.getTextCommand(boardId, txtToSend), false)
+        // A new exchange replaces the last one
+        setMsgs([{ id: makeId(), from: 'user', txt: txtToSend }])
+        onSendCommand(txtToSend)
     }
 
-    // getAnswer: the request to the backend -> { txt, reply, actions }.
-    // isVoice: the user's words aren't shown yet - they come back as txt
-    async function onSendCommand(getAnswer, isVoice) {
-        setIsOpen(true)
+    // The command to the backend -> { txt, reply, actions }: the actions are made, the reply shown
+    async function onSendCommand(txtToSend) {
         setIsBusy(true)
         try {
-            const answer = await getAnswer()
-            if (isVoice) addMsg('user', answer.txt)
+            const answer = await aiService.getTextCommand(boardId, txtToSend)
             const doneCount = await applyAiActions(answer.actions)
             addMsg('assistant', answer.reply || (doneCount ? 'Done' : 'I did not change anything'))
             if (doneCount < answer.actions.length) addMsg('error', 'Some of the changes were not made - a task may have changed meanwhile')
@@ -87,76 +116,71 @@ export function BoardAssistant({ boardId }) {
             addMsg('error', err.response?.data?.err || 'The assistant could not do that')
         } finally {
             setIsBusy(false)
+            txtInputRef.current?.focus()
         }
     }
 
-    const micTitle = isRecording ? 'Stop and send' : 'Talk to the board assistant'
+    const micTitle = isRecording ? 'Stop and turn into text' : 'Talk to the board assistant'
+    const statusTxt = isRecording ? 'Listening... click the mic to stop, Escape to cancel'
+        : isTranscribing ? 'Turning it into text...'
+            : isBusy ? 'Working on it...'
+                : ''
+    const isBubbleShown = isOpen && (msgs.length > 0 || !!statusTxt)
 
     return (
-        <Popover
-            isOpen={isOpen}
-            onClose={() => setIsOpen(false)}
-            className="board-assistant-panel"
-            animation="slide"
-            trigger={
-                <div className="board-assistant">
-                    <button
-                        type="button"
-                        className={`btn-assistant-mic${isRecording ? ' recording' : ''}`}
-                        onClick={onToggleRecording}
-                        disabled={isBusy}
-                        title={micTitle}
-                        aria-label={micTitle}
-                        aria-pressed={isRecording}
-                    >
-                        {isRecording ? <StopRoundedIcon /> : <MicNoneOutlinedIcon />}
-                    </button>
-                    <button
-                        type="button"
-                        className={`btn-assistant-chat${isOpen ? ' active' : ''}`}
-                        onClick={() => setIsOpen(prevIsOpen => !prevIsOpen)}
-                        title="Board assistant"
-                        aria-expanded={isOpen}
-                    >
-                        <AutoAwesomeOutlinedIcon />
-                    </button>
-                </div>
-            }
-        >
-            <header className="assistant-header">
-                <AutoAwesomeOutlinedIcon />
-                <h3>Board assistant</h3>
-            </header>
+        <div className={`board-assistant${isOpen ? ' is-open' : ''}`} ref={elRef}>
+            {isBubbleShown && (
+                <ul className="assistant-msgs" aria-live="polite">
+                    {/* dir="auto": a Hebrew message reads right to left */}
+                    {msgs.map(msg => <li key={msg.id} className={`assistant-msg ${msg.from}`} dir="auto">{msg.txt}</li>)}
+                    {statusTxt && (
+                        <li className="assistant-status">
+                            {!isRecording && <span className="spinner" aria-hidden="true" />}
+                            {statusTxt}
+                        </li>
+                    )}
+                </ul>
+            )}
 
-            <ul className="assistant-msgs" ref={msgListRef} aria-live="polite">
-                {!msgs.length && !isRecording && (
-                    <li className="assistant-hint">
-                        Ask me to add, change, move or delete tasks, or ask about the board.
-                        Speak with the mic or write here, in English or Hebrew.
-                    </li>
+            <form className="assistant-bar" onSubmit={onSubmitTxt}>
+                {isOpen ? <>
+                    <AutoAwesomeOutlinedIcon className="assistant-sparkle" />
+                    <input
+                        type="text"
+                        name="txt"
+                        ref={txtInputRef}
+                        value={txt}
+                        onChange={ev => setTxt(ev.target.value)}
+                        placeholder="Add, change or move tasks and groups, or ask about the board"
+                        aria-label="Tell the assistant what to do"
+                        maxLength={1000}
+                        dir="auto"
+                    />
+                </> : (
+                    <button type="button" className="btn-assistant-open" onClick={() => setIsOpen(true)}>
+                        <AutoAwesomeOutlinedIcon className="assistant-sparkle" />
+                        <span>Ask the board assistant</span>
+                    </button>
                 )}
-                {/* dir="auto": a Hebrew message reads right to left */}
-                {msgs.map(msg => <li key={msg.id} className={`assistant-msg ${msg.from}`} dir="auto">{msg.txt}</li>)}
-                {isRecording && <li className="assistant-status">Listening... click the mic to send, Escape to cancel</li>}
-                {isBusy && <li className="assistant-status"><span className="spinner" aria-hidden="true" /> Working on it...</li>}
-            </ul>
 
-            <form className="assistant-form" onSubmit={onSubmitTxt}>
-                <input
-                    type="text"
-                    name="txt"
-                    value={txt}
-                    onChange={ev => setTxt(ev.target.value)}
-                    placeholder="Tell the assistant what to do"
-                    aria-label="Tell the assistant what to do"
-                    maxLength={1000}
-                    dir="auto"
-                    autoFocus
-                />
-                <button type="submit" className="btn-assistant-send" disabled={!txt.trim() || isBusy} title="Send" aria-label="Send">
-                    <SendRoundedIcon />
+                <button
+                    type="button"
+                    className={`btn-assistant-mic${isRecording ? ' recording' : ''}`}
+                    onClick={onToggleRecording}
+                    disabled={isBusy || isTranscribing}
+                    title={micTitle}
+                    aria-label={micTitle}
+                    aria-pressed={isRecording}
+                >
+                    {isRecording ? <StopRoundedIcon /> : <MicNoneOutlinedIcon />}
                 </button>
+
+                {isOpen && (
+                    <button type="submit" className="btn-assistant-send" disabled={!txt.trim() || isWorking} title="Send" aria-label="Send">
+                        <SendRoundedIcon />
+                    </button>
+                )}
             </form>
-        </Popover>
+        </div>
     )
 }

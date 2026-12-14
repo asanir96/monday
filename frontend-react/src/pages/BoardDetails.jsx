@@ -7,6 +7,7 @@ import { getBoardViews, getDefaultTaskFilter } from '../services/board'
 import { showErrorMsg } from '../services/event-bus.service'
 import { socketService, SOCKET_EVENT_BOARD_REMOVED } from '../services/socket.service'
 import { BoardHeader } from '../cmps/BoardHeader'
+import { BoardAssistant } from '../cmps/BoardAssistant'
 import { GroupList } from '../cmps/GroupList'
 import { KanbanBoard } from '../cmps/KanbanBoard'
 import { KanbanSettings } from '../cmps/KanbanSettings'
@@ -83,6 +84,11 @@ export function BoardDetails() {
             {isKanban
                 ? <KanbanBoard board={board} view={activeView} />
                 : <GroupList board={board} view={activeView} />}
+
+            {/* monday's AI bar, over the bottom of the board. A new chat on each board */}
+            <div className="board-assistant-dock">
+                <BoardAssistant key={board._id} boardId={board._id} />
+            </div>
 
             {isKanban && isViewSettingsOpen && (
                 <KanbanSettings board={board} view={activeView} onClose={() => setIsViewSettingsOpen(false)} />
