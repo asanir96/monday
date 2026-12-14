@@ -1,4 +1,5 @@
 import { Icon } from "./Icon"
+import { Logo } from "./Logo"
 import { useSelector } from "react-redux"
 import { NavLink } from "react-router-dom"
 import LoginIcon from '@mui/icons-material/Login';
@@ -7,7 +8,7 @@ export function UserMenu({ onLogout }) {
 
     return <div className="user-menu">
         <header className="menu-header">
-            <Icon name="logo_multicolor" section="mainHeader"></Icon>
+            <Logo />
             <div>
                 {user ? user.username : 'Guest'}
             </div>

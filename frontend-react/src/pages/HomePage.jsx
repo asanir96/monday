@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { Icon } from '../cmps/Icon'
+import { Logo } from '../cmps/Logo'
 import { getStatusOption } from '../services/board'
 import { logout, login } from '../store/actions/user.actions'
 import { userService } from '../services/user'
@@ -35,7 +35,7 @@ export function HomePage() {
         <section className="home-page">
             <header className="home-header">
                 <Link to="/" className="home-logo">
-                    <Icon name="logo_multicolor" className="home-logo-icon" />
+                    <Logo className="home-logo-icon" />
                     <span>monday</span>
                     <span className="home-logo-sub">work management</span>
                 </Link>

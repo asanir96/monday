@@ -11,6 +11,7 @@ import { MondayImg } from '../cmps/MondayImg'
 import { Formik, useFormik } from 'formik';
 import { clearBoards } from '../store/actions/board.actions';
 import { Icon } from '../cmps/Icon';
+import { Logo } from '../cmps/Logo';
 
 export function LoginSignup({ clientId }) {
     const [isLoading, setIsLoading] = useState(true)
@@ -225,7 +226,7 @@ export function Signup() {
 
         <div className='signup-page-content'>
             <div className='signup-logo'>
-                <Icon name="logo_multicolor" className="logo-icon" />
+                <Logo className="logo-icon" />
             </div>
 
             <h2>Create your account</h2>

@@ -8,6 +8,7 @@ import { NavLink } from 'react-router-dom'
 import { useNavigate } from 'react-router'
 
 import { Icon } from './Icon'
+import { Logo } from './Logo'
 import { MondayImg } from './MondayImg'
 import { MemberAvatar } from './MemberAvatar'
 import { UserMenu } from './UserMenu'
@@ -55,7 +56,7 @@ export function AppHeader({ onToggleSidebar }) {
 
                 {/* The logo takes you back to the home page (like monday's) */}
                 <NavLink to="/" end className="logo" title="Home">
-                    <Icon name="logo_multicolor" className="logo-icon" />
+                    <Logo className="logo-icon" alt="Home" />
                 </NavLink>
 
                 <button className="btn-see-plans optional">
