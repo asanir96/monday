@@ -130,10 +130,12 @@
         color: var(--disabled-text-color);
     }
 
-    /* Today: monday underlines it instead of a ring */
-    .MuiPickerDay-today:not(.Mui-selected) {
-        border: 0;
+    /* Today: monday underlines it instead of a ring. MUI marks it with aria-current, not a class */
+    .MuiPickerDay-root[aria-current="date"]:not(.Mui-selected) {
         position: relative;
+
+        border: 0;
+        outline: 0;
 
         &::after {
             content: '';
@@ -175,4 +177,9 @@
             }
         }
     }
+}
+
+.date-picker .popover-wrapper .date-picker-popover.popover {
+    /* Under the cell, not over its bottom (GroupList.css sets the table's popovers at 28px) */
+    top: calc(100% + 6px);
 }
