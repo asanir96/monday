@@ -1,4 +1,4 @@
-import { useEffect, useState,useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useEffectUpdate } from '../customHooks/useEffectUpdate'
 import { debounce } from '../services/util.service';
 import { useSelector } from 'react-redux';
@@ -24,11 +24,11 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
     }, [nameDraft])
 
     return <section className='members-dialog'>
-        <form className="invite-form" onSubmit={onInvite}>
+        <form className="invite-form" onSubmit={ev => ev.preventDefault()}>
             <div className='dialog-header'>
                 <h2>Invite to this board</h2>
 
-                <button onClick={onCloseModal}>
+                <button onClick={onCloseModal} type="button">
                     <Icon name="removeFromBoard" section="inviteDialog" />
                 </button>
             </div>
