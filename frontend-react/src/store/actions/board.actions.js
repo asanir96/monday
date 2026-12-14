@@ -402,6 +402,81 @@ export function moveKanbanTask(taskId, { columnId, labelId, prevPos, nextPos }) 
     return updateBoardOptimistic({ ...board, groups })
 }
 
+// ---- The board assistant (BoardAssistant) ----
+
+// Carries out the assistant's actions (aiService) one by one, with the same functions as the board's buttons,
+// so every change is saved, logged and sent to teammates like a click. Stops at the first one that fails.
+// An action: { type: 'add_task' | 'update_task' | 'move_task' | 'delete_task', taskId, groupId, title,
+// statusId, priorityId, date, memberIds, labelId, clearFields } - the backend already dropped unknown ids.
+// Resolves with how many were done (a task deleted meanwhile is skipped)
+export async function applyAiActions(aiActions) {
+    let doneCount = 0
+    for (const aiAction of aiActions) {
+        if (await _applyAiAction(aiAction)) doneCount++
+    }
+    return doneCount
+}
+
+async function _applyAiAction(aiAction) {
+    const board = _getOpenBoard()
+    if (aiAction.type === 'add_task') {
+        const emptyTask = boardService.getEmptyTask(aiAction.title, board)
+        const task = { ...emptyTask, values: _getAiTaskValues(emptyTask.values, aiAction, board.columns) }
+        const group = board.groups.find(group => group.id === aiAction.groupId) || board.groups[0]
+        if (group) await addTask(group.id, task)
+        else await addGroup({ ...boardService.getEmptyGroup(), tasks: [task] })
+        return true
+    }
+
+    const group = board.groups.find(group => group.tasks.some(task => task.id === aiAction.taskId))
+    if (!group) return false
+    const task = group.tasks.find(task => task.id === aiAction.taskId)
+
+    switch (aiAction.type) {
+        case 'update_task':
+            await updateTask(group.id, {
+                ...task,
+                title: aiAction.title || task.title,
+                values: _getAiTaskValues(task.values, aiAction, board.columns),
+            })
+            return true
+        case 'move_task': {
+            const toGroup = board.groups.find(group => group.id === aiAction.groupId)
+            if (!toGroup || toGroup.id === group.id) return false
+            const from = { groupId: group.id, idx: group.tasks.indexOf(task) }
+            await moveTask(from, { groupId: toGroup.id, idx: toGroup.tasks.length })
+            return true
+        }
+        case 'delete_task':
+            await removeTask(group.id, task.id)
+            return true
+        default:
+            return false
+    }
+}
+
+// The action's fields go into the board's first column of each type (the columns the backend described to the
+// model). A field the action doesn't set keeps its value; one in clearFields gets the column's empty value
+function _getAiTaskValues(values, aiAction, columns) {
+    const fieldByType = {
+        status: { value: aiAction.statusId, clearName: 'status', emptyValue: '' },
+        priority: { value: aiAction.priorityId, clearName: 'priority', emptyValue: '' },
+        date: { value: aiAction.date, clearName: 'date', emptyValue: '' },
+        members: { value: aiAction.memberIds, clearName: 'members', emptyValue: [] },
+        labels: { value: aiAction.labelId, clearName: 'label', emptyValue: '' },
+    }
+
+    const valuesToSave = { ...values }
+    for (const type in fieldByType) {
+        const column = columns.find(column => column.type === type)
+        if (!column) continue
+        const { value, clearName, emptyValue } = fieldByType[type]
+        if (aiAction.clearFields?.includes(clearName)) valuesToSave[column.id] = emptyValue
+        else if (value) valuesToSave[column.id] = value
+    }
+    return valuesToSave
+}
+
 // Replaces one group's tasks array, using the given function to build the new array
 function _updateGroupTasks(groupId, updateTasks) {
     const board = _getOpenBoard()
