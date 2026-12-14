@@ -43,7 +43,7 @@ export function BoardMembers({ board }) {
         }
     }
 
- 
+
     async function onRemoveUser(user) {
         const { _id: userId } = user
         if (!userId || !members.some(member => member._id === userId)) {
@@ -52,7 +52,13 @@ export function BoardMembers({ board }) {
         }
 
         try {
-            await updateBoardOptimistic({ ...board, members: members.filter(member => member._id !== user._id) })
+            const newBoard = {
+                ...board,
+                members: members.filter(member => member._id !== user._id)
+            }
+
+            if (newBoard.owners) newBoard.owners = newBoard.owners.filter(owner => owner._id !== user._id)
+            await updateBoardOptimistic(newBoard)
             showSuccessMsg('Successfully removed 1 user from board')
         } catch (err) {
             showErrorMsg('Cannot remove member')
