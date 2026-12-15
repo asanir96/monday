@@ -116,6 +116,8 @@ export function KanbanBoard({ board, view }) {
 
     async function onDropColumn(listId, overListId) {
         if (listId === overListId) return
+        // Another user deleted one of the labels during the drag
+        if (!listIds.includes(listId) || !listIds.includes(overListId)) return
         const labelOrder = arrayMove(listIds, listIds.indexOf(listId), listIds.indexOf(overListId))
             .map(id => lists.find(({ label }) => _getListId(label) === id).label.id)
         try {
@@ -128,6 +130,9 @@ export function KanbanBoard({ board, view }) {
     // The card is placed between the shown cards around it (hidden ones keep their place)
     async function onDropCard(ids, taskId, overId) {
         const listId = _findListId(ids, taskId)
+        // Another user deleted the card, or the label it was dropped on, during the drag
+        const toList = lists.find(list => _getListId(list.label) === listId)
+        if (!cardById[taskId] || !toList) return
         const listIds = ids[listId]
         const overIdx = listIds.indexOf(overId)
         const finalIds = overIdx === -1 ? listIds : arrayMove(listIds, listIds.indexOf(taskId), overIdx)
@@ -135,7 +140,7 @@ export function KanbanBoard({ board, view }) {
         const fromList = lists.find(({ cards }) => cards.some(({ task }) => task.id === taskId))
         if (_getListId(fromList.label) === listId && fromList.cards[idx]?.task.id === taskId) return
 
-        const { label } = lists.find(list => _getListId(list.label) === listId)
+        const { label } = toList
         try {
             await moveKanbanTask(taskId, {
                 columnId: settings.columnId,
@@ -180,7 +185,7 @@ export function KanbanBoard({ board, view }) {
                                     key={listId}
                                     listId={listId}
                                     label={label}
-                                    cards={cardIds[listId].map(id => cardById[id]).filter(Boolean)}
+                                    cards={_getListCards(cardIds, listId, cardById, lists)}
                                     {...columnProps} />
                             )
                         })}
@@ -210,6 +215,14 @@ function _getListId(label) {
 
 function _getCardIds(lists) {
     return Object.fromEntries(lists.map(({ label, cards }) => [_getListId(label), cards.map(({ task }) => task.id)]))
+}
+
+// A list's cards. During a drag cardIds is a snapshot from the drag's start, and another user's change
+// (through the socket) can arrive meanwhile: a deleted card is skipped, and a list added since (a new label)
+// isn't in the snapshot - it shows its own cards
+function _getListCards(cardIds, listId, cardById, lists) {
+    if (!cardIds[listId]) return lists.find(({ label }) => _getListId(label) === listId).cards
+    return cardIds[listId].map(id => cardById[id]).filter(Boolean)
 }
 
 function _findListId(cardIds, taskId) {

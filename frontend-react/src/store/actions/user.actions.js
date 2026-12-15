@@ -50,7 +50,8 @@ export async function loginWithGoogle(credentials) {
             type: SET_USER,
             user
         })
-        // socketService.login(user._id)
+        // Reconnects with the new login cookie - without it the socket stays anonymous and gets no live updates
+        socketService.login(user._id)
         return user
     } catch (err) {
         console.log('Cannot login', err)

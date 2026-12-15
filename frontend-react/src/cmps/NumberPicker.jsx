@@ -1,10 +1,15 @@
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import { EmptyCellTrigger } from "./EmptyCellTrigger"
 
 export function NumberPicker({ value, onChange }) {
     const [numToEdit, setNumToEdit] = useState(value || '')
     const [isEditing, setIsEditing] = useState(false)
     const inputRef = useRef(null)
+
+    // The saved number can change from outside (another user, through the socket) - show it, unless we're typing
+    useEffect(() => {
+        if (!isEditing) setNumToEdit(value || '')
+    }, [value, isEditing])
 
     function handleChange(ev) {
         const { value } = ev.target
