@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined'
 import MicNoneOutlinedIcon from '@mui/icons-material/MicNoneOutlined'
 import SendRoundedIcon from '@mui/icons-material/SendRounded'
@@ -6,6 +7,7 @@ import StopRoundedIcon from '@mui/icons-material/StopRounded'
 
 import { aiService } from '../services/ai.service'
 import { makeId } from '../services/util.service'
+import { showSuccessMsg } from '../services/event-bus.service'
 import { applyAiActions } from '../store/actions/board.actions'
 import { useVoiceRecorder } from '../customHooks/useVoiceRecorder'
 
@@ -20,6 +22,7 @@ export function BoardAssistant({ boardId }) {
     const [txt, setTxt] = useState('')
     const elRef = useRef(null)
     const txtInputRef = useRef(null)
+    const navigate = useNavigate()
 
     const isWorking = isRecording || isTranscribing || isBusy
 
@@ -46,8 +49,8 @@ export function BoardAssistant({ boardId }) {
         }
     }, [isOpen, isWorking, isRecording, cancelRecording])
 
-    function addMsg(from, msgTxt) {
-        setMsgs(prevMsgs => [...prevMsgs, { id: makeId(), from, txt: msgTxt }])
+    function addMsg(from, msgTxt, boardId = null) {
+        setMsgs(prevMsgs => [...prevMsgs, { id: makeId(), from, txt: msgTxt, boardId }])
     }
 
     function showError(msgTxt) {
@@ -95,8 +98,14 @@ export function BoardAssistant({ boardId }) {
         setIsBusy(true)
         try {
             const answer = await aiService.getTextCommand(boardId, txtToSend)
-            const doneCount = await applyAiActions(answer.actions)
+            const { doneCount, addedBoards, isOpenBoardRemoved } = await applyAiActions(answer.actions)
+            if (isOpenBoardRemoved) {
+                showSuccessMsg(answer.reply || 'Board deleted')
+                return navigate('/board')
+            }
             addMsg('assistant', answer.reply || (doneCount ? 'Done' : 'I did not change anything'))
+            // Not opened by itself: leaving the board would end this exchange
+            addedBoards.forEach(addedBoard => addMsg('board-link', `Open ${addedBoard.title}`, addedBoard._id))
             if (doneCount < answer.actions.length) addMsg('error', 'Some of the changes were not made - a task may have changed meanwhile')
         } catch (err) {
             addMsg('error', err.response?.data?.err || 'The assistant could not do that')
@@ -117,8 +126,11 @@ export function BoardAssistant({ boardId }) {
         <div className={`board-assistant${isOpen ? ' is-open' : ''}`} ref={elRef}>
             {isBubbleShown && (
                 <ul className="assistant-msgs" aria-live="polite">
-                    {/* dir="auto": a Hebrew message reads right to left */}
-                    {msgs.map(msg => <li key={msg.id} className={`assistant-msg ${msg.from}`} dir="auto">{msg.txt}</li>)}
+                    {msgs.map(msg => (
+                        <li key={msg.id} className={`assistant-msg ${msg.from}`} dir="auto">
+                            {msg.boardId ? <Link to={`/board/${msg.boardId}`}>{msg.txt}</Link> : msg.txt}
+                        </li>
+                    ))}
                     {statusTxt && (
                         <li className="assistant-status">
                             {!isRecording && <span className="spinner" aria-hidden="true" />}
@@ -137,7 +149,7 @@ export function BoardAssistant({ boardId }) {
                         ref={txtInputRef}
                         value={txt}
                         onChange={ev => setTxt(ev.target.value)}
-                        placeholder="Add, change or move tasks and groups, or ask about the board"
+                        placeholder="Add, change, move or delete tasks, groups and boards, or ask about the board"
                         aria-label="Tell the assistant what to do"
                         maxLength={1000}
                         dir="auto"

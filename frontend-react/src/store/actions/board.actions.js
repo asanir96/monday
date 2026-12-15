@@ -395,19 +395,60 @@ export function moveKanbanTask(taskId, { columnId, labelId, prevPos, nextPos }) 
 // Applies the assistant's actions with the board's own functions, so each is saved and synced like a click
 export async function applyAiActions(aiActions) {
     let doneCount = 0
-    const added = { groupId: null }
+    const added = { groupId: null, boards: [], isOpenBoardRemoved: false }
     for (const aiAction of aiActions) {
         if (await _applyAiAction(aiAction, added)) doneCount++
+        if (added.isOpenBoardRemoved) break
     }
-    return doneCount
+    return { doneCount, addedBoards: added.boards, isOpenBoardRemoved: added.isOpenBoardRemoved }
 }
 
 async function _applyAiAction(aiAction, added) {
     const board = _getOpenBoard()
+    if (aiAction.type === 'add_board') {
+        const savedBoard = await addBoard({ ...boardService.getEmptyBoard(), title: aiAction.title })
+        added.boards.push({ _id: savedBoard._id, title: savedBoard.title })
+        return true
+    }
+
+    if (aiAction.type === 'update_board' || aiAction.type === 'delete_board') {
+        const { boards } = store.getState().boardModule
+        const boardToChange = board._id === aiAction.boardId ? board : boards.find(b => b._id === aiAction.boardId)
+        if (!boardToChange) return false
+        if (aiAction.type === 'delete_board') {
+            await removeBoard(boardToChange._id)
+            added.isOpenBoardRemoved = boardToChange._id === board._id
+        } else {
+            await updateBoardOptimistic({
+                ...boardToChange,
+                title: aiAction.title || boardToChange.title,
+                isStarred: aiAction.isStarred ?? boardToChange.isStarred,
+            })
+        }
+        return true
+    }
+
     if (aiAction.type === 'add_group') {
         const group = { ...boardService.getEmptyGroup(), title: aiAction.title }
         await addGroup(group)
         added.groupId = group.id
+        return true
+    }
+
+    if (['update_group', 'move_group', 'delete_group'].includes(aiAction.type)) {
+        const group = board.groups.find(group => group.id === aiAction.groupId)
+        if (!group) return false
+        if (aiAction.type === 'update_group') await updateGroup({ ...group, title: aiAction.title })
+        else if (aiAction.type === 'delete_group') await removeGroup(group.id)
+        else {
+            const otherGroups = board.groups.filter(otherGroup => otherGroup.id !== group.id)
+            const toIdx = aiAction.beforeGroupId
+                ? otherGroups.findIndex(otherGroup => otherGroup.id === aiAction.beforeGroupId)
+                : otherGroups.length
+            if (toIdx === -1) return false
+            const fromIdx = board.groups.indexOf(group)
+            if (fromIdx !== toIdx) await moveGroup(fromIdx, toIdx)
+        }
         return true
     }
 
