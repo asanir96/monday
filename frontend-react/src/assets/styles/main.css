@@ -58,6 +58,7 @@
 @import "cmps/TimelinePicker";
 @import "cmps/TimelineBar";
 @import "cmps/ColumnPicker";
+@import "cmps/PeoplePicker";
 
 @import "cmps/car/CarIndex";
 @import "cmps/car/CarList";

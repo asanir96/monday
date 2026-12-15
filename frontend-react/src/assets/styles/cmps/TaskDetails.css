@@ -1,9 +1,11 @@
 /* The task's side panel (/board/:boardId/task/:taskId) - the board page's right column (BoardDetails.css):
    it takes its room from the board, which gets narrower, instead of covering it */
 .task-details {
+    position: relative;
     display: flex;
     flex-direction: column;
-    width: min(700px, 60vw);
+    /* monday's item panel: 700px until its edge is dragged (useResizablePanel), a shadow instead of a border line */
+    width: var(--task-details-width, min(700px, 60vw));
     height: 100%;
     min-height: 0;
     background-color: var(--primary-background-color);
@@ -11,6 +13,41 @@
     color: var(--primary-text-color);
     animation: task-details-slide-in .25s ease-out;
 
+    /* The panel's left edge, to drag: a 14px grey strip with dots in its middle, only seen on hover */
+    .task-details-resizer {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 14px;
+        background-color: var(--value-box-color);
+        color: var(--primary-text-color);
+        opacity: 0;
+
+        cursor: col-resize;
+        user-select: none;
+        touch-action: none;
+
+        &:hover,
+        &:active,
+        &:focus-visible {
+            opacity: 1;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: -2px;
+        }
+
+        & svg {
+            width: 8px;
+            height: 18px;
+        }
+    }
+
+    /* monday's header: the close X sits left of the item name, on the same row */
     .task-details-header {
         display: flex;
         align-items: center;
@@ -52,6 +89,66 @@
         font-size: var(--font-size-h2);
         font-weight: var(--font-weight-bold);
         line-height: 34px;
+    }
+
+    /* monday's header right side: the item's people, a short line, then the "..." 24px in from the edge */
+    .task-details-actions {
+        flex: none;
+        display: flex;
+        align-items: center;
+        margin-inline: auto var(--spacing-small);
+    }
+
+    .task-owners {
+        display: flex;
+        align-items: center;
+        margin-inline-end: var(--spacing-small);
+        padding-inline-end: var(--spacing-small);
+        border-inline-end: 1px solid var(--layout-border-color);
+
+        .avatar {
+            display: inline-grid;
+            place-items: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+
+            object-fit: cover;
+        }
+
+        .avatar + .avatar {
+            margin-inline-start: -6px;
+        }
+
+        .avatar-placeholder,
+        .avatar-more {
+            background-color: var(--ui-border-color);
+            color: var(--text-color-on-primary);
+            font-size: 12px;
+            line-height: 1;
+        }
+    }
+
+    .btn-task-menu {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        margin: 0;
+        padding: 0;
+        border-radius: var(--border-radius-small);
+        background: none;
+        color: var(--primary-text-color);
+
+        &:hover,
+        &.is-open {
+            background-color: var(--primary-background-hover-color);
+        }
+    }
+
+    /* At the panel's right edge, so it opens to the left */
+    .task-details-menu {
+        inset-inline: auto 0;
     }
 }
 

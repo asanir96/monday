@@ -7,6 +7,7 @@ import { TaskFile } from './TaskFile'
 import { NumberPicker } from './NumberPicker'
 import { TaskMembers } from './TaskMembers'
 import {TimelinePicker} from './TimelinePicker'
+import { PeoplePicker } from './PeoplePicker'
 // A task's value for one column, with the column type's picker - a table cell (TaskPreview) or a row of TaskModal
 export function DynamicColumn(props) {
     const cmpMap = {
@@ -18,7 +19,8 @@ export function DynamicColumn(props) {
         'files': <TaskFile {...props} />,
         'number': <NumberPicker {...props} />,
         'members': <TaskMembers {...props} />,
-        'timeline':<TimelinePicker {...props}/>
+        'timeline':<TimelinePicker {...props}/>,
+        'people':<PeoplePicker {...props}/>
 
     }
     return cmpMap[props.cmpType]

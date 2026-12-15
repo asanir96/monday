@@ -163,7 +163,7 @@
         padding-block-start: var(--spacing-small);
         border-block-start: 1px solid var(--layout-border-color);
 
-        button {
+        & button {
             height: 32px;
             margin: 0;
             padding: 0 var(--spacing-small);

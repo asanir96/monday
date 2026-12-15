@@ -37,7 +37,7 @@
         justify-content: center;
         width: 49.6px;
         height: 40px;
-        margin-inline-start: 10px;
+        margin-inline-start: 6px;
         border-radius: var(--border-radius-small);
 
         .logo-icon {
@@ -282,7 +282,7 @@
         }
 
         .logo {
-            margin-inline-start: 0;
+            margin-inline-start: 6px;
         }
 
         /* Touch devices have no Ctrl K */

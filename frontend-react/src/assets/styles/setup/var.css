@@ -87,6 +87,7 @@
   --box-shadow-modal: 0px 25px 50px -15px rgb(41, 47, 76);
 
   /* Fonts (loaded in index.html) */
+  --font-text2-normal: 400 14px / 20px var(--font-family);
   --font-family: Figtree, Roboto, "Noto Sans Hebrew", sans-serif;
   --title-font-family: Poppins, Roboto, "Noto Sans Hebrew", sans-serif;
   --font-size-subtext: 14px;

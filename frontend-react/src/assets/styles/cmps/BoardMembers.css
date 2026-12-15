@@ -53,7 +53,7 @@
             transform: scale(0.95);
         }
 
-        .member-avatar,
+        .member-avatar:not(:first-child),
         .members-more {
             margin-inline-start: -8px;
         }
@@ -144,11 +144,15 @@
     /* Keeps MUI's resting border on focus, instead of its thick primary one */
     .MuiInputBase-root.Mui-focused fieldset {
         border-width: 1px;
-        border-color: rgba(0, 0, 0, 0.23);
+        border-color: var(--primary-color)
     }
 }
 
 .members-dialog {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: var(--spacing-xl);
     padding: var(--spacing-xl);
 
     .dialog-header {
@@ -198,6 +202,9 @@
 
     /* The board's members */
     .users-list {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
         overflow: scroll;
 
         & li {

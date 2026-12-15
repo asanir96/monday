@@ -35,6 +35,7 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
 
 
             <Autocomplete
+                noOptionsText="No matching users"
                 inputValue={nameDraft}
                 value={null}
                 forcePopupIcon={false}
@@ -61,22 +62,23 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
                             {
                                 name: 'offset',
                                 options: {
-                                    offset: [2, -1],
+                                    offset: [0, -4],
                                 },
                             },
                         ],
                     },
                     paper: {
                         sx: {
-                            width: '99%',
+                            border: '1px solid #c3c6d4;',
+
+                            width: '100%',
                             marginTop: '0px',
                             top: -2,
                             borderRadius: '8px',
                             boxShadow: `
-    0 4px 10px -3px rgba(88, 88, 88, 0.12),
-    0 -2px 0 0 rgb(255, 255, 255),
-    2px 0 10px 4px rgba(88, 88, 88, 0.10),
-    -2px 0 10px 10px rgba(88, 88, 88, 0.10)
+    0 4px 10px rgba(88, 88, 88, 0.12),
+    4px 0 10px rgba(88, 88, 88, 0.08),
+    -4px 0 10px rgba(88, 88, 88, 0.08)
 `,
                             marginTop: '4px',
                             backgroundColor: '#fff',
@@ -108,7 +110,7 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
                         {...params} />}
             />
         </form>
-        <h5>People</h5>
+        <h5>Board members</h5>
 
         <Divider variant="middle" component="div" />
         <UserList
@@ -146,7 +148,7 @@ function UserList({ users, onInvite, board, onRemoveUser, onAddBoardOwner }) {
                 </li>
             }) :
                 <div className='empty-msg'>
-                    No users match description..
+                    No users in this board yet..
                 </div>
             }
         </ul>

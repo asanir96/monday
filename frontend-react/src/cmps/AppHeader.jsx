@@ -8,6 +8,7 @@ import { NavLink } from 'react-router-dom'
 import { useNavigate } from 'react-router'
 
 import { Icon } from './Icon'
+import { Logo } from './Logo'
 import { MondayImg } from './MondayImg'
 import { MemberAvatar } from './MemberAvatar'
 import { UserMenu } from './UserMenu'
@@ -42,18 +43,19 @@ export function AppHeader({ onToggleSidebar }) {
     return (
         <header className="app-header">
             <section className="header-start">
-                {/* Small screens only: opens the left pane as a drawer */}
-                <button className="btn-sidebar-toggle" title="Menu" aria-label="Open menu" onClick={onToggleSidebar}>
+                {/* Small screens only (hidden on desktop): opens the left pane as a drawer.
+                    Our own icon - monday's desktop site has no menu button */}
+                {/* <button className="btn-sidebar-toggle" title="Menu" aria-label="Open menu" onClick={onToggleSidebar}>
                     <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                         <rect x="3" y="5" width="14" height="1.5" rx=".75" />
                         <rect x="3" y="9.25" width="14" height="1.5" rx=".75" />
                         <rect x="3" y="13.5" width="14" height="1.5" rx=".75" />
                     </svg>
-                </button>
+                </button> */}
 
                 {/* The logo takes you back to the home page (like monday's) */}
                 <NavLink to="/" end className="logo" title="Home">
-                    <Icon name="logo_multicolor" className="logo-icon" />
+                    <Logo className="logo-icon" alt="Home" />
                 </NavLink>
 
                 <button className="btn-see-plans optional">
