@@ -11,15 +11,17 @@ export function PeoplePicker({ value, onChange }) {
     const { members } = board
 
     const [isOpen, setIsOpen] = useState(false)
-    const [filteredMembers, setfilteredMembers] = useState(members)
+    const [isMorePopoverOpen, setIsMorePopoverOpen] = useState(false)
+
     const [textFilter, setTextFilter] = useState('')
     const MAX_AVATARS = 3
+    const MAX_CHIPS = 1
+   
+    const regExp = new RegExp(textFilter, 'i')
+    const filteredMembers = members
+        .filter(member => !value.some(person => person._id === member._id))
+        .filter(member => regExp.test(member.username) || regExp.test(member.fullname))
 
-    useEffect(() => {
-        const regExp = new RegExp(textFilter, 'i')
-        const filtered = members.filter(member => regExp.test(member.username) || regExp.test(member.fullname))
-        setfilteredMembers(filtered)
-    }, [textFilter, members])
 
     function onUserSelect(user) {
         let newValue
@@ -76,13 +78,45 @@ export function PeoplePicker({ value, onChange }) {
             </button>
         }
     >
-        <fieldset>
-            {value && value.map(member => {
-                return <Chip
-                    label={member.fullname}
-                    onDelete={() => handleUserDeselect(member)}
-                />
-            })}
+        <fieldset className="member-search">
+            <div className="member-selected">
+                {value && value.slice(0, MAX_CHIPS).map(member => {
+                    return <Chip
+                        label={member.fullname}
+                        onDelete={() => handleUserDeselect(member)}
+                    />
+                })}
+                {value?.length > MAX_CHIPS &&
+
+                    <Popover
+                        isOpen={isMorePopoverOpen}
+                        onClose={() => setIsMorePopoverOpen(false)}
+                        className="people-picker-popover-more"
+                        animation="expand"
+                        trigger={
+
+                            <span className="avatar board-members-more"
+                                onClick={() => setIsMorePopoverOpen(true)}
+                            >
+                                <Chip
+                                    label={`+${(value.length - MAX_CHIPS)}`}
+                                />
+                            </span>
+                        }>
+
+                        {value.slice(MAX_CHIPS, value.length).map(member => {
+                            return <Chip
+                                label={member.fullname}
+                                onDelete={() => handleUserDeselect(member)}
+                            />
+                        })}
+
+                    </Popover>
+
+
+                }
+            </div>
+
             <input
                 value={textFilter}
                 onChange={ev => setTextFilter(ev.target.value)}
