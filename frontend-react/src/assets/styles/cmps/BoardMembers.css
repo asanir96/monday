@@ -54,7 +54,7 @@
         }
 
         /* Avatars overlap by 8px */
-        .member-avatar,
+        .member-avatar:not(:first-child),
         .members-more {
             margin-inline-start: -8px;
         }
