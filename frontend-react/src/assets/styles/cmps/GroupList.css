@@ -56,7 +56,11 @@
         align-items: center;
         gap: var(--spacing-small);
         height: 32px;
-        margin: 0;
+        /* Like monday's board (measured from a screenshot at 1.25 scale): it starts at the groups' color edge,
+           6px in from the gutter (also while sticky), 37px under the last group (28px of it is the grid's gap),
+           and 26px above the AI bar - 46px tall and 16px off the bottom (BoardDetails.css), so 88px below */
+        left: 44px;
+        margin: 9px 0 88px 6px;
         padding: 4px 8px;
         border: var(--border-width) solid var(--ui-border-color);
         border-radius: var(--border-radius-small);

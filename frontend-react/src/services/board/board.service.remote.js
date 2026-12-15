@@ -7,6 +7,12 @@ export const boardService = {
     remove,
     addTaskComment,
     removeTaskComment,
+    getBoardOptions,
+}
+
+// -> { statusOptions, priorityOptions }
+function getBoardOptions() {
+    return httpService.get('board/options')
 }
 
 // filterBy: { txt, isStarred } -> GET /api/board?txt=...&isStarred=true (the backend filters)

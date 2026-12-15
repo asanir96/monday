@@ -15,9 +15,10 @@ export const userService = {
 	googleLogin
 }
 
-function getUsers(filterBy = {}) {
+function getUsers(filterBy = {}, limit = 0) {
 	const params = {}
 	if (filterBy.name) params.name = filterBy.name
+	if (limit > 0) params.limit = limit
 	return httpService.get(`user`, params)
 }
 
@@ -54,7 +55,7 @@ async function signup(userCred) {
 }
 
 async function googleLogin(credentials) {
-	const user = await httpService.post('auth/google', {credentials})
+	const user = await httpService.post('auth/google', { credentials })
 	if (user) return saveLoggedinUser(user)
 }
 async function logout() {

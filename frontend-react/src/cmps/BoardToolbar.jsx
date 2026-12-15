@@ -92,6 +92,7 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings, isHeader
                 </button>
             </div>}
 
+
             <label
                 // Stays wide while it has text, so an active search is never hidden
                 className={`toolbar-search${(isSearchFocused || filterToEdit.txt) ? ' is-focused' : ''}`}

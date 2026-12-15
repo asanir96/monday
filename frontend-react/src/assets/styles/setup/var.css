@@ -30,7 +30,7 @@
   --border-width: 1px;
   --border-style: solid;
   --ui-background-color: #e7e9ef;
-
+  --font-h2-medium: 600 24px / 30px var(--title-font-family);
 
   --box-shadow-medium: 0px 6px 20px rgba(0, 0, 0, 0.2);
   --font-size-medium: 0.875rem;
@@ -73,7 +73,7 @@
   --color-chili-blue: #66ccff;
   --color-orange: #fdab3d;
   --color-aquamarine: #4eccc6;
-    --color-sunset: #ff7575;
+  --color-sunset: #ff7575;
   /* Spacing */
   --spacing-xs: 4px;
   --spacing-small: 8px;
