@@ -3,7 +3,20 @@
         width: 360px;
         left: -215px;
         top: 36px;
-        padding: var(--spacing-medium)
+
+        padding: var(--spacing-medium);
+
+        .user-preview {
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+
+            .member-avatar {
+                width: auto;
+                height: 32px;
+                border-radius: 50%;
+            }
+        }
     }
 
     h5 {
@@ -15,6 +28,7 @@
         border: 1px solid var(--ui-border-color);
         /* border-color:white; */
         outline-color: white;
+        border-radius: var(--border-radius-small);
         width: 100%;
         min-width: 0;
         padding-inline: var(--spacing-small);
@@ -101,7 +115,7 @@
         }
 
         .board-members-more {
-            background-color: var( --secondary-text-color);
+            background-color: var(--secondary-text-color);
         }
     }
 
@@ -132,16 +146,7 @@
     }
 }
 
-.user-preview {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
 
-    .member-avatar {
-        width: auto;
-        height: 32px;
-    }
-}
 
 
 
