@@ -24,6 +24,17 @@ export function TimelinePicker({ value, onChange, groupStyle }) {
 
     const lastValidRef = useRef(draftTimeline)
 
+    // The saved timeline can change from outside (another user, through the socket) - show it, unless the picker is open
+    useEffect(() => {
+        if (isEditing) return
+        const savedTimeline = {
+            startDate: value?.startDate ? dayjs(value.startDate) : null,
+            endDate: value?.endDate ? dayjs(value.endDate) : null
+        }
+        setDraftTimeline(savedTimeline)
+        lastValidRef.current = savedTimeline
+    }, [value?.startDate, value?.endDate, isEditing])
+
     const isError = draftTimeline.startDate &&
         draftTimeline.endDate &&
         draftTimeline.endDate < draftTimeline.startDate
