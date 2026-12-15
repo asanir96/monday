@@ -1,5 +1,6 @@
-.group-list {
-    .popover.people-picker-popover {
+/* Scoped to the picker itself, not the board table (.group-list), so it also works in the item window (TaskModal) */
+.people-picker-popover {
+    &.popover {
         width: 360px;
         left: -215px;
         top: 36px;
