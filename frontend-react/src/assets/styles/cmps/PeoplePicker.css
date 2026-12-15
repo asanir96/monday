@@ -1,5 +1,6 @@
-:is(.group-list, .task-modal) {
-    .popover.people-picker-popover {
+/* Scoped to the picker itself, not the board table (.group-list), so it also works in the item window (TaskModal) */
+.people-picker-popover {
+    &.popover {
         width: 360px;
         left: -215px;
         top: 36px;
@@ -106,11 +107,6 @@
     }
 }
 
-/* The task window cuts off what sticks out of it, so there the picker opens from the cell's right edge, inwards */
-.task-modal .popover.people-picker-popover {
-    inset-inline: auto 0;
-}
-
 .cell-people,
 .cell-members {
     .label-picker-btn {
@@ -119,7 +115,13 @@
         justify-content: center;
     }
 
+    /* Below the cell, not over its avatars (GroupList.css styles every .popover in a group and loads after this) */
+    .popover-wrapper > .people-picker-popover.popover {
+        top: 36px;
+    }
+
     .popover-wrapper {
+        display: block; /* inline-block adds a pixel or two under it, which made the rows taller */
         width: 100%;
 
         .board-members {

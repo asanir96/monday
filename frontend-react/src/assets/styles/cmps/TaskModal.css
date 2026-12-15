@@ -172,6 +172,7 @@
         opacity: 1;
     }
 
+    /* Owner and People cells: 26px overlapping avatars, like the table */
     .value-row > dd:is(.cell-members, .cell-people) {
         justify-content: center;
 
@@ -204,5 +205,11 @@
         &:hover .avatar {
             box-shadow: 0 0 0 2px var(--primary-background-color);
         }
+    }
+
+    /* The People picker lines up with its row's right edge here (the table's offset is for a narrow cell) */
+    .value-row > dd:is(.cell-members, .cell-people) .people-picker-popover.popover {
+        left: auto;
+        right: 0;
     }
 }
