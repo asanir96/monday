@@ -130,6 +130,7 @@ export function PeoplePicker({ value, onChange }) {
             </div>
 
             <input
+            placeholder="Enter member name"
                 value={textFilter}
                 onChange={ev => setTextFilter(ev.target.value)}
                 type="search"

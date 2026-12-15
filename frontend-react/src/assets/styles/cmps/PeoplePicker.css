@@ -86,6 +86,7 @@
         }
 
         input {
+            padding-inline-start: 0.5em;
             grid-column: 2;
             border: none;
             width: 100%;
