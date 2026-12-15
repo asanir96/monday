@@ -2,7 +2,13 @@
     .popover.people-picker-popover {
         width: 360px;
         left: -215px;
-        top: 36px
+        top: 36px;
+        padding:var(--spacing-medium)
+    }
+
+    h5 {
+        font: var(--font-text2-normal);
+        margin-block-end:10px;
     }
 
     .member-search {
@@ -15,6 +21,7 @@
         padding-block: var(--spacing-xs);
         box-sizing: border-box;
         margin: 0;
+        margin-block-end:12px;
         display: grid;
         grid-template-columns: minmax(0, max-content) 1fr;
 
@@ -46,12 +53,14 @@
 
         }
 
-        .people-picker-popover-more{
+        .people-picker-popover-more {
             .MuiChip-root {
                 justify-content: space-between;
 
             }
         }
+
+
 
         .board-members-more:hover {
             cursor: pointer;

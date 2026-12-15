@@ -16,7 +16,7 @@ export function PeoplePicker({ value, onChange }) {
     const [textFilter, setTextFilter] = useState('')
     const MAX_AVATARS = 3
     const MAX_CHIPS = 1
-   
+
     const regExp = new RegExp(textFilter, 'i')
     const filteredMembers = members
         .filter(member => !value.some(person => person._id === member._id))
@@ -125,6 +125,7 @@ export function PeoplePicker({ value, onChange }) {
 
         </fieldset>
 
+        <h5>Suggested people</h5>
         <UserList
             users={filteredMembers}
             board={board}
