@@ -1,4 +1,4 @@
-.group-list {
+:is(.group-list, .task-modal) {
     .popover.people-picker-popover {
         width: 360px;
         left: -215px;
@@ -19,7 +19,7 @@
         }
     }
 
-    h5 {
+    & h5 {
         font: var(--font-text2-normal);
         margin-block-end: 10px;
     }
@@ -85,7 +85,7 @@
             }
         }
 
-        input {
+        & input {
             padding-inline-start: 0.5em;
             grid-column: 2;
             border: none;
@@ -93,7 +93,7 @@
             min-width: 0;
         }
 
-        input:focus-visible {
+        & input:focus-visible {
             outline: none;
             border: none
         }
@@ -106,7 +106,19 @@
     }
 }
 
-.cell-people {
+/* The task window cuts off what sticks out of it, so there the picker opens from the cell's right edge, inwards */
+.task-modal .popover.people-picker-popover {
+    inset-inline: auto 0;
+}
+
+.cell-people,
+.cell-members {
+    .label-picker-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
     .popover-wrapper {
         width: 100%;
 
@@ -118,6 +130,10 @@
         .board-members-more {
             background-color: var(--secondary-text-color);
         }
+    }
+
+    .avatar-wrapper {
+        display: flex;
     }
 
     .avatar-wrapper:not(:first-child),

@@ -172,7 +172,7 @@
         opacity: 1;
     }
 
-    .value-row > dd.cell-members {
+    .value-row > dd:is(.cell-members, .cell-people) {
         justify-content: center;
 
         > * {

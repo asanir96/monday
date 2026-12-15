@@ -2,7 +2,7 @@ import { MemberAvatar } from './MemberAvatar'
 
 const MAX_AVATARS = 2
 
-// Display-only for now (the picker comes later)
+// Display-only: the Kanban card and the side panel's header (the table cell is OwnerPicker)
 export function TaskMembers({ value = [], members = [] }) {
     const owners = members.filter(member => value.includes(member._id))
 

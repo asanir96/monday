@@ -8,7 +8,7 @@ import { Tooltip } from "@mui/material";
 
 export function PeoplePicker({ value, onChange }) {
     const board = useSelector(storeState => storeState.boardModule.board)
-    const { members } = board
+    const members = board.members || []
 
     const [isOpen, setIsOpen] = useState(false)
     const [isMorePopoverOpen, setIsMorePopoverOpen] = useState(false)
@@ -17,10 +17,10 @@ export function PeoplePicker({ value, onChange }) {
     const MAX_AVATARS = 3
     const MAX_CHIPS = 1
 
-    const regExp = new RegExp(textFilter, 'i')
+    const txt = textFilter.trim().toLowerCase()
     const filteredMembers = members
         .filter(member => !value?.some(person => person._id === member._id))
-        .filter(member => regExp.test(member.username) || regExp.test(member.fullname))
+        .filter(member => [member.username, member.fullname].some(name => name?.toLowerCase().includes(txt)))
 
 
     function onUserSelect(user) {
@@ -69,7 +69,7 @@ export function PeoplePicker({ value, onChange }) {
                                         <div className="tooltip-info">
                                             <div className="tooltip-fullname">{member.fullname}</div>
                                             {(board.owners?.find(owner => owner._id === member._id)
-                                                || board.createdBy._id === member._id)
+                                                || board.createdBy?._id === member._id)
                                                 &&
                                                 <div className="tooltip-admin">Admin</div>
                                             }
@@ -78,7 +78,7 @@ export function PeoplePicker({ value, onChange }) {
                                     </div>
                                 }>
                                 <span className="avatar-wrapper">
-                                    <MemberAvatar key={member._id} member={member} className="avatar" initialsClassName="" />
+                                    <MemberAvatar key={member._id} member={member} className="avatar" initialsClassName="avatar-placeholder" />
                                 </span>
                             </Tooltip>
                         ))}
