@@ -63,6 +63,18 @@
         }
     }
 
+    /* monday: the picture 80px under the update box, the title 40px under it (8 of them are the title's padding) */
+    .no-updates {
+        margin-top: 80px;
+    }
+
+    .no-updates-img {
+        display: block;
+        width: 112px;
+        height: 112px;
+        margin: 0 auto var(--spacing-xl);
+    }
+
     /* A person's picture or initials (updates, activity log) */
     .member-avatar {
         flex-shrink: 0;
@@ -83,7 +95,7 @@
 
     /* ---- Updates tab ---- */
     /* monday's update box: one 8px-round box, the text on top and the Update button inside it, bottom right.
-       Blue while it's being written in */
+       193px tall when empty. Blue while it's being written in */
     .update-composer {
         display: flex;
         flex-direction: column;
@@ -97,7 +109,9 @@
         }
 
         & textarea {
+            display: block;
             width: 100%;
+            min-height: 141px;
             padding: var(--spacing-medium) 18px;
             border: none;
             border-radius: var(--border-radius-medium);
@@ -107,7 +121,10 @@
             font: inherit;
             font-size: var(--font-size-paragraph);
             line-height: 24px;
-            resize: vertical;
+            /* Grows with the text (where the browser can), so there's no resize handle */
+            field-sizing: content;
+            max-height: 400px;
+            resize: none;
 
             &::placeholder {
                 color: var(--placeholder-color);
@@ -115,6 +132,10 @@
 
             &:focus {
                 outline: none;
+            }
+
+            &:focus::placeholder {
+                color: transparent;
             }
         }
 
@@ -127,7 +148,7 @@
         }
     }
 
-    /* The panel's blue buttons: Update, + Add file, Add Files column */
+    /* The panel's blue buttons: Update, and the Files tab's empty state */
     .btn-update,
     .btn-panel-primary {
         margin: 0;
@@ -198,16 +219,84 @@
     }
 
     /* ---- Files tab ---- */
+    /* monday's empty state: the picture up to 160px under the toolbar (less on a short screen), a 16px title 52px
+       under it, a 14px line, and a 40px tall button */
     .task-files-empty {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: var(--spacing-medium);
+        margin-top: clamp(32px, 12vh, 160px);
+
+        color: var(--primary-text-color);
+        text-align: center;
+
+        & h3 {
+            margin: 52px 0 10px;
+
+            font-family: var(--font-family);
+            font-size: var(--font-size-paragraph);
+            font-weight: 700;
+            line-height: 24px;
+        }
+
+        & p {
+            margin: 0 0 var(--spacing-large);
+
+            font-size: var(--font-size-subtext);
+            line-height: 20px;
+        }
+
+        .btn-add-file {
+            min-height: 40px;
+            padding: 0 var(--spacing-medium);
+
+            font-size: var(--font-size-paragraph);
+        }
     }
 
+    .no-files-img {
+        width: 264px;
+        max-width: 100%;
+        height: 157px;
+    }
+
+    /* monday's files toolbar: 24px under the tabs (the content's own 16 and these 8) */
     .task-files-actions {
         display: flex;
-        justify-content: flex-end;
+        padding-top: var(--spacing-small);
+    }
+
+    /* A 32px button with a "+" before its text: outlined in the toolbar, blue in the empty state */
+    .btn-add-file {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-small);
+        min-height: 32px;
+        padding: 0 var(--spacing-small);
+
+        font-size: var(--font-size-subtext);
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    .btn-panel-outline {
+        margin: 0;
+        border: 1px solid var(--ui-border-color);
+        border-radius: var(--border-radius-small);
+        background: none;
+        color: var(--primary-text-color);
+
+        &:hover:not(:disabled) {
+            background-color: var(--primary-background-hover-color);
+        }
+
+        &:disabled {
+            opacity: .5;
+            cursor: default;
+        }
     }
 
     .task-files-column-title {
@@ -305,45 +394,93 @@
 
     /* ---- Activity Log tab ---- */
     .activity-list {
-        margin: 0;
+        margin: var(--spacing-small) 0 0;
         padding: 0;
         list-style: none;
+        /* The rows follow the panel's width, not the screen's (the panel can be resized) */
+        container: activity-list / inline-size;
     }
 
-    .activity {
+    /* monday's log row: the time, a 30px avatar, the task, the column, then its old and new value */
+    .activity-list > .activity {
+        display: grid;
+        grid-template-columns: 76px 30px minmax(0, 3fr) minmax(0, 2fr) minmax(0, 4fr);
+        align-items: center;
+        column-gap: var(--spacing-small);
+        min-height: 48px;
+
+        color: var(--primary-text-color);
+        font-size: var(--font-size-subtext);
+        line-height: 20px;
+
+        > .member-avatar {
+            width: 30px;
+            height: 30px;
+        }
+    }
+
+    .activity-time {
         display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--layout-border-color);
+        align-items: center;
+        gap: 2px;
+        white-space: nowrap;
     }
 
-    .activity-body {
-        flex: 1;
+    .activity-clock {
+        flex: none;
+        width: 14px;
+        height: 14px;
+    }
+
+    .activity-task,
+    .activity-subject > span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .activity-subject {
+        display: flex;
+        align-items: center;
+        gap: 6px;
         min-width: 0;
-    }
 
-    .activity-summary {
-        margin: 0;
-        color: var(--secondary-text-color);
+        .icon {
+            flex: none;
+            width: 16px;
+            height: 16px;
+            color: var(--icon-color);
 
-        .activity-author,
-        strong {
-            color: var(--primary-text-color);
-            font-weight: var(--font-weight-bold);
+            & svg {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        /* Only a title (an old activity) - it also takes the values' place */
+        &.is-wide {
+            grid-column: span 2;
         }
     }
 
     .activity-change {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        gap: var(--spacing-small);
-        margin-top: 6px;
+        gap: 4px;
+        min-width: 0;
     }
 
     .activity-arrow {
+        flex: none;
+        width: 16px;
+        height: 16px;
         color: var(--icon-color);
+        rotate: -90deg;
+
+        & svg {
+            width: 100%;
+            height: 100%;
+        }
     }
 
     .activity-value {
@@ -353,6 +490,7 @@
         white-space: nowrap;
 
         &.empty {
+            flex: none;
             color: var(--secondary-text-color);
             font-style: italic;
         }
@@ -377,9 +515,20 @@
         }
     }
 
-    .activity-time {
-        flex-shrink: 0;
-        color: var(--secondary-text-color);
-        font-size: var(--font-size-subtext);
+    /* Too narrow for one line: the values go under the column's name */
+    @container activity-list (max-width: 520px) {
+        .activity-list > .activity {
+            grid-template-columns: 76px 30px minmax(0, 1fr) minmax(0, 1fr);
+            row-gap: 4px;
+            padding-block: var(--spacing-small);
+        }
+
+        .activity-change {
+            grid-column: 3 / -1;
+        }
+
+        .activity-subject.is-wide {
+            grid-column: 4;
+        }
     }
 }
