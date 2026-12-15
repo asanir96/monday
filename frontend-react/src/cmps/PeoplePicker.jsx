@@ -58,14 +58,26 @@ export function PeoplePicker({ value, onChange }) {
                     <div className="board-members">
                         {value.slice(0, MAX_AVATARS).map(member => (
                             <Tooltip
+                                className="people-column-tooltip"
+                                arrow={false}
+                                classes={{
+                                    tooltip: 'custom-tooltip',
+                                }}
                                 title={
-                                    <div>
-                                        <MemberAvatar key={member._id} member={member} initialsClassName="" />
-                                        <div>{member.fullname}</div>
-                                        <div>{member.username}</div>
+                                    <div className="people-column-tooltip-preview">
+                                        <MemberAvatar key={member._id} member={member} className="tooltip-avatar" initialsClassName="" />
+                                        <div className="tooltip-info">
+                                            <div className="tooltip-fullname">{member.fullname}</div>
+                                            {(board.owners?.find(owner => owner._id === member._id)
+                                                || board.createdBy._id === member._id)
+                                                &&
+                                                <div className="tooltip-admin">Admin</div>
+                                            }
+                                        </div>
+
                                     </div>
                                 }>
-                                <span>
+                                <span className="avatar-wrapper">
                                     <MemberAvatar key={member._id} member={member} className="avatar" initialsClassName="" />
                                 </span>
                             </Tooltip>
@@ -95,7 +107,7 @@ export function PeoplePicker({ value, onChange }) {
                         animation="expand"
                         trigger={
 
-                            <div className="member-selected board-members-more"
+                            <div className="member-selected member-selected-more"
                                 onClick={() => setIsMorePopoverOpen(true)}
                             >
                                 <Chip

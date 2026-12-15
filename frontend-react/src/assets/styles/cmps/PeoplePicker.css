@@ -3,12 +3,12 @@
         width: 360px;
         left: -215px;
         top: 36px;
-        padding:var(--spacing-medium)
+        padding: var(--spacing-medium)
     }
 
     h5 {
         font: var(--font-text2-normal);
-        margin-block-end:10px;
+        margin-block-end: 10px;
     }
 
     .member-search {
@@ -21,7 +21,7 @@
         padding-block: var(--spacing-xs);
         box-sizing: border-box;
         margin: 0;
-        margin-block-end:12px;
+        margin-block-end: 12px;
         display: grid;
         grid-template-columns: minmax(0, max-content) 1fr;
 
@@ -41,7 +41,7 @@
             /* overflow: scroll; */
         }
 
-        .board-members-more {
+        .member-selected-more {
             .MuiChip-root {
                 justify-content: space-between;
                 background-color: var(--primary-selected-color);
@@ -62,7 +62,7 @@
 
 
 
-        .board-members-more:hover {
+        .member-selected-more:hover {
             cursor: pointer;
 
             .MuiChip-root {
@@ -91,10 +91,25 @@
     }
 }
 
+.cell-people {
+    .popover-wrapper {
+        width: 100%;
 
-.popover-wrapper:has(.people-picker-popover) {
-    width: 100%;
+        .board-members {
+            justify-content: center;
+
+        }
+
+        .board-members-more {
+            background-color: black;
+        }
+    }
+
+    .avatar-wrapper:not(:first-child) {
+        margin-inline-start: -20px;
+    }
 }
+
 
 .users-list {
     flex: 1;
@@ -124,5 +139,79 @@
     .member-avatar {
         width: auto;
         height: 32px;
+    }
+}
+
+
+
+
+.MuiTooltip-popper:has(.people-column-tooltip-preview) {
+    outline-color: white;
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.12),
+        0 1px 3px rgba(0, 0, 0, 0.08);
+    background-color: white;
+    border: 1px solid #d0d4e4;
+    border-radius: 8px;
+    margin-top: 0;
+
+    .people-column-tooltip-preview {
+        background-color: white;
+        color: black;
+        display: grid;
+        gap: 1em;
+        justify-content: start;
+        outline-color: white;
+        font-size: 1rem;
+        border: none;
+
+        .tooltip-avatar {
+            grid-column: 1;
+            width: 70px;
+            height: 70px
+        }
+
+        .tooltip-info {
+            grid-column: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: space-between;
+        }
+    }
+
+    .custom-tooltip {
+        background-color: white;
+        outline-color: white;
+    }
+
+    .MuiTooltip-arrow {
+        background-color: white;
+        outline-color: white;
+    }
+
+    .MuiTooltip-arrow::before {
+        background-color: white;
+        outline-color: white;
+
+    }
+
+
+    .tooltip-admin {
+        background-color: var(--primary-selected-color);
+        border-radius: 5px;
+        font-size: 12px;
+        padding-inline: 0.5em;
+        margin-top: auto;
+        margin-bottom: 0.5em;
+        text-align: center;
+    }
+
+    .MuiTooltip-tooltip {
+        background-color: white !important;
+        padding-inline: 30px !important;
+        padding-block: 15px !important;
+        margin: 1em;
+        margin-top: 0 !important;
+        width: 300px;
     }
 }

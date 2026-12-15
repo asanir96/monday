@@ -17,7 +17,8 @@ export function UserList({ users, board, userActions, onUserClick }) {
                 return <li key={user._id} onClick={ev => onUserClick(user, ev)}>
                     <div className='user-preview'>
                         <MemberAvatar member={user} initialsClassName="initials" />
-                        <Tooltip title={user.fullname}><div className='user-fullname'>{user.fullname}</div></Tooltip>
+                        <div className='user-fullname'>{user.fullname}</div>
+                        {/* <Tooltip title={user.fullname}><div className='user-fullname'>{user.fullname}</div></Tooltip> */}
                     </div>
                     {userActions &&
                         <div className='user-actions'>
