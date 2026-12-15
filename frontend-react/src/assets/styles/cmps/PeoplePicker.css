@@ -101,11 +101,12 @@
         }
 
         .board-members-more {
-            background-color: black;
+            background-color: var( --secondary-text-color);
         }
     }
 
-    .avatar-wrapper:not(:first-child) {
+    .avatar-wrapper:not(:first-child),
+    .board-members-more {
         margin-inline-start: -20px;
     }
 }
