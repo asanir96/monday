@@ -153,7 +153,8 @@ function getDynamicClassName(cmp) {
         'files': 'status',
         'number': 'status',
         'members': 'owner',
-        'timeline':'status'
+        'timeline':'status',
+        'people':'status'
     }
 
     return cmpFieldMap[cmp]

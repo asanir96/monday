@@ -172,6 +172,7 @@ const pendingSaves = {}
 // Optimistic update: the store changes immediately, the save happens in the background.
 // If the save fails, the store goes back to the previous version and the error is rethrown.
 export async function updateBoardOptimistic(board) {
+    console.log('board',board)
     const { board: openBoard, boards } = store.getState().boardModule
     const prevBoard = (openBoard?._id === board._id)
         ? openBoard
