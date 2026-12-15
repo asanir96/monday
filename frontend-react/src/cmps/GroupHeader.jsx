@@ -6,7 +6,6 @@ export function GroupHeader({ group, provided, isMenuOpen, setIsMenuOpen, onRemo
     console.log('taskCount', taskCount)
     return <header className="group-header" {...provided.dragHandleProps}>
         < Tooltip title={`${isGroupExpanded?'Collapse Group':'Expand Group'}`}>
-            {/* monday's chevron: one right-pointing icon, turned 90deg while the group is open */}
             <button className={`btn-icon btn-collapse-group${isGroupExpanded ? ' open' : ''}`} onClick={() => setIsGroupExpanded(prev => !prev)}>
                 <Icon name="groupChevron" section="table" />
             </button>

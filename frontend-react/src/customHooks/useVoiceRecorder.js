@@ -1,18 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-// The first type this browser can record: webm/opus in Chrome and Firefox, mp4 in Safari
+// webm in Chrome and Firefox, mp4 in Safari
 const MIME_TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']
 
-// Records the microphone with MediaRecorder.
-// const { isRecording, startRecording, stopRecording, cancelRecording } = useVoiceRecorder()
-// await startRecording()  ->  later: const { blob, mimeType } = await stopRecording()
-// startRecording throws when there is no microphone or the user blocks it
+// startRecording throws when there is no microphone or it is blocked
 export function useVoiceRecorder() {
     const [isRecording, setIsRecording] = useState(false)
     const recorderRef = useRef(null)
     const chunksRef = useRef([])
 
-    // Leaving the page mid-recording turns the microphone off
     useEffect(() => {
         return () => _stopRecorder(recorderRef.current)
     }, [])
@@ -36,14 +32,12 @@ export function useVoiceRecorder() {
         setIsRecording(true)
     }
 
-    // Resolves with the recording once the recorder has handed over its last piece
     function stopRecording() {
         const recorder = recorderRef.current
         if (!recorder) return Promise.resolve(null)
 
         return new Promise(resolve => {
             recorder.onstop = () => {
-                // The recorder's own type - without codecs some browsers only fill it in once it started
                 const mimeType = recorder.mimeType || chunksRef.current[0]?.type || 'audio/webm'
                 resolve({ blob: new Blob(chunksRef.current, { type: mimeType }), mimeType })
             }
@@ -53,7 +47,6 @@ export function useVoiceRecorder() {
         })
     }
 
-    // Stable, so an effect can list it as a dependency
     const cancelRecording = useCallback(() => {
         const recorder = recorderRef.current
         if (!recorder) return

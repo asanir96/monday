@@ -1,12 +1,10 @@
-/* Values from monday (monday-design-values.json -> boardHeader, states.hover, states.stylesheetRules) */
 .board-header {
     display: grid;
     /* minmax(0): the column may be narrower than the full title, so the title shrinks ("...") instead */
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 32px 42px 64px;
 
-    /* Collapsed (the arrow at the toolbar's end): the view tabs' row is gone - the title row stays as it is,
-       the toolbar moves up under it (monday's: 156px -> 114px, at once, no animation) */
+    /* Collapsed: the view tabs row is gone and the toolbar moves up under the title */
     &.collapsed {
         grid-template-rows: 32px 64px;
     }
@@ -35,7 +33,6 @@
         flex-shrink: 0;
     }
 
-    /* The title is a button that opens the board-info popup (BoardInfo.css) */
     .board-info .popover-wrapper {
         display: block;
         min-width: 0;
@@ -95,7 +92,6 @@
         white-space: nowrap;
     }
 
-    /* Shared look of the header buttons (monday's "tertiary" buttons) */
     .btn-board-icon,
     .btn-board-text {
         display: flex;
@@ -150,13 +146,9 @@
         height: 24px;
     }
 
-    /* While its options menu is open the "..." stays grey, like monday's (monday-board-header-options-menu-open.png) */
     .btn-more.is-open {
         background-color: var(--primary-background-hover-color);
     }
-
-    /* Row 2 is the view tabs - BoardViewTabs.css */
-    /* Row 3 is the toolbar - its own component (BoardToolbar.css) */
 
     /* Popovers on the right edge open towards the left, so they stay on screen */
     .header-actions .popover {
@@ -168,7 +160,6 @@
 /* ---- Small screens (our own - see RootCmp.css) ---- */
 @media (max-width: 1199px) {
 
-    /* Integrate / Automate: icon only */
     .board-header .btn-board-text {
         width: 32px;
         padding: 0;

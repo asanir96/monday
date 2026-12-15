@@ -1,5 +1,3 @@
-/* An empty cell's hover hint (text, numbers, files): monday's 16px "+" then the 20px column-type icon,
-   overlapping by 2px, centered in the cell and shown while the cell is hovered */
 .empty-cell-trigger {
     display: flex;
     justify-content: center;

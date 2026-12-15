@@ -31,7 +31,7 @@
         grid-row: 1 / -1;
     }
 
-    /* The AI bar shares the groups' cell, at its bottom center - over the board, centered on it even with a task open */
+    /* The AI bar shares the groups' cell, at its bottom center */
     >.board-assistant-dock {
         grid-column: 1;
         grid-row: 2;

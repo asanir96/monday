@@ -5,8 +5,7 @@ import { getBoardViews } from '../services/board'
 import { Popover } from './Popover'
 import { Icon } from './Icon'
 
-// What replaces the view tabs while the board header is collapsed: a button with the open view's name that
-// lists the board's views (monday-board-header-collapsed-findings.json - its view dropdown)
+// Replaces the view tabs while the header is collapsed: the open view's name, listing the views
 export function BoardViewSwitcher({ board, activeView }) {
     const navigate = useNavigate()
     const views = getBoardViews(board)

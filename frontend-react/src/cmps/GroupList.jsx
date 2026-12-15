@@ -13,12 +13,8 @@ import { Icon } from './Icon'
 export function GroupList({ board, view }) {
     const groups = board.groups || []
 
-    // The toolbar's search. Filtering only changes what's shown: each group is passed as it is (renaming or
-    // deleting it saves the real group), with the tasks to show next to it.
-    // While searching, groups with no matching task are hidden. Dragging still works, like in monday:
-    // useBoardDnd turns the places in the shown lists into the board's places
+    // Search only changes what's shown: each group is passed whole, with the tasks to show
     const taskFilterBy = useSelector(storeState => storeState.boardModule.taskFilterBy)
-    // The view's sort orders each group's tasks (the groups keep their order)
     const sortBy = getViewSortBy(view, useSelector(storeState => storeState.boardModule.taskSortBy))
     const isFiltering = !!taskFilterBy.txt.trim()
     const groupsToShow = groups
@@ -27,7 +23,6 @@ export function GroupList({ board, view }) {
     const { onDragEnd } = useBoardDnd(groupsToShow)
     // While a group is dragged, every group shows collapsed, like monday's (each its 60px card)
     const [isGroupDragging, setIsGroupDragging] = useState(false)
-    // monday's dashed slot where the dragged group would land: { top, height } in the list
     const [dropSlot, setDropSlot] = useState(null)
     const listRef = useRef(null)
     // What a group drag changed, to undo on drop: the scroller and its old scrollTop, each slot's top
@@ -43,9 +38,7 @@ export function GroupList({ board, view }) {
         if (groupsToShow.some(({ group }) => group.id === draggableId)) collapseForGroupDrag(draggableId)
     }
 
-    // The groups above the grabbed one shrink too, which would pull it away from the mouse (the drag places it
-    // where it sits after this). The list keeps its height so the scroll isn't clamped, scrolls up by what the
-    // groups above took, and pads its top by what scrolling can't make up
+    // The groups above shrink during the drag: keep the list's height and scroll so it stays under the mouse
     function collapseForGroupDrag(groupId) {
         const listEl = listRef.current
         const groupEl = listEl?.querySelector(`[data-rfd-draggable-id="${groupId}"]`)
@@ -111,7 +104,6 @@ export function GroupList({ board, view }) {
 
     return (
         <section className="group-list full">
-            {/* One drag context for the whole board: groups move in the list, tasks move inside or between groups */}
             <DragDropContext
                 onBeforeCapture={onBeforeCapture}
                 onDragStart={onGroupListDragStart}

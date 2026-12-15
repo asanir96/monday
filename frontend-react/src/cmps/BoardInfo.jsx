@@ -6,9 +6,8 @@ import { MemberAvatar } from './MemberAvatar'
 import { Icon } from './Icon'
 import { InlineEdit } from './InlineEdit'
 
-// The board-info popup that opens from the board title (monday-design-values-3.json -> boardInfoPopup):
-// editable name + favorite star, description, then the board's info rows.
-// isRenaming: opens with the name being edited (the header menu's "Rename board"); onRenameEnd runs when that ends
+// The board-info popup from the board title
+// isRenaming: opens with the name being edited (the menu's "Rename board")
 export function BoardInfo({ board, isRenaming = false, onRenameEnd }) {
     const creator = board.createdBy
     // 'star' / 'unstar' while the star's click animation runs (BoardInfo.css), '' otherwise

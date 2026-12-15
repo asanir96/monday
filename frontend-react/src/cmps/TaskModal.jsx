@@ -11,8 +11,6 @@ import { DynamicColumn } from './DynamicColumn'
 import { TaskTabs } from './TaskTabs'
 import { Icon } from './Icon'
 
-// A Kanban card's task, like monday: a centered popup with the task's values on the left and the
-// same tabs as the table's side panel on the right. /board/:boardId/views/:viewId/task/:taskId
 export function TaskModal() {
     const { boardId, viewId, taskId } = useParams()
     const navigate = useNavigate()

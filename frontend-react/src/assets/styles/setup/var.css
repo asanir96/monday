@@ -36,8 +36,7 @@
   --font-size-medium: 0.875rem;
   --font-text3-medium: 0.75rem;
 
-  /* ---- monday tokens: names and values copied from monday's own CSS variables
-     (monday-design-values.json, cssCustomProperties.root). Use these, don't invent new values. ---- */
+  /* ---- monday tokens, copied from monday's own CSS variables. Use these, don't invent values ---- */
 
   /* Colors */
   --primary-color: #0073ea;

@@ -10,13 +10,10 @@ export function makeId(length = 6) {
     return txt
 }
 
-// 'Oe Roseman' -> 'OR' (first letters of the first two words)
 export function getInitials(fullname = '') {
     return fullname.split(' ').filter(Boolean).map(word => word[0]).slice(0, 2).join('').toUpperCase()
 }
 
-// Returns a copy of the array with one item moved: moveItem(['a', 'b', 'c'], 0, 2) -> ['b', 'c', 'a']
-// Used by the drag and drop (groups, tasks - and later columns)
 // 'YYYY-MM-DD' -> 'Nov 10' (adds the year when it isn't this year)
 export function formatDate(dateStr) {
     if (!dateStr) return ''

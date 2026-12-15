@@ -13,10 +13,8 @@ import { LabelSummary } from './LabelSummary'
 import { statusOptions, priorityOptions, getShownColumns, getGroupColor } from '../services/board'
 import { NumbersSummary } from './NumbersSummary'
 
-// idx: the group's place in the board - the drag and drop needs it
-// tasksToShow: the tasks that match the board's search (all of them when there's none). Only for showing -
-// everything that saves uses group, so the hidden tasks stay in it
-// isForcedCollapsed: shown collapsed whatever its own state (while a group is dragged); its state is kept for after
+// tasksToShow is only for showing - saving uses group, so hidden tasks stay in it
+// isForcedCollapsed: collapsed while a group is dragged, keeping its own state
 export function GroupPreview({ group, idx, tasksToShow = group.tasks, isForcedCollapsed = false }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [isOwnExpanded, setIsGroupExpanded] = useState(true)
@@ -67,7 +65,6 @@ export function GroupPreview({ group, idx, tasksToShow = group.tasks, isForcedCo
                             <button className="menu-item" onClick={onRemoveGroup}><Icon name="delete" section="menu" />Delete group</button>
                         </div>
                     </Popover>
-                    {/* The header is the drag handle */}
                     {isGroupExpanded && <GroupHeader
                         group={group}
                         isMenuOpen={isMenuOpen}
@@ -106,8 +103,7 @@ export function GroupPreview({ group, idx, tasksToShow = group.tasks, isForcedCo
 
                                     </th>
 
-                                    {/* Like monday: the column's title, and its summary (the progress bar) under it.
-                                        A column with no summary stays empty - monday shows no title there either */}
+                                    {/* A column with no summary stays empty, like monday's */}
                                     {shownColumns.map(column => {
                                         const type = column.type
                                         return <th key={column.id} className={`cell cell-${type}`}>
@@ -137,13 +133,10 @@ export function GroupPreview({ group, idx, tasksToShow = group.tasks, isForcedCo
 
 const TITLE_STICKY_LEFT = 44 // .cell-title's sticky `left` (GroupList.css)
 
-// Like monday (and our Kanban), a drop lands at once: the library calls onDragEnd only after its drop
-// animation, so with the animation the new order showed up to half a second late. A near-zero duration
-// skips it (the library's documented way - 0 would never fire the transitionend it waits for)
+// A near-zero drop animation, so the new order shows at once (0 never fires the transitionend it waits for)
 function getDragStyle(style, { isDragging, isDropAnimating }) {
     if (isDropAnimating) return { ...style, transitionDuration: '0.001s' }
     if (!isDragging || style.left === undefined) return style
-    // monday's dragged group: tilted 1deg (its opacity is in GroupList.css)
     if (style.transform) style = { ...style, transform: `${style.transform} rotate(1deg)` }
     const scroller = document.querySelector('.group-list').getBoundingClientRect()
     const visibleLeft = scroller.left + TITLE_STICKY_LEFT // where the Task cell sits at rest
@@ -157,7 +150,6 @@ function getDragStyle(style, { isDragging, isDropAnimating }) {
 }
 
 
-// The column types that have a summary under a group (DynamicColumnSummary)
 const SUMMARY_COLUMN_TYPES = ['status', 'priority', 'number']
 
 function DynamicColumnSummary(props) {

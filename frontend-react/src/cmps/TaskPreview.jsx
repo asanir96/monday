@@ -10,8 +10,6 @@ import { Popover } from './Popover'
 import { Icon } from './Icon'
 import { useSelector } from 'react-redux'
 import { boardService, columnTypeOptions } from '../services/board'
-// One task row. Title is editable, status, priority + due date have pickers; owner is display-only for now (picker comes later)
-// idx: the task's place in its group - the drag and drop needs it
 export function TaskPreview({ task, idx, groupId,groupStyle }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const columns = useSelector(storedState => storedState.boardModule.board.columns)
@@ -31,7 +29,6 @@ export function TaskPreview({ task, idx, groupId,groupStyle }) {
         }
     }
 
-    // Used by the cell pickers: onUpdateTaskField('status', 'done')
     async function onUpdateTaskField(columnId, value) {
         try {
             await updateTask(groupId, { ...task, values: { ...task.values, [columnId]: value } })
@@ -87,7 +84,6 @@ export function TaskPreview({ task, idx, groupId,groupStyle }) {
                         </div>
                     </td>
 
-                    {/* Every column's cell - the people (Owner) too: a 'members' column like the rest */}
                     {columns.map(column => {
                         const { type, id: columnId } = column
                         const taskValues = task.values
@@ -113,9 +109,7 @@ export function TaskPreview({ task, idx, groupId,groupStyle }) {
 
 const TITLE_STICKY_LEFT = 38 // .cell-title's sticky `left` (GroupList.css)
 
-// (Same as GroupPreview's) Like monday (and our Kanban), a drop lands at once: the library calls onDragEnd only after its drop
-// animation, so with the animation the new order showed up to half a second late. A near-zero duration
-// skips it (the library's documented way - 0 would never fire the transitionend it waits for)
+// A near-zero drop animation, so the new order shows at once (as in GroupPreview)
 function getDragStyle(style, { isDragging, isDropAnimating }) {
     if (isDropAnimating) return { ...style, transitionDuration: '0.001s' }
     if (!isDragging || style.left === undefined) return style

@@ -10,12 +10,7 @@ import { EmptyCellTrigger } from './EmptyCellTrigger'
 import { Icon } from './Icon'
 import { formatDate } from '../services/util.service'
 
-// The task due date cell: shows the date ("Nov 10") and opens a monday-style calendar under it.
-// value is 'YYYY-MM-DD' or ''. Presentational - the parent decides what to do with the pick:
-// <DatePicker value={task.dueDate} onChange={dueDate => ...} />
-//
-// In the calendar: clicking a day saves it, Today saves today, Clear removes the date.
-// The text field on top takes a typed date: Enter saves it, Escape closes without saving.
+// value: 'YYYY-MM-DD' or ''. A day, Today or a typed date + Enter saves; Escape closes
 export function DatePicker({ value, onChange }) {
     const [isOpen, setIsOpen] = useState(false)
     const [txt, setTxt] = useState(value || '')
@@ -80,7 +75,6 @@ export function DatePicker({ value, onChange }) {
                     >
                         {formatDate(value)}
                     </button>
-                    // An empty cell shows monday's "+ calendar" hint on hover
                     : <EmptyCellTrigger type="date" onStartEdit={onTogglePicker} />
                 }
             >
@@ -117,7 +111,6 @@ export function DatePicker({ value, onChange }) {
                 </div>
             </Popover>
 
-            {/* A filled cell's x, shown on hover: clears the date without opening the calendar */}
             {value && !isOpen && (
                 <button type="button" className="btn-clear-date" onClick={() => onChange('')} aria-label="Clear date">
                     <Icon name="close" section="menu" />
@@ -127,8 +120,7 @@ export function DatePicker({ value, onChange }) {
     )
 }
 
-// A typed date -> 'YYYY-MM-DD', or null when it isn't a real date.
-// Takes 2026-12-14, and day first like in Israel: 14/12/2026, 14.12.2026, 14-12-26
+// A typed date -> 'YYYY-MM-DD', or null. Takes 2026-12-14 and day first: 14/12/2026, 14.12.26
 function parseDate(txt) {
     const str = txt.trim()
     let year, month, day

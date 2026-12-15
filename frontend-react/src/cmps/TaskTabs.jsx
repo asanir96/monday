@@ -11,8 +11,6 @@ const TABS = [
     { id: 'activity', title: 'Activity Log' },
 ]
 
-// A task's tabs - in the table's side panel (TaskDetails) and the Kanban's popup (TaskModal).
-// Updates: the task's comments. Files: the files in its files columns. Activity Log: what was done to it (written by the server)
 export function TaskTabs({ task }) {
     const location = useLocation()
     // A link can ask for a tab: navigate(url, { state: { tab: 'files' } }) - the files cell does

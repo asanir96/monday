@@ -1,4 +1,3 @@
-/* Values from monday (monday-design-values.json -> mainHeader, states.hover, states.stylesheetRules) */
 .app-header {
     display: flex;
     align-items: center;
@@ -52,7 +51,6 @@
         align-items: center;
         gap: var(--spacing-small);
         height: 30px;
-        /* monday's left container leaves ~5px between the logo and this button's wrapper */
         margin: 0 var(--spacing-xs) 0 9px;
         padding: var(--spacing-xs) var(--spacing-small);
         border: 1px solid var(--primary-color);
@@ -88,7 +86,6 @@
         border-radius: 100px;
         background-color: var(--primary-background-hover-color);
 
-        /* monday's: the icon 8px in, the text 4px after it (monday-app-header-rest.json) */
         padding-inline: var(--spacing-small) 14px;
         gap: var(--spacing-xs);
 
@@ -129,7 +126,6 @@
             font-size: 14px;
             line-height: 20px;
 
-            /* monday's "Search for anything..." is in the main text color */
             &::placeholder {
                 color: var(--primary-text-color);
             }

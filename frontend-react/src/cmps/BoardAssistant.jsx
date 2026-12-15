@@ -9,22 +9,13 @@ import { makeId } from '../services/util.service'
 import { applyAiActions } from '../store/actions/board.actions'
 import { useVoiceRecorder } from '../customHooks/useVoiceRecorder'
 
-// The board assistant, a pill at the bottom of the board like monday's AI bar: say (mic) or write what to do -
-// "Move Login bug to Done and add a review task for tomorrow", "מה תקוע?".
-// Clicking the pill widens it into a text field, the mic staying at its end. No popup: the latest exchange
-// (the command and the answer) shows in a small bubble just above the bar.
-// The mic only turns speech into text: what was heard goes into the field, to read, fix and send (or not).
-// The backend answers in words and with board actions; the actions are carried out here like clicks
-// (applyAiActions). English and Hebrew. Escape cancels a recording, or else folds the bar back.
-// Clicking outside folds it back too, unless something is being recorded or done.
-// The exchange starts empty on each board (the parent keys it by the board).
-// <BoardAssistant boardId={board._id} />
+// The AI bar: the mic only fills the field with what was heard; sending gets a reply and board actions
 export function BoardAssistant({ boardId }) {
     const { isRecording, startRecording, stopRecording, cancelRecording } = useVoiceRecorder()
     const [isOpen, setIsOpen] = useState(false)
     const [isBusy, setIsBusy] = useState(false)
     const [isTranscribing, setIsTranscribing] = useState(false)
-    // The latest exchange only: the command, then the answer (or an error)
+    // The latest exchange only
     const [msgs, setMsgs] = useState([])
     const [txt, setTxt] = useState('')
     const elRef = useRef(null)
@@ -32,7 +23,6 @@ export function BoardAssistant({ boardId }) {
 
     const isWorking = isRecording || isTranscribing || isBusy
 
-    // Opening puts the cursor in the field
     useEffect(() => {
         if (isOpen) txtInputRef.current?.focus()
     }, [isOpen])
@@ -64,7 +54,6 @@ export function BoardAssistant({ boardId }) {
         setMsgs([{ id: makeId(), from: 'error', txt: msgTxt }])
     }
 
-    // Stopping turns the recording into text in the field - nothing is sent until the user sends it
     async function onToggleRecording() {
         if (isBusy || isTranscribing) return
         if (!isRecording) return onStartRecording()
@@ -74,7 +63,6 @@ export function BoardAssistant({ boardId }) {
         setIsTranscribing(true)
         try {
             const { txt: heardTxt } = await aiService.getSpeechTxt(recording.blob, recording.mimeType)
-            // Added after anything already written
             setTxt(prevTxt => (prevTxt.trim() ? `${prevTxt.trim()} ${heardTxt}` : heardTxt).slice(0, 1000))
         } catch (err) {
             showError(err.response?.data?.err || 'Could not turn the recording into text')
@@ -99,12 +87,10 @@ export function BoardAssistant({ boardId }) {
         const txtToSend = txt.trim()
         if (!txtToSend || isWorking) return
         setTxt('')
-        // A new exchange replaces the last one
         setMsgs([{ id: makeId(), from: 'user', txt: txtToSend }])
         onSendCommand(txtToSend)
     }
 
-    // The command to the backend -> { txt, reply, actions }: the actions are made, the reply shown
     async function onSendCommand(txtToSend) {
         setIsBusy(true)
         try {

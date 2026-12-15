@@ -1,4 +1,3 @@
-/* Values from monday's Kanban "Widget settings" drawer (read from monday.com, Dec 2026) */
 .kanban-settings {
     display: flex;
     flex-direction: column;
@@ -55,7 +54,6 @@
         }
     }
 
-    /* Each section is a bordered box whose title bar opens it; the open one's bar turns grey */
     .settings-section {
         border: var(--border-width) solid var(--layout-border-color);
         border-radius: var(--border-radius-medium);
@@ -119,7 +117,6 @@
         }
     }
 
-    /* monday's dropdown (values read from monday's Widget settings) */
     .column-select {
         position: relative;
 
@@ -222,7 +219,6 @@
         }
     }
 
-    /* monday's checkbox: 16px, a thin grey border, blue with a white check when on */
     .checkbox {
         display: flex;
         align-items: center;
@@ -232,7 +228,6 @@
 
         cursor: pointer;
 
-        /* An option under the Kanban column sits below a divider */
         &.settings-field {
             padding-block-start: var(--spacing-medium);
             border-block-start: var(--border-width) solid var(--ui-border-color);
@@ -304,7 +299,6 @@
         }
     }
 
-    /* monday's column chips: 24px, a thin solid border, small grey text, the column type's icon first */
     .column-chip {
         display: inline-flex;
         align-items: center;
@@ -339,7 +333,6 @@
             white-space: nowrap;
         }
 
-        /* Label columns: a grey bar down the chip's left edge instead of an icon */
         &.status,
         &.priority,
         &.labels {
@@ -366,7 +359,6 @@
         }
     }
 
-    /* On the preview card a Text chip takes a whole row */
     .preview-card .column-chip.text {
         flex-basis: 100%;
     }

@@ -2,11 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 // Text that turns into an input on click.
 // Enter / blur saves, Escape cancels. Empty text is not saved (reverts).
-// Options (the Kanban card title uses them, like monday):
-// isMultiline - a textarea that grows with the text (CSS max-height), Enter still saves
-// isEscSaving - Escape saves too
-// isSelectingAll - the text is selected when editing starts (otherwise the caret goes to the end)
-// isEditingOnMount - starts in edit mode with the text selected (a new item). onEditEnd runs when editing ends
+// Options: isMultiline, isEscSaving, isSelectingAll, isEditingOnMount (the Kanban card title uses them)
 export function InlineEdit({
     value, onSave, className = '', placeholder = '', style,
     isMultiline = false, isEscSaving = false, isSelectingAll = true, isEditingOnMount = false, onEditEnd,
@@ -20,7 +16,6 @@ export function InlineEdit({
         if (!isEditing) setTxt(value)
     }, [value, isEditing])
 
-    // The textarea is as tall as its text
     useLayoutEffect(() => {
         const elInput = inputRef.current
         if (!isMultiline || !elInput) return

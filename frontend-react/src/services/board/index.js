@@ -29,7 +29,6 @@ export function getEmptyBoard() {
                 color: '#e2445c',
             },
         ],
-        // The board's people (the Owner cell looks the task's members up here)
         members: [],
         groups: [
             {
@@ -43,7 +42,7 @@ export function getEmptyBoard() {
         activities: [],
         views: [{ ...MAIN_TABLE_VIEW }],
         columns: [
-            // The task's people - shown in the Owner cell (TaskPreview needs every board to have one)
+            // TaskPreview needs every board to have a members column
             { id: 'col' + makeId(), type: 'members', title: 'Owner', isVisible: true, width: 150 },
             { id: 'col' + makeId(), type: 'status', title: 'Status', isVisible: true, width: 150 },
             { id: 'col' + makeId(), type: 'date', title: 'Due Date', isVisible: true, width: 150 },],
@@ -71,10 +70,8 @@ export function getEmptyView(type) {
 
 // ---- Kanban ----
 
-// The column types a Kanban can be built from (monday: status-type columns)
 const KANBAN_COLUMN_TYPES = ['status', 'priority', 'labels']
 
-// A label column's items with no value - monday's grey default label
 const EMPTY_LABEL = { id: '', title: 'Empty', color: '#797e93' }
 
 // The view's saved settings over the defaults (a new view saves none until something is changed)
@@ -111,8 +108,7 @@ export function getTaskLabelId(task, column, options) {
     return column.type === 'status' ? 'notStarted' : ''
 }
 
-// The Kanban's columns: [{ label, cards: [{ task, group }] }], labels in the view's order, cards by pos.
-// Unlike the table, a column's cards aren't grouped - cards of all groups are in one list (like monday)
+// Unlike the table, a Kanban column's cards are of all groups, in one list
 export function getKanbanLists(board, settings, taskFilterBy, sortBy = []) {
     const column = board.columns.find(column => column.id === settings.columnId)
     const options = getLabelOptions(column, board)
@@ -138,8 +134,7 @@ function _getOrderIdx(order, id) {
 }
 
 // ---- Task order ----
-// Like monday, each task has a board-wide pos: the table shows a group's tasks by pos, a Kanban column shows
-// its tasks by pos whatever their group. group.tasks is kept in pos order
+// Each task has a board-wide pos; group.tasks is kept in pos order
 
 const POS_STEP = 1000
 
@@ -178,8 +173,7 @@ function _renumberRepeatedPos(groups) {
     return groups.map(group => ({ ...group, tasks: group.tasks.map(task => ({ ...task, pos: posByTaskId[task.id] })) }))
 }
 
-// A pos between two tasks' that no other task on the board has: the Kanban mixes the groups, so a pos
-// is only taken from the gap between the two nearest pos on the whole board
+// Only from the gap between the two nearest pos on the whole board: the Kanban mixes the groups
 export function getFreePos(groups, prevPos, nextPos) {
     const allPos = groups.flatMap(group => group.tasks.map(task => task.pos))
     if (prevPos !== undefined) return getPosBetween(prevPos, _min(allPos.filter(pos => pos > prevPos)))
@@ -187,7 +181,6 @@ export function getFreePos(groups, prevPos, nextPos) {
     return getPosBetween(_max(allPos))
 }
 
-// A pos before or after every task on the board: a new task at the top or the bottom of a list
 export function getEdgePos(groups, isAtTop = false) {
     const allPos = groups.flatMap(group => group.tasks.map(task => task.pos))
     return isAtTop ? getPosBetween(undefined, _min(allPos)) : getPosBetween(_max(allPos))
@@ -205,7 +198,6 @@ export function sortTasksByPos(tasks) {
     return [...tasks].sort((task1, task2) => task1.pos - task2.pos)
 }
 
-// A pos between two tasks' (either may be missing: the top or the bottom of a list)
 export function getPosBetween(prevPos, nextPos) {
     if (prevPos === undefined && nextPos === undefined) return 0
     if (prevPos === undefined) return nextPos - POS_STEP
@@ -221,8 +213,7 @@ export const groupColors = [
     '#037f4c', '#bb3354', '#ff642e', '#66ccff', '#784bd1', '#9cd326',
 ]
 
-// A group's color. Groups saved without one (older boards, the demo data) get one picked from their id,
-// so it stays the same on every visit instead of showing gray
+// Groups saved without a color get one picked from their id, so it stays the same
 export function getGroupColor(group) {
     if (group?.style?.color) return group.style.color
     const id = group?.id || ''
@@ -231,12 +222,10 @@ export function getGroupColor(group) {
     return groupColors[hash % groupColors.length]
 }
 
-// The status and priority labels: [{ id, title, color }]. The backend defines them (GET /api/board/options);
-// loadBoardOptions() fills these arrays before the app renders (index.jsx), so they can be read anywhere
+// Filled by loadBoardOptions() from the backend before the app renders
 export const statusOptions = []
 export const priorityOptions = []
 
-// Fills the same arrays, so every module that imported them sees the labels
 export async function loadBoardOptions() {
     try {
         const options = await service.getBoardOptions()
@@ -268,9 +257,7 @@ export function getStatusOption(statusId) {
     return statusOptions.find(option => option.id === statusId) || EMPTY_STATUS
 }
 
-// How many of the tasks have each label - for the progress bar under a label column (LabelSummary).
-// getLabelSummary(group.tasks, 'status', statusOptions) -> [{ id, title, color, count }]
-// In the labels' order, only labels that are used, and the tasks with no label last (id '', grey) - like monday
+// For LabelSummary: used labels in order, then the unlabeled (id '') -> [{ id, title, color, count }]
 export function getLabelSummary(tasks, columnId, options) {
     const countById = tasks.reduce((acc, task) => {
         const labelId = options.some(option => option.id === task.values[columnId]) ? task.values[columnId] : ''
@@ -298,7 +285,7 @@ export function getShownColumns(columns) {
     return columns.filter(column => SHOWN_COLUMN_TYPES.includes(column.type))
 }
 
-// The open board's task filter (the toolbar's search) - filtered here in the frontend, the board is already loaded.
+// Filtered in the frontend: the board is already loaded
 // shownTaskIds: tasks shown even when they don't match ("Bring it back" on a task added while searching)
 export function getDefaultTaskFilter() {
     return { txt: '', shownTaskIds: [] }
@@ -336,9 +323,7 @@ function _getCellTexts(type, value, board) {
 }
 
 // ---- Sort ----
-// Like monday, each view has its own sort: rules [{ id, columnId, dir: 'asc' | 'desc' }], the first rule first.
-// A rule with no column yet (just added in the Sort menu) sorts nothing.
-// The view's saved sort is view.sortBy; a sort not saved yet lives in the store (taskSortBy, by view id)
+// Each view has its own rules; an unsaved sort lives in the store (taskSortBy)
 
 export const SORT_TITLE_ID = 'title' // the Name column - the task's title isn't one of board.columns
 
@@ -354,7 +339,6 @@ export function getActiveSortRules(sortBy) {
     return sortBy.filter(rule => rule.columnId)
 }
 
-// The columns a sort can use: Name, then the board's columns
 export function getSortColumns(board) {
     return [{ id: SORT_TITLE_ID, type: 'title', title: 'Name' }, ...board.columns]
 }
@@ -388,7 +372,6 @@ function _compareSortValues(value1, value2, dir) {
 }
 
 // What a cell sorts by: labels by their place in the column's options, people by name, dates by time.
-// null is an empty cell
 function _getSortValue(task, column, board) {
     if (column.type === 'title') return task.title || null
     const value = task.values[column.id]
@@ -445,7 +428,6 @@ function filterBoardsByView(boards, view) {
     }
     return filteredBoards
 }
-// The boards page filter (BoardIndex) - query() in both services takes it
 function getDefaultFilter() {
     return { txt: '', isStarred: false }
 }
@@ -526,7 +508,6 @@ function _getDefaultColumnValues(columnType) {
         members: [],
         files: [],
         priority: '',
-        // One label id, like status (the board's labels)
         labels: '',
         timeline: { startDate: null, endDate: null }
     }

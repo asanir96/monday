@@ -224,7 +224,6 @@ export function TaskList({ group, tasks = group.tasks }) {
     )
 }
 
-// The dragged column: its header and an empty box per task row, following the mouse (in <body>, above everything)
 function ColumnDragCard({ drag }) {
     return createPortal(
         <div className="column-drag-card" style={{ left: drag.left, top: drag.top, width: drag.width }}>

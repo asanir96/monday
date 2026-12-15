@@ -1,7 +1,6 @@
 import { Icon } from './Icon'
 
-// The board's "…" menu, in the sidebar and in the board header, built like monday's board options menu
-// (monday-board-header-options-menu-open.json): sections split by a line, 16px grey icons, an optional title.
+// The board's "…" menu, in the sidebar and the board header
 export function BoardActions({ board, title, onRemoveBoard, onStartEdit, onStarToggle }) {
     return (
         <div className="board-actions-menu">

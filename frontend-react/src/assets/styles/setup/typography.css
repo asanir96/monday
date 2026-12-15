@@ -7,9 +7,8 @@
     /* src: url(../../fonts/Montserrat/Montserrat-Regular.ttf); */
 }
 
-/* ---- Icon fonts (kept in the repo, so we don't depend on monday's CDN) ----
-   monday draws a few icons with font glyphs instead of SVGs (monday-icons.json lists font + codepoint).
-   Usage: <span className="glyph glyph-plus" aria-hidden="true" /> */
+/* ---- Icon fonts: monday draws a few icons with font glyphs ----
+   <span className="glyph glyph-plus" aria-hidden="true" /> */
 @font-face {
     font-family: dapulse;
     src: url(../../fonts/dapulse.woff) format('woff');

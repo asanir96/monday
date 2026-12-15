@@ -45,8 +45,7 @@ export function RootCmp() {
                     {/* A task opens as a side panel over its board: TaskDetails renders in BoardDetails' <Outlet /> */}
                     <Route path="board/:boardId" element={<BoardDetails />}>
                         <Route path="task/:taskId" element={<TaskDetails />} />
-                        {/* A view other than the first (BoardDetails reads :viewId with useMatch).
-                            A Kanban card's task opens as a popup (TaskModal) */}
+                        {/* A Kanban card's task opens as a popup (TaskModal) */}
                         <Route path="views/:viewId">
                             <Route path="task/:taskId" element={<TaskModal />} />
                         </Route>
@@ -77,7 +76,7 @@ const SMALL_SCREEN = window.matchMedia('(max-width: 1023px)')
 
 // The app's shell: header, sidebars and the main panel. The matched page renders in <Outlet />
 function AppLayout() {
-    // Small screens only: the left pane is a drawer (on desktop it's always shown and this is ignored)
+    // Small screens only: the left pane is a drawer
     // Open on a wide screen, closed (a drawer) on a small one
     const [isSidebarOpen, setIsSidebarOpen] = useState(() => !SMALL_SCREEN.matches)
     const location = useLocation()

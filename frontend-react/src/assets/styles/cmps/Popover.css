@@ -1,6 +1,4 @@
-/* Values from monday (monday-design-values-2.json -> itemMenu.surfaces / peoplePicker.container):
-   every popup is a white surface with an 8px radius and the medium shadow, 6px under its trigger.
-   Pickers with their own look override it (LabelPicker.css) */
+/* Pickers with their own look override this (LabelPicker.css) */
 .popover-wrapper {
     position: relative;
     display: inline-block;
@@ -23,11 +21,7 @@
     cursor: default;
 }
 
-/* monday's menu item (its Menu inside a popover - monday-row-menu-item-hover-delete.json, monday-kanban-column-menu-open.json):
-   32px, 4px 8px, 14px/24px in the main text color, an 18px grey icon 8px before the text, the hover grey.
-   Every monday menu's text line is 24px (ds-menu-item in all the captures), with no border, so the text and
-   icon start exactly 4px and 8px in (ours-add-view-menu-vs-monday.json).
-   Buttons and links only - the column picker's items are its own (<li>, ColumnPicker.css) */
+/* The shared menu item. Buttons and links only - the column picker's items are its own */
 .popover :is(button, a).menu-item {
     display: flex;
     align-items: center;
@@ -68,8 +62,6 @@
     }
 }
 
-/* monday's menus come in sections: 8px around their items, a light line between two (ds-menu-section),
-   and an optional grey title on top (monday-board-header-options-menu-open.json: "Board options") */
 .popover .menu-section {
     padding: var(--spacing-small);
 
@@ -88,10 +80,8 @@
     line-height: 20px;
 }
 
-/* ---- How a popover appears (monday-design-values-5.json -> summary, keyframes) ----
-   Monday picks one per popup and none of them animates on close. They grow from the middle of the
-   edge that touches the trigger. scale / translate (not transform) so they add to any transform a
-   popover already has, like the label picker's centering */
+/* ---- How a popover appears (none animates on close) ----
+   scale / translate, not transform, so they add to a transform the popover already has */
 .popover.appear-expand {
     transform-origin: 50% 0;
     animation: popover-expand 100ms cubic-bezier(0, 0, 0.35, 1);

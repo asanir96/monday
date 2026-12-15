@@ -85,7 +85,7 @@ export function BoardDetails() {
                 ? <KanbanBoard board={board} view={activeView} />
                 : <GroupList board={board} view={activeView} />}
 
-            {/* monday's AI bar, over the bottom of the board. A new chat on each board */}
+            {/* A new chat on each board */}
             <div className="board-assistant-dock">
                 <BoardAssistant key={board._id} boardId={board._id} />
             </div>

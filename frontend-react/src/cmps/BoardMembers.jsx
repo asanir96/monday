@@ -12,7 +12,6 @@ import { InviteMembers } from './InviteMembers'
 import { debounce } from '../services/util.service'
 const MAX_SHOWN = 3
 
-// Members avatars + Invite / copy link buttons of the board header
 export function BoardMembers({ board }) {
     const [openPopover, setOpenPopover] = useState(null) // null | 'members' | 'invite'
     const [name, setName] = useState('')

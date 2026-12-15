@@ -14,8 +14,7 @@ import { BoardViewSwitcher } from './BoardViewSwitcher'
 import { KanbanBattery } from './KanbanBattery'
 import { SortMenu } from './SortMenu'
 
-// The row under the view tabs: New task, Search, Person, Filter, Sort, Hide, Group by.
-// New task, Search and Sort work; the rest is visual only for now - the functionality comes near the end of the project.
+// New task, Search and Sort work; the rest is visual only for now
 const FILTER_ITEMS = [
     { icon: 'person', title: 'Person' },
     { icon: 'filter', title: 'Filter' },
@@ -25,14 +24,11 @@ const VIEW_ITEMS = [
     { icon: 'groupBy', title: 'Group by' },
 ]
 
-// isHeaderCollapsed / onToggleHeaderCollapsed: the header's fold state (BoardHeader) and the arrow that flips it
 export function BoardToolbar({ board, activeView, onToggleViewSettings, isHeaderCollapsed = false, onToggleHeaderCollapsed }) {
     // Like monday, a Kanban has no New task or Group by
     const isKanban = activeView.type === 'kanban'
-    // Focused search grows wider and shows its settings button (monday-design-values-4.json -> boardToolbarSearch)
     const [isSearchFocused, setIsSearchFocused] = useState(false)
-    // Search: edits a copy of the board's task filter and sends it to the store a moment after the last letter.
-    // A new search text starts with no "brought back" tasks
+    // Sent to the store a moment after the last letter. A new text drops the "brought back" tasks
     const taskFilterBy = useSelector(storeState => storeState.boardModule.taskFilterBy)
     const [filterToEdit, setFilterToEdit] = useState({ txt: taskFilterBy.txt })
     const isUnmountedRef = useRef(false)
@@ -63,8 +59,7 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings, isHeader
         setIsSearchFocused(false)
     }
 
-    // Adds a task to the board's first group, like the group's "+ Add item" does.
-    // A board without groups gets a new group with the task in it.
+    // Adds to the first group, like its "+ Add item"; a board without groups gets one
     async function onAddNewTask() {
         const task = boardService.getEmptyTask('New task',board)
         const firstGroup = board.groups?.[0]
@@ -79,7 +74,6 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings, isHeader
 
     return (
         <section className="board-toolbar">
-            {/* With the header collapsed, the view tabs' place: the open view's name, then a line */}
             {isHeaderCollapsed && <>
                 <BoardViewSwitcher board={board} activeView={activeView} />
                 <span className="toolbar-divider" />
@@ -129,12 +123,10 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings, isHeader
 
             {isKanban && (
                 <button className="btn-toolbar-more btn-view-settings" title="Kanban settings" onClick={onToggleViewSettings}>
-                    {/* monday's gear, the same one as the panel's title */}
                     <Icon name="gear" section="kanbanSettings" />
                 </button>
             )}
 
-            {/* monday swaps the up chevron for a down one; turning it over looks the same */}
             <Tooltip
                 title={isHeaderCollapsed ? 'Expand header tabs' : 'Collapse header tabs'}
                 placement="top"
@@ -153,7 +145,6 @@ export function BoardToolbar({ board, activeView, onToggleViewSettings, isHeader
     )
 }
 
-// monday's dark tooltip (monday-board-header-collapsed-findings.json) in place of MUI's small grey one
 const MONDAY_TOOLTIP_SX = {
     padding: '8px 16px',
     borderRadius: '4px',

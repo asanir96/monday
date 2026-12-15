@@ -3,12 +3,8 @@ import { getInitials } from '../services/util.service'
 
 export const DEFAULT_AVATAR = '/img/default-avatar.png'
 
-// A person's round picture. When there's no picture, or it fails to load (Google's profile photos
-// are rate-limited when other sites show them), it shows their initials instead, or monday's
-// default photo when there's no name either.
-// member: { fullname, imgUrl }. className goes on the picture and the initials alike,
-// initialsClassName only on the initials. Pass withTitle={false} where the name is already shown.
-// <MemberAvatar member={member} className="avatar" initialsClassName="avatar-placeholder" />
+// A round picture, or the initials when it fails (Google rate-limits hotlinked photos)
+// className goes on the picture and the initials alike, initialsClassName on the initials only
 export function MemberAvatar({ member, className = 'member-avatar', initialsClassName = 'member-avatar-initials', withTitle = true }) {
     const [failedUrl, setFailedUrl] = useState(null)
     const fullname = member?.fullname || ''

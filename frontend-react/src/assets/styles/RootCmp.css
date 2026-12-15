@@ -8,7 +8,6 @@
     height: 100vh;
     /* An app shell exactly one screen high: only the white panel scrolls, never the page */
     overflow: hidden;
-    /* monday's app surface: the header and the side area sit on it */
     background-color: var(--allgrey-background-color);
 
     > .app-header {
@@ -22,17 +21,15 @@
 
     > .app-main {
         grid-area: main;
-        /* monday's board scrolls both ways, and its vertical bar is always there (scroll, not auto) */
+        /* The vertical bar always shows, like monday's */
         overflow-x: auto;
         overflow-y: scroll;
 
-        /* monday's white content panel (page.boardArea in monday-design-values.json) */
         border-start-start-radius: 12px;
         background-color: var(--primary-background-color);
         box-shadow: var(--box-shadow-xs), -5px -5px 20px 0 var(--surface-color);
 
-        /* monday's scrollbar (monday-scrollbar.json): the native one restyled - 9px, a 4px-round thumb,
-           no track, no arrows, no hover change. It takes layout space */
+        /* monday's scrollbar: 9px, a 4px-round thumb, no track */
         &::-webkit-scrollbar {
             width: 9px;
             height: 9px;
@@ -54,8 +51,8 @@
     /* width: 350px; */
 }
 
-/* ---- Small screens: monday has no mobile web layout (it sends phones to its app), so this is our own ----
-   Breakpoints used across the app: 1199px (small laptop), 1023px (tablet), 639px (phone) */
+/* ---- Small screens (our own: monday has no mobile web layout) ----
+   Breakpoints: 1199px, 1023px, 639px */
 .app-layout > .sidebar-backdrop {
     display: none;
 }

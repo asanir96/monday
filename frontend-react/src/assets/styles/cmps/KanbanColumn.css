@@ -1,4 +1,3 @@
-/* Values from monday (monday-kanban-design-values.json -> layout, labelColours) */
 .kanban-column {
     display: flex;
     flex-direction: column;
@@ -24,7 +23,6 @@
         height: 40px;
         padding: 8px var(--spacing-small);
         border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
-        /* monday lightens the label color by about 20% */
         background-color: color-mix(in srgb, var(--label-color), white 20%);
 
         color: var(--text-color-on-primary);
@@ -64,14 +62,12 @@
         > li {
             margin-block-end: 10px;
 
-            /* The dragged card's slot */
             &.is-placeholder {
                 opacity: 0;
             }
         }
     }
 
-    /* "Max N": a darker tint of the header's color */
     .column-limit {
         display: inline-flex;
         align-items: center;
@@ -90,7 +86,6 @@
         line-height: 1;
     }
 
-    /* The ⋯ menu and the "+" - shown on hover, like monday */
     .column-actions {
         display: flex;
         gap: 4px;
@@ -127,8 +122,6 @@
         }
     }
 
-    /* monday's column menu (monday-kanban-column-menu-open.json): 216px, starting at the ⋯'s left edge, 4px under it.
-       Its items are the shared .menu-item (Popover.css) */
     .column-menu {
         top: calc(100% + 4px);
         width: 216px;
@@ -137,7 +130,6 @@
         color: var(--primary-text-color);
     }
 
-    /* "+ Add task" is only in the hovered column (or while it has text) - monday's values */
     .add-card-form {
         display: none;
     }

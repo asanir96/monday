@@ -32,7 +32,6 @@ import {
     IS_SIDEBAR_BOARDS_LOADING
 } from '../reducers/board.reducer'
 
-// The sidebar's list (boardModule.boards), filtered by boardsFilterBy
 export async function loadBoards(filterBy = store.getState().boardModule.boardsFilterBy) {
     store.dispatch({ type: IS_SIDEBAR_BOARDS_LOADING, isSidebarBoardsLoading: true })
     try {
@@ -46,8 +45,6 @@ export async function loadBoards(filterBy = store.getState().boardModule.boardsF
     }
 }
 
-// The boards page's list (boardModule.indexBoards), filtered by indexFilterBy.
-// filterBy: { txt, isStarred } - the board service sends it to the backend, which does the filtering
 export async function loadIndexBoards(filterBy = store.getState().boardModule.indexFilterBy) {
     store.dispatch({ type: IS_INDEX_BOARDS_LOADING, isIndexBoardsLoading: true })
 
@@ -77,13 +74,11 @@ export function setTaskFilterBy(filterBy) {
     store.dispatch({ type: SET_TASK_FILTER_BY, filterBy })
 }
 
-// Keeps a task shown while the current search would hide it
 export function bringBackTask(taskId) {
     const { shownTaskIds } = store.getState().boardModule.taskFilterBy
     setTaskFilterBy({ shownTaskIds: [...shownTaskIds, taskId] })
 }
 
-// A view's sort, until it's saved to the view (or the board is left)
 export function setViewSortBy(viewId, sortBy) {
     const { taskSortBy } = store.getState().boardModule
     store.dispatch({ type: SET_TASK_SORT_BY, taskSortBy: { ...taskSortBy, [viewId]: sortBy } })
@@ -93,7 +88,6 @@ export function resetTaskSortBy() {
     store.dispatch({ type: SET_TASK_SORT_BY, taskSortBy: {} })
 }
 
-// "Save to this view": the sort becomes the view's own, and comes back after a reload
 export async function saveViewSortBy(view, sortBy) {
     await updateView({ ...view, sortBy: getActiveSortRules(sortBy) })
     const taskSortBy = { ...store.getState().boardModule.taskSortBy }
@@ -169,8 +163,7 @@ export async function updateBoard(board) {
 // How many saves of each board this tab is still waiting for: { boardId: count }
 const pendingSaves = {}
 
-// Optimistic update: the store changes immediately, the save happens in the background.
-// If the save fails, the store goes back to the previous version and the error is rethrown.
+// Optimistic: the store changes at once and the save runs in the background; a failed save rolls back
 export async function updateBoardOptimistic(board) {
     const { board: openBoard, boards } = store.getState().boardModule
     const prevBoard = (openBoard?._id === board._id)
@@ -352,14 +345,12 @@ export async function removeTaskComment(taskId, commentId) {
 
 // ---- Drag and drop ----
 
-// Moves a group from one place in the list to another (indexes in board.groups)
 export function moveGroup(fromIdx, toIdx) {
     const board = _getOpenBoard()
     return updateBoardOptimistic({ ...board, groups: moveItem(board.groups, fromIdx, toIdx) })
 }
 
-// Moves a column to another place in the table (for the whole board - every group shows the same columns).
-// toColumnId: the column now at the place it was dropped on; the moved column takes its place
+// toColumnId: the column at the drop place; the moved column takes its place
 export function moveColumn(columnId, toColumnId) {
     const board = _getOpenBoard()
     const fromIdx = board.columns.findIndex(column => column.id === columnId)
@@ -367,9 +358,7 @@ export function moveColumn(columnId, toColumnId) {
     return updateBoardOptimistic({ ...board, columns: moveItem(board.columns, fromIdx, toIdx) })
 }
 
-// Moves a task inside its group or into another group:
-// moveTask({ groupId: 'g101', idx: 0 }, { groupId: 'g102', idx: 3 })
-// to.idx counts the target list without the moved task. The task gets a pos between its new neighbours
+// to.idx counts the target list without the moved task
 export function moveTask(from, to) {
     const board = _getOpenBoard()
     const groups = getGroupsWithPos(board.groups)
@@ -385,8 +374,7 @@ export function moveTask(from, to) {
     return updateBoardOptimistic({ ...board, groups: groupsToSave })
 }
 
-// A Kanban drop, like monday: the task gets the column's label and a pos between the cards around it.
-// Its group doesn't change
+// A Kanban drop: the task gets the column's label; its group doesn't change
 export function moveKanbanTask(taskId, { columnId, labelId, prevPos, nextPos }) {
     const board = _getOpenBoard()
     const groupsWithPos = getGroupsWithPos(board.groups)
@@ -404,13 +392,7 @@ export function moveKanbanTask(taskId, { columnId, labelId, prevPos, nextPos }) 
 
 // ---- The board assistant (BoardAssistant) ----
 
-// Carries out the assistant's actions (aiService) one by one, with the same functions as the board's buttons,
-// so every change is saved, logged and sent to teammates like a click. Stops at the first one that fails.
-// An action: { type: 'add_group' | 'add_task' | 'update_task' | 'move_task' | 'delete_task', taskId, groupId, title,
-// statusId, priorityId, date, memberIds, labelId, clearFields } - the backend already dropped unknown ids.
-// An add_task with no groupId goes into the group the last add_group made ("a group with these tasks"),
-// or else the first group.
-// Resolves with how many were done (a task deleted meanwhile is skipped)
+// Applies the assistant's actions with the board's own functions, so each is saved and synced like a click
 export async function applyAiActions(aiActions) {
     let doneCount = 0
     const added = { groupId: null }
@@ -420,7 +402,6 @@ export async function applyAiActions(aiActions) {
     return doneCount
 }
 
-// added.groupId: the group an earlier add_group of this answer made
 async function _applyAiAction(aiAction, added) {
     const board = _getOpenBoard()
     if (aiAction.type === 'add_group') {
@@ -466,8 +447,7 @@ async function _applyAiAction(aiAction, added) {
     }
 }
 
-// The action's fields go into the board's first column of each type (the columns the backend described to the
-// model). A field the action doesn't set keeps its value; one in clearFields gets the column's empty value
+// Fills the first column of each type - the same columns the backend described to the model
 function _getAiTaskValues(values, aiAction, columns) {
     const fieldByType = {
         status: { value: aiAction.statusId, clearName: 'status', emptyValue: '' },

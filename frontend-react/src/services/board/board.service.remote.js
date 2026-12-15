@@ -10,12 +10,10 @@ export const boardService = {
     getBoardOptions,
 }
 
-// -> { statusOptions, priorityOptions }
 function getBoardOptions() {
     return httpService.get('board/options')
 }
 
-// filterBy: { txt, isStarred } -> GET /api/board?txt=...&isStarred=true (the backend filters)
 async function query(filterBy = {}) {
     const params = {}
     if (filterBy.txt) params.txt = filterBy.txt

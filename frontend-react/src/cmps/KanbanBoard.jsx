@@ -16,8 +16,7 @@ import { KanbanCard } from './KanbanCard'
 // Cards move between columns during a drag, so the drop targets are measured on every change
 const MEASURING = { droppable: { strategy: MeasuringStrategy.Always } }
 
-// A Kanban view: one column per label of the view's status column (monday's "Kanban Column").
-// It shares the table's search (taskFilterBy)
+// One column per label of the view's status column; shares the table's search
 export function KanbanBoard({ board, view }) {
     const taskFilterBy = useSelector(storeState => storeState.boardModule.taskFilterBy)
     const taskSortBy = useSelector(storeState => storeState.boardModule.taskSortBy)
@@ -46,8 +45,7 @@ export function KanbanBoard({ board, view }) {
     const cardById = Object.fromEntries(lists.flatMap(({ cards }) => cards.map(card => [card.task.id, card])))
     const cardIds = dragCardIds || _getCardIds(lists)
 
-    // Like monday, only the pointer counts: the column is the one its x is in (the gap before a column
-    // belongs to it), and the slot is the card whose center is nearest to its y
+    // Only the pointer counts: the column its x is in, and the card whose center is nearest its y
     function detectCollision(args) {
         const { active, pointerCoordinates, droppableContainers, droppableRects } = args
         // The keyboard has no pointer: a column only goes over columns
@@ -81,7 +79,6 @@ export function KanbanBoard({ board, view }) {
         if (active.data.current.type === 'CARD') setDragCardIds(_getCardIds(getKanbanLists(board, settings, taskFilterBy)))
     }
 
-    // A card over another column moves into it, above or below the card the pointer is over
     function onDragOver({ active, over, activatorEvent, delta }) {
         if (active.data.current.type !== 'CARD' || !over) return
         setDragCardIds(ids => {
@@ -148,7 +145,6 @@ export function KanbanBoard({ board, view }) {
         }
     }
 
-    // Like monday, each view has its own limits. null removes the limit
     function onSetColumnLimit(labelId, limit) {
         const columnLimits = { ...settings.columnLimits }
         if (limit === null) delete columnLimits[labelId]

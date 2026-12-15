@@ -1,4 +1,3 @@
-/* The boards page's filter row (BoardIndex): a search box and a Starred toggle */
 .board-filter {
     display: flex;
     flex-wrap: wrap;
@@ -7,7 +6,6 @@
 
     margin-bottom: var(--spacing-medium);
 
-    /* Search box: an icon + input in one bordered box, blue border while typing */
     .search {
         display: flex;
         align-items: center;
@@ -48,7 +46,6 @@
         }
     }
 
-    /* Starred toggle: same height and border as the search box, blue while on */
     .btn-starred {
         display: flex;
         align-items: center;

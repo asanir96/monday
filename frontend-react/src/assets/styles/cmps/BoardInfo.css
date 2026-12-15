@@ -1,6 +1,4 @@
-/* Values from monday (monday-design-values-3.json -> boardInfoPopup, states.hover.boardInfo) */
 
-/* The popup: 422px wide, 8px under the title, left edges aligned */
 .board-info-popover.popover {
     top: calc(100% + 8px);
     width: 422px;
@@ -19,8 +17,7 @@
         min-height: 32px;
     }
 
-    /* InlineEdit (its base look is in GroupList.css) at monday's popup size.
-       .inline-edit in the selector: GroupList.css loads later and its editing state sets "font: inherit" */
+    /* .inline-edit in the selector: GroupList.css loads later and resets its font */
     .info-title.inline-edit {
         flex: 1;
         min-width: 0;
@@ -62,8 +59,6 @@
             color: var(--warning-color);
         }
 
-        /* Click animations (monday-design-values-4.json -> favoriteStar): starring pops the star up and
-           down while it turns yellow, unstarring pops it once while it turns grey */
         .icon {
             transition: transform 400ms cubic-bezier(0.33, 0, 0.67, 1);
         }
@@ -197,7 +192,6 @@
     }
 }
 
-/* monday's keyframes, values as they are in its stylesheet (#fc0 = its yellow) */
 @keyframes star-favorite {
     0% {
         transform: scale(1);
@@ -232,7 +226,7 @@
     }
 }
 
-/* ---- Phones (our own - see RootCmp.css): the popup fits the screen, 16px from each side ---- */
+/* ---- Phones: the popup fits the screen ---- */
 @media (max-width: 639px) {
     .board-info-popover.popover {
         width: calc(100vw - 2 * var(--spacing-medium));

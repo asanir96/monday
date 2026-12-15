@@ -1,5 +1,4 @@
-/* Values from monday (monday-design-values-2.json -> statusPicker, priorityPicker, groupTable.cells, states.hover).
-   The label color comes from the data through --label-color */
+/* The label color comes from the data through --label-color */
 .label-picker {
     height: 100%;
 
@@ -9,7 +8,6 @@
     }
 }
 
-/* The cell: the label color fills it. Hover fades the label (the cell behind it turns grey) */
 .label-picker-btn {
     display: block;
     width: 100%;
@@ -35,13 +33,11 @@
     }
 }
 
-/* The picker: 200px wide, centered under the cell. No selected or hover style on the labels (same as monday).
-   .label-picker in front: GroupList.css styles every .popover inside a group and loads after this file */
+/* .label-picker in front: GroupList.css styles every .popover in a group and loads after this */
 .label-picker .label-picker-popover.popover {
     inset-inline-start: 50%;
     width: 200px;
     min-width: 0;
-    /* The labels start 24px down; the footer runs edge to edge */
     padding: var(--spacing-large) 0 0;
     border-radius: var(--border-radius-medium);
     box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.32);
@@ -79,7 +75,6 @@
         cursor: pointer;
     }
 
-    /* Footer (monday-design-values-3.json -> statusPickerFooter): Edit Labels, a full-width line, Auto-assign */
     & .footer-row {
         display: flex;
         align-items: center;

@@ -12,7 +12,6 @@ import { Popover } from './Popover'
 import { Icon } from './Icon'
 import { ColumnLimitModal } from './ColumnLimitModal'
 
-// monday's slide: the other cards and columns make room in 0.2s
 const TRANSITION = { duration: 200, easing: 'ease' }
 
 // Cards slide while a drag moves them between columns, but a dropped card is in its place at once, like monday
@@ -20,7 +19,6 @@ function animateLayoutChanges(args) {
     return args.isSorting && defaultAnimateLayoutChanges({ ...args, wasDragging: true })
 }
 
-// One Kanban column, sortable by its header. The dragged column leaves an empty slot
 export function KanbanColumn(props) {
     const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
         id: props.listId,
@@ -38,15 +36,13 @@ export function KanbanColumn(props) {
     )
 }
 
-// A label and its cards. The header takes the label's color (the default label - Not started / empty -
-// keeps its dark grey, like monday). In the drag overlay it's a picture of the column: no drag and drop inside
+// In the drag overlay it's a picture of the column: no drag and drop inside
 export function KanbanColumnContent({
     listId, label, cards, board, viewId, settings, onSetLimit, columnRef, style, handleProps,
     isPlaceholder = false, isOverlay = false,
 }) {
     const isDefaultLabel = label.id === 'notStarted' || label.id === ''
     const [newTaskTitle, setNewTaskTitle] = useState('')
-    // Like monday, a new task's title opens for editing, with its text selected
     const [newTaskId, setNewTaskId] = useState(null)
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [isLimitModalOpen, setIsLimitModalOpen] = useState(false)
@@ -93,13 +89,11 @@ export function KanbanColumnContent({
         }
     }
 
-    // Enter, or leaving the input
     function onSubmitNewTask(ev) {
         ev.preventDefault()
         const title = newTaskTitle.trim()
         if (!title) return
         setNewTaskTitle('')
-        // Like monday, the new card's title then takes the focus (and the input closes when the mouse leaves)
         onAddTask(title, false)
     }
 
@@ -183,7 +177,6 @@ export function KanbanColumnContent({
     )
 }
 
-// The dragged card leaves an empty slot; the overlay (KanbanBoard) follows the pointer
 function SortableCard({ card, newTaskId, onNewTaskEditEnd, ...cardProps }) {
     const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
         id: card.task.id,

@@ -18,16 +18,12 @@ export const SET_TASK_SORT_BY = 'SET_TASK_SORT_BY'
 export const CLEAR_BOARDS = 'CLEAR_BOARDS'
 export const IS_INDEX_BOARDS_LOADING = 'IS_INDEX_BOARDS_LOADING'
 export const IS_SIDEBAR_BOARDS_LOADING = 'IS_SIDEBAR_BOARDS_LOADING'
-// Two board lists, each with its own filter. Both filters go to the same backend query (GET /api/board),
-// so filtering one list never changes the other
+// Two board lists, each with its own filter, so filtering one never changes the other
 const initialState = {
-    // The sidebar's list, and its filter
     boards: [],
     boardsFilterBy: boardService.getDefaultFilter(),
-    // The boards page's list (BoardIndex), and its filter
     indexBoards: [],
     indexFilterBy: boardService.getDefaultFilter(),
-    // The open board, and the filter for its tasks (filtered in the frontend - see GroupList)
     board: null,
     taskFilterBy: getDefaultTaskFilter(),
     // The open board's sorts that aren't saved to their view yet: { viewId: sortBy } (see getViewSortBy)

@@ -3,13 +3,7 @@ import { useState } from 'react'
 // Pixels the mouse must move before a press on a header becomes a drag (less = a click, so the ⋯ menu still works)
 const DRAG_THRESHOLD = 5
 
-// Dragging a whole table column, like monday: a card with the column (its header and rows) follows the mouse
-// along the row, and on release the column moves there. Escape cancels.
-// The drag and drop library moves list items only - a table column isn't one element, so this is our own.
-//
-// const { drag, onColumnPointerDown } = useColumnDrag(shownColumns, (columnId, toColumnId) => moveColumn(...))
-// <th onPointerDown={ev => onColumnPointerDown(ev, column.id)}>  - and render the card from `drag` (ColumnDragCard)
-//
+// Our own: the dnd library moves list items, and a column isn't one element. Escape cancels
 // drag: null, or { columnId, title, left, top, width, headerHeight, rowHeights, targetIdx } while dragging
 export function useColumnDrag(shownColumns, onMoveColumn) {
     const [drag, setDrag] = useState(null)
@@ -61,7 +55,6 @@ export function useColumnDrag(shownColumns, onMoveColumn) {
     return { drag, onColumnPointerDown }
 }
 
-// Where the column is, and the sizes the card copies: the header and each task row's height
 function _getColumnGeometry(headerEl, grabX) {
     const rect = headerEl.getBoundingClientRect()
     const tableEl = headerEl.closest('table')

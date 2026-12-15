@@ -7,13 +7,10 @@ import { useBoardCrud } from '../customHooks/useBoardCrud'
 import { BoardTable } from '../cmps/BoardTable'
 import { BoardFilter } from '../cmps/BoardFilter'
 import { MondayImg } from '../cmps/MondayImg'
-// "Manage your boards" page (/board): list, filter, create, rename, delete and open boards
 export function BoardIndex() {
-    // This page's own list (not the sidebar's boards): only the boards that match filterBy
     const boards = useSelector(storeState => storeState.boardModule.indexBoards)
     const isAddingBoard = useSelector(storeState => storeState.boardModule.isAddingBoard)
-    // This page's filter lives in the store (indexFilterBy), so it's still there after leaving the page and coming back.
-    // BoardFilter changes it, and every change reloads the list
+    // The filter lives in the store, so it's still there after coming back
     const filterBy = useSelector(storeState => storeState.boardModule.indexFilterBy)
     const [isLoading, setIsLoading] = useState(true)
     const { onAddEmptyBoard, onUpdateBoard, onRemoveBoard } = useBoardCrud()
@@ -22,7 +19,6 @@ export function BoardIndex() {
         onLoadBoards(filterBy)
     }, [filterBy])
 
-    // The board service filters (the backend, in remote mode)
     async function onLoadBoards(filterBy) {
         try {
             await loadIndexBoards(filterBy)

@@ -14,8 +14,6 @@
         list-style: none;
     }
 
-    /* monday's tab: 2px, the name, 4px, the 20px "..." button, 8px (monday-board-header-rest.json).
-       The active tab is 34px with the blue line; the others are a 32px box that turns grey on hover */
     .view-tab {
         display: flex;
         align-items: center;
@@ -97,7 +95,6 @@
             text-decoration: none;
         }
 
-        /* monday's: as wide as the name */
         .tab-name-input {
             field-sizing: content;
             min-width: 2ch;
@@ -136,16 +133,12 @@
         }
     }
 
-    /* monday's view menus (its older ds-menu - monday-board-header-view-tab-menu-open.json, -add-view-menu-open.json):
-       220px (a tab's ⋯) / 280px (+), 8px under the ⋯ / right under the + and 8px in, a softer wider shadow,
-       sections split by a line, 16px grey icons. The items themselves are the shared .menu-item (Popover.css) */
     .popover {
         padding: 0;
         box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 17px 6px;
     }
 
-    /* The tab's menu lines up with the tab itself, not its ⋯: the wrapper steps aside so .view-tab anchors it.
-       34px down = 8px under the ⋯ (centred in the tab's 32px padding box) */
+    /* The menu lines up with the tab, not its ⋯: the wrapper steps aside so .view-tab anchors it */
     .view-tab .popover-wrapper {
         position: static;
     }
@@ -157,7 +150,6 @@
         min-width: 0;
     }
 
-    /* .btn-add-view sits 4px in, so 12px here lands the menu 8px past the + */
     .add-view-menu {
         top: 100%;
         inset-inline-start: 12px;
@@ -165,7 +157,6 @@
         min-width: 0;
     }
 
-    /* The sections and titles are the shared ones (Popover.css); this title sits at the top, 21px tall */
     .popover .menu-title {
         margin-top: 0;
         line-height: 21px;

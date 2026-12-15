@@ -7,7 +7,6 @@ import { showErrorMsg } from '../services/event-bus.service'
 import { InlineEdit } from './InlineEdit'
 import { TaskMembers } from './TaskMembers'
 
-// A Kanban card: the task's title and a chip per column the view shows on cards (empty values are hidden)
 // isNew: a task just added from its column - its title opens for editing (onTitleEditEnd when it closes)
 export function KanbanCard({ task, group, board, viewId, settings, isOverlay = false, isNew = false, onTitleEditEnd }) {
     const navigate = useNavigate()
@@ -24,7 +23,6 @@ export function KanbanCard({ task, group, board, viewId, settings, isOverlay = f
         .map(columnId => board.columns.find(column => column.id === columnId))
         .filter(Boolean)
 
-    // "Display cover image" in the view settings: the task's first image file tops the card
     const coverFile = settings.isCoverImageShown && board.columns
         .filter(column => column.type === 'files')
         .flatMap(column => task.values[column.id] || [])
@@ -37,15 +35,13 @@ export function KanbanCard({ task, group, board, viewId, settings, isOverlay = f
         >
             {coverFile && <img className="card-cover" src={coverFile.url} alt={coverFile.name} loading="lazy" />}
 
-            {/* Like monday: the title renames in place, the rest of the card opens the task.
-                Typing in the rename input (selecting text, Space) doesn't drag the card */}
+            {/* Typing in the rename input doesn't drag the card */}
             <h4
                 className="card-title"
                 onClick={ev => ev.stopPropagation()}
                 onPointerDown={ev => ev.target.closest('input') && ev.stopPropagation()}
                 onKeyDown={ev => ev.target.closest('input') && ev.stopPropagation()}
             >
-                {/* Like monday: wraps up to 3 lines, Escape saves too, and the caret goes to the end */}
                 <InlineEdit
                     value={task.title}
                     onSave={onRenameTask}

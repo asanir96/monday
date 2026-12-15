@@ -133,8 +133,6 @@
 
 
 
-
-    /* monday's board icon: a 16px icon in a 20px box */
     .board-icon {
         display: grid;
         place-items: center;

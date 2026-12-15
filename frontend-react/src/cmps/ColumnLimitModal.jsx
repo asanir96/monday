@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 
-// monday's "Column limit" window (a Kanban column's ⋯ menu). An empty value means no limit.
-// <ColumnLimitModal limit={3} onSave={limit => ...} onClose={() => ...} />  -  onSave gets a number or null
+// An empty value means no limit; onSave gets a number or null
 export function ColumnLimitModal({ limit, onSave, onClose }) {
     const [limitToEdit, setLimitToEdit] = useState({ maxTasks: limit === undefined || limit === null ? '' : String(limit) })
     const isValid = /^\d*$/.test(limitToEdit.maxTasks)

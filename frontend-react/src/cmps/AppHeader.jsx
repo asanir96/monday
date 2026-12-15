@@ -14,7 +14,6 @@ import { UserMenu } from './UserMenu'
 import { Popover } from './Popover'
 // import { Link } from 'react-router-dom'
 
-// Main header - shown on every app page (board index + board details)
 export function AppHeader({ onToggleSidebar }) {
     // Re-enable once userModule is back in the store (store.js)
     const user = useSelector(storeState => storeState.userModule.user)
@@ -43,8 +42,7 @@ export function AppHeader({ onToggleSidebar }) {
     return (
         <header className="app-header">
             <section className="header-start">
-                {/* Small screens only (hidden on desktop): opens the left pane as a drawer.
-                    Our own icon - monday's desktop site has no menu button */}
+                {/* Small screens only: opens the left pane as a drawer */}
                 <button className="btn-sidebar-toggle" title="Menu" aria-label="Open menu" onClick={onToggleSidebar}>
                     <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                         <rect x="3" y="5" width="14" height="1.5" rx=".75" />
@@ -104,7 +102,6 @@ export function AppHeader({ onToggleSidebar }) {
                         <button className="btn-header-icon optional"
                             title={user ? `${user.username}'s profile` : 'Guest'}
                             onClick={onOpenUserMenu}>
-                            {/* The same picture the boards show for this person (initials when it fails to load) */}
                             {user
                                 ? <MemberAvatar member={user} className="user-avatar-icon" initialsClassName="user-avatar-initials" withTitle={false} />
                                 : <MondayImg name="userAvatar" section="appHeader" className="user-avatar-icon" />}

@@ -1,4 +1,3 @@
-/* monday's Sort menu (research/kanban-inputs-limit-sort, monday-13 to 15) */
 .btn-toolbar-item.is-active {
     background-color: var(--primary-selected-color);
 
@@ -7,8 +6,6 @@
     }
 }
 
-/* monday's sort dialog (monday-toolbar-sort-popover-open.json): 556px, centered right under the Sort button,
-   20px 16px 16px, the softer wide shadow */
 .popover.sort-menu {
     top: 100%;
     inset-inline-start: 50%;
@@ -38,7 +35,6 @@
         }
     }
 
-    /* monday's 16px grey info icon */
     .sort-help {
         display: inline-flex;
         width: 16px;
@@ -78,8 +74,6 @@
         }
     }
 
-    /* monday's row: a 20px handle, 4px, the column (282px), 8px, the order (210px).
-       The remove button, when there is one, takes an extra column after them */
     .sort-rule {
         display: grid;
         grid-template-columns: 20px minmax(0, 1fr) 210px;
@@ -89,7 +83,6 @@
         background-color: var(--primary-background-color);
     }
 
-    /* monday's labels sit in their own 264px + 210px row from the left edge, in grey */
     .sort-rule.sort-rule-titles {
         grid-template-columns: 264px 210px;
         margin-block-end: var(--spacing-medium);

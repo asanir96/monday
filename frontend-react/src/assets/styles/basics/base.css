@@ -7,7 +7,6 @@ body {
     
     /* font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; */
     font-family: var(--font-family);
-    /* monday's body: 15px / 22.5px, #333333 (page.body in monday-design-values.json) */
     font-size: 15px;
     line-height: 1.5;
     color: var(--color-blackish);
@@ -57,8 +56,7 @@ object {
     background-color: var(--allgrey-background-color);
 }
 
-/* A button takes the text's font and color. Without this, the browser gives it 13.33px black text wherever
-   no rule sets a size (monday's buttons are the page font, 14px+, in the main text color) */
+/* Without this a button gets the browser's 13.33px black text */
 button {
     font: inherit;
     color: inherit;

@@ -7,8 +7,7 @@ import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { Popover } from './Popover'
 import { Icon } from './Icon'
 
-// The board's view tabs (Main table, Kanban...) and the "+" that adds a view, like monday.
-// The first view is the board's own url, the others are /board/:boardId/views/:viewId
+// The first view is the board's own url, the others /board/:boardId/views/:viewId
 export function BoardViewTabs({ board, activeView }) {
     const navigate = useNavigate()
     const views = getBoardViews(board)
@@ -42,7 +41,6 @@ export function BoardViewTabs({ board, activeView }) {
         }
     }
 
-    // Like monday: no confirm, the board goes back to its first view
     async function onRemoveView(viewId) {
         setMenuViewId(null)
         const viewsLeft = views.filter(view => view.id !== viewId)

@@ -16,8 +16,7 @@ const DIR_OPTIONS = [
     { value: 'desc', label: 'Descending' },
 ]
 
-// The toolbar's Sort, like monday: rules of column + order, the first rule first. A sort is the view's own;
-// it's kept until the board is left, and "Save to this view" keeps it for good
+// A sort is the view's own until the board is left; "Save to this view" keeps it
 export function SortMenu({ board, view }) {
     const taskSortBy = useSelector(storeState => storeState.boardModule.taskSortBy)
     const [isOpen, setIsOpen] = useState(false)

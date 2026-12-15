@@ -5,18 +5,14 @@ import { Popover } from './Popover'
 
 const EMPTY_LABEL = { id: '', title: '', color: '#c4c4c4' }
 
-// A colored label cell (status, priority...): shows the current label, opens the list of labels under it.
-// options: [{ id, title, color }], value: the id of the current label.
-// Presentational - the parent decides what to do with the pick:
-// <LabelPicker options={statusOptions} value={task.status} onChange={statusId => ...} />
+// A label cell (status, priority...). options: [{ id, title, color }], value: the current id
 export function LabelPicker({ options, value, onChange, emptyTitle = '' }) {
     const [isOpen, setIsOpen] = useState(false)
     const currentLabel = options.find(option => option.id === value) || { ...EMPTY_LABEL, title: emptyTitle }
     const pickerRef = useRef(null)
 
-    // A sideways scroll that slides the cell under the sticky Task column closes the picker.
-    // It measures the cell, not the popover: the popover (200px, centered) is wider than a narrow cell,
-    // so next to the Task column it overlaps it as soon as it opens - and closed at once
+    // A sideways scroll that slides the cell under the sticky Task column closes it.
+    // Measures the cell: the wider popover would overlap that column as soon as it opens
     useEffect(() => {
         if (!isOpen) return
 

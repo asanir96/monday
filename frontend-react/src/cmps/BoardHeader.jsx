@@ -12,15 +12,12 @@ import { BoardViewTabs } from './BoardViewTabs'
 import { Icon } from './Icon'
 import { Popover } from './Popover'
 
-// Board header - title + actions row, view tabs, toolbar
 export function BoardHeader({ board, activeView, onToggleViewSettings }) {
-    // The title opens the board-info popup (name editing and the favorite star live there, as in monday)
     const [isInfoOpen, setIsInfoOpen] = useState(false)
-    // "Rename board" in the options menu opens that popup with the name already being edited
     const [isRenaming, setIsRenaming] = useState(false)
     const [isOptionsOpen, setIsOptionsOpen] = useState(false)
     const { onRemoveBoard } = useBoardCrud()
-    // The arrow at the toolbar's end folds the view tabs away, like monday's. Remembered per board in this browser
+    // The arrow at the toolbar's end folds the view tabs away; remembered per board
     const [isCollapsed, setIsCollapsed] = useState(() => loadIsCollapsed(board._id))
 
     // Another board opened in the same header: show it the way it was left
@@ -132,7 +129,6 @@ export function BoardHeader({ board, activeView, onToggleViewSettings }) {
                 </div>
             </div>
 
-            {/* Collapsed, the tabs make way: the toolbar row shows the open view's name instead (BoardViewSwitcher) */}
             {!isCollapsed && <BoardViewTabs board={board} activeView={activeView} />}
 
             <BoardToolbar
@@ -145,7 +141,6 @@ export function BoardHeader({ board, activeView, onToggleViewSettings }) {
     )
 }
 
-// localStorage, so it survives a reload (monday keeps it the same way, per board)
 const COLLAPSED_KEY_PREFIX = 'boardHeaderCollapsed_'
 
 function loadIsCollapsed(boardId) {

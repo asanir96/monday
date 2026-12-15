@@ -5,17 +5,14 @@ import { updateView } from '../store/actions/board.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { Icon } from './Icon'
 
-// The Kanban view's settings panel (monday's "Widget settings", from the toolbar's settings button).
-// Every change is saved on the view at once, and the cards update live
+// The Kanban's settings panel: every change saves on the view at once
 export function KanbanSettings({ board, view, onClose }) {
-    // Like monday: one section is open at a time
     const [openSection, setOpenSection] = useState('kanban')
     const settings = getKanbanSettings(view, board)
     const shownColumns = getShownColumns(board.columns)
     const cardColumns = settings.cardColumnIds.map(columnId => shownColumns.find(column => column.id === columnId)).filter(Boolean)
     const trayColumns = shownColumns.filter(column => !settings.cardColumnIds.includes(column.id))
 
-    // On monday's preview card, People sits in the card's footer and Text takes a full row
     const previewChipColumns = cardColumns.filter(column => !PEOPLE_TYPES.includes(column.type))
     const previewPeopleColumns = cardColumns.filter(column => PEOPLE_TYPES.includes(column.type))
 
@@ -62,7 +59,6 @@ export function KanbanSettings({ board, view, onClose }) {
                         value={settings.columnId}
                         onSelect={columnId => onUpdateSettings({ columnId })} />
                 </div>
-                {/* Like monday: each option under the column sits below a divider */}
                 <SettingsCheckbox className="settings-field" name="isBatteryShown" checked={settings.isBatteryShown} onChange={handleChange}>
                     Show battery
                 </SettingsCheckbox>
@@ -77,7 +73,6 @@ export function KanbanSettings({ board, view, onClose }) {
                     ))}
                 </div>
 
-                {/* monday shows the card on a grey, dashed drop area */}
                 <div className="preview-area">
                     <div className="preview-card">
                         <p className="preview-title">Your task name...</p>
@@ -116,7 +111,6 @@ export function KanbanSettings({ board, view, onClose }) {
     )
 }
 
-// A section with a grey title bar that opens and closes (monday's settings "steps")
 function SettingsSection({ title, isOpen, onToggle, children }) {
     return (
         <section className={`settings-section${isOpen ? ' open' : ''}`}>
@@ -132,8 +126,6 @@ function SettingsSection({ title, isOpen, onToggle, children }) {
 const PEOPLE_TYPES = ['members', 'people']
 const LABEL_TYPES = ['status', 'priority', 'labels']
 
-// Like monday: a column chip starts with its column type's icon. Label columns get a grey bar instead,
-// numbers a "- -" box, and Text takes a whole row on the card
 function ColumnChip({ column, onToggleCardColumn }) {
     const type = column.type
     return (
@@ -149,13 +141,11 @@ function ColumnChip({ column, onToggleCardColumn }) {
     )
 }
 
-// monday's dropdown: a 40px field with the column's type icon, and a menu of the columns under it
 function ColumnSelect({ columns, value, onSelect }) {
     const [isOpen, setIsOpen] = useState(false)
     const selectRef = useRef()
     const selectedColumn = columns.find(column => column.id === value)
 
-    // Close on a click outside or on Escape
     useEffect(() => {
         if (!isOpen) return
         function onDocMouseDown(ev) {
@@ -207,7 +197,6 @@ function ColumnTypeIcon({ column }) {
     return <Icon name={name} section="columnPicker" className="column-type-icon" />
 }
 
-// monday's checkbox: a 16px box that turns blue with a white check
 function SettingsCheckbox({ name, checked, onChange, className = '', children }) {
     return (
         <label className={`checkbox ${className}`}>

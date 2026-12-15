@@ -53,14 +53,12 @@
             transform: scale(0.95);
         }
 
-        /* Avatars overlap by 8px */
         .member-avatar,
         .members-more {
             margin-inline-start: -8px;
         }
     }
 
-    /* Invite + copy link: one joined pair of bordered buttons */
     .invite-group {
         display: flex;
         align-items: center;

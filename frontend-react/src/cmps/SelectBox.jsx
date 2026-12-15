@@ -2,9 +2,7 @@ import { useState } from 'react'
 
 import { Popover } from './Popover'
 
-// monday's dropdown: a box with the chosen option (or a placeholder) and a chevron; the options open under it.
-// onClear (optional) adds an X that empties it.
-// <SelectBox value="asc" options={[{ value: 'asc', label: 'Ascending' }]} onChange={value => ...} />
+// onClear (optional) adds an X that empties it
 export function SelectBox({ value, options, onChange, onClear, placeholder = '', className = '' }) {
     const [isOpen, setIsOpen] = useState(false)
     const selectedOption = options.find(option => option.value === value)

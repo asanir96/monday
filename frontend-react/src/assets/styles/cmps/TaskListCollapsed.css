@@ -13,8 +13,6 @@
         box-shadow: -10px 5px 5px 1px white;
     }
 
-    /* monday's spacing inside the card (monday-table-collapsed-group-rest.json), from the card's outer left edge:
-       the arrow 11px in and 8px down, the name 34px in and 4px down, the item count 40px in and 32px down */
     .group-header {
         display: grid;
         /* the name takes the rest of the cell, so it only cuts off (…) when it really doesn't fit */
@@ -77,12 +75,10 @@
     /* position: absolute; */
 }
 
-/* monday's soft shadow under a collapsed card */
 .task-list.collapsed thead tr {
     box-shadow: 0 8px 8px -8px rgb(0 0 0 / 0.1);
 }
 
-/* monday's number summary: the total over a small "sum", short enough to keep a collapsed card at 60px */
 .number-summary {
     font-size: 12px;
     line-height: 16px;

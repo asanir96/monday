@@ -2,10 +2,7 @@ import { MemberAvatar } from './MemberAvatar'
 
 const MAX_AVATARS = 2
 
-// The people cell (a 'members' column - monday's Owner): the task's people as avatars, monday's empty-person icon
-// (public/img/person-column.svg, from monday's CDN) when there are none.
-// value: the task's member ids, members: the board's people. Display-only for now (the picker comes later)
-// <TaskMembers value={task.values[columnId]} members={board.members} />
+// Display-only for now (the picker comes later)
 export function TaskMembers({ value = [], members = [] }) {
     const owners = members.filter(member => value.includes(member._id))
 
