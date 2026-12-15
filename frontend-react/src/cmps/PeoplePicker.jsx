@@ -19,7 +19,7 @@ export function PeoplePicker({ value, onChange }) {
 
     const regExp = new RegExp(textFilter, 'i')
     const filteredMembers = members
-        .filter(member => !value.some(person => person._id === member._id))
+        .filter(member => !value?.some(person => person._id === member._id))
         .filter(member => regExp.test(member.username) || regExp.test(member.fullname))
 
 
