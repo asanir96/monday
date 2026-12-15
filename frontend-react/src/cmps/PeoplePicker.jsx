@@ -95,13 +95,13 @@ export function PeoplePicker({ value, onChange }) {
                         animation="expand"
                         trigger={
 
-                            <span className="avatar board-members-more"
+                            <div className="member-selected board-members-more"
                                 onClick={() => setIsMorePopoverOpen(true)}
                             >
                                 <Chip
                                     label={`+${(value.length - MAX_CHIPS)}`}
                                 />
-                            </span>
+                            </div>
                         }>
 
                         {value.slice(MAX_CHIPS, value.length).map(member => {

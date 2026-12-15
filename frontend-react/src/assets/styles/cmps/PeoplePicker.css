@@ -6,29 +6,79 @@
     }
 
     .member-search {
+        border: 1px solid var(--ui-border-color);
+        /* border-color:white; */
+        outline-color: white;
         width: 100%;
         min-width: 0;
+        padding-inline: var(--spacing-small);
+        padding-block: var(--spacing-xs);
         box-sizing: border-box;
         margin: 0;
         display: grid;
-        grid-template-columns: minmax(0,max-content) auto;
-        
+        grid-template-columns: minmax(0, max-content) 1fr;
+
 
         .member-selected {
+            min-width: 0;
             display: flex;
             grid-column: 1;
+            gap: 4px;
+
+            .MuiChip-root {
+                background-color: var(--primary-selected-color);
+                border-radius: var(--border-radius-small);
+                height: 24px
+            }
+
             /* overflow: scroll; */
         }
 
-        input{
+        .board-members-more {
+            .MuiChip-root {
+                justify-content: space-between;
+                background-color: var(--primary-selected-color);
+                border-radius: var(--border-radius-small);
+                height: 24px
+            }
+
+
+
+        }
+
+        .people-picker-popover-more{
+            .MuiChip-root {
+                justify-content: space-between;
+
+            }
+        }
+
+        .board-members-more:hover {
+            cursor: pointer;
+
+            .MuiChip-root {
+                background-color: var(--primary-selected-hover-color);
+
+            }
+        }
+
+        input {
             grid-column: 2;
+            border: none;
+            width: 100%;
+            min-width: 0;
+        }
+
+        input:focus-visible {
+            outline: none;
+            border: none
         }
     }
 
-    .people-picker-popover-more{
+    .people-picker-popover-more {
         display: flex;
         flex-direction: column;
-        gap:0.5em;
+        gap: 0.5em;
     }
 }
 
