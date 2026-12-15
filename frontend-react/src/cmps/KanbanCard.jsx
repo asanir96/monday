@@ -87,8 +87,17 @@ function CardChip({ column, value, board, isColumnNameShown }) {
         }
         case 'members':
             return <span className="card-members"><TaskMembers value={value} members={board.members} /></span>
+        // A People cell keeps the people themselves ({ _id, fullname, imgUrl }), not ids into board.members
+        case 'people':
+            return <span className="card-members"><TaskMembers value={value.map(member => member._id)} members={value} /></span>
         case 'date':
             return <span className="card-chip">{formatDate(value)}{columnName}</span>
+        // { startDate, endDate } ('YYYY-MM-DD' or null) -> "Dec 3 - Dec 9", or the one date that's set
+        case 'timeline': {
+            const dates = [value.startDate, value.endDate].filter(Boolean).map(formatDate)
+            if (!dates.length) return null
+            return <span className="card-chip">{dates.join(' - ')}{columnName}</span>
+        }
         case 'files':
             return <span className="card-chip">{value.map(file => file.name).join(', ')}{columnName}</span>
         default: // text, number
