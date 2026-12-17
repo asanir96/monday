@@ -141,7 +141,7 @@ export async function addBoard(board) {
         store.dispatch(getCmdAddBoard(savedBoard))
         return savedBoard
     } catch (err) {
-        console.log('Cannot add car', err)
+        console.log('Cannot add board', err)
         throw err
     } finally {
         store.dispatch(getCmdSetIsAddingBoard(false))
@@ -618,15 +618,3 @@ function getCmdSetIsAddingBoard(state) {
     }
 }
 
-
-// unitTestActions()
-async function unitTestActions() {
-    await loadBoards()
-    await addCar(boardService.getEmptyCar())
-    await updateCar({
-        _id: 'm1oC7',
-        vendor: 'Car-Good',
-    })
-    await removeCar('m1oC7')
-    // TODO unit test addCarMsg
-}

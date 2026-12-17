@@ -3,7 +3,6 @@ import { Routes, Route, Navigate, Outlet, useLocation } from 'react-router'
 
 import { HomePage } from './pages/HomePage'
 // import { AboutUs, AboutTeam, AboutVision } from './pages/AboutUs'
-// import { CarIndex } from './pages/CarIndex.jsx'
 // import { ReviewIndex } from './pages/ReviewIndex.jsx'
 // import { ChatApp } from './pages/Chat.jsx'
 // import { AdminIndex } from './pages/AdminIndex.jsx'
@@ -12,7 +11,6 @@ import { BoardDetails } from './pages/BoardDetails'
 import { TaskDetails } from './cmps/TaskDetails'
 import { TaskModal } from './cmps/TaskModal'
 import { BoardSidebar } from './cmps/BoardSidebar'
-// import { CarDetails } from './pages/CarDetails'
 // import { UserDetails } from './pages/UserDetails'
 import { MainSidebar } from './cmps/MainSidebar.jsx'
 import { AppHeader } from './cmps/AppHeader'
@@ -54,7 +52,6 @@ export function RootCmp() {
                         <Route path="team" element={<AboutTeam />} />
                         <Route path="vision" element={<AboutVision />} />
                         </Route> */}
-                    {/* <Route path="car/:carId" element={<CarDetails />} /> */}
                     {/* <Route path="user/:id" element={<UserDetails />} /> */}
                     {/* <Route path="review" element={<ReviewIndex />} /> */}
                     {/* <Route path="chat" element={<ChatApp />} /> */}
