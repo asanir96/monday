@@ -3,6 +3,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 // Text that turns into an input on click.
 // Enter / blur saves, Escape cancels. Empty text is not saved (reverts).
 // Options: isMultiline, isEscSaving, isSelectingAll, isEditingOnMount (the Kanban card title uses them)
+// dir="auto": each text takes its direction from its first letter, so a Hebrew name with English in it
+// ("תכנון מבנה טבלת ה-CRUD") keeps its word order, while typing too
 export function InlineEdit({
     value, onSave, className = '', placeholder = '', style,
     isMultiline = false, isEscSaving = false, isSelectingAll = true, isEditingOnMount = false, onEditEnd,
@@ -62,6 +64,7 @@ export function InlineEdit({
                 ref={inputRef}
                 className={`inline-edit editing ${className}`}
                 style={style}
+                dir="auto"
                 value={txt}
                 placeholder={placeholder}
                 rows={isMultiline ? 1 : undefined}
@@ -75,7 +78,7 @@ export function InlineEdit({
     }
 
     return (
-        <span className={`inline-edit ${className}`} style={style} onClick={onStartEdit} title="Click to edit">
+        <span className={`inline-edit ${className}`} style={style} dir="auto" onClick={onStartEdit} title="Click to edit">
             {value || <span className="placeholder">{placeholder}</span>}
         </span>
     )

@@ -167,6 +167,8 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    /* InlineEdit's dir="auto" keeps a Hebrew name's word order; this keeps it on the left like every other name */
+    text-align: left;
 
     &:not(.editing):hover {
         border-color: var(--ui-border-color);
