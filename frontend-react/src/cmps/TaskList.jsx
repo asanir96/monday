@@ -185,6 +185,7 @@ export function TaskList({ group, tasks = group.tasks }) {
                                             className="add-task-input"
                                             value={newTaskTitle}
                                             placeholder="+ Add item"
+                                            dir="auto"
                                             onChange={ev => setNewTaskTitle(ev.target.value)}
                                             onBlur={onAddTask}
                                         />

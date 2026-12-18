@@ -62,6 +62,7 @@ export function TaskUpdates({ task }) {
                     ref={inputRef}
                     value={txt}
                     placeholder="Write an update..."
+                    dir="auto"
                     aria-label="Write an update"
                     rows={4}
                     onChange={ev => setTxt(ev.target.value)}
