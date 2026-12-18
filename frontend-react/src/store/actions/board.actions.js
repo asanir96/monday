@@ -396,10 +396,15 @@ export function moveKanbanTask(taskId, { columnId, labelId, prevPos, nextPos }) 
 // Applies the assistant's actions with the board's own functions, so each is saved and synced like a click
 export async function applyAiActions(aiActions) {
     let doneCount = 0
-    const added = { groupId: null, boards: [], isOpenBoardRemoved: false }
-    for (const aiAction of aiActions) {
-        if (await _applyAiAction(aiAction, added)) doneCount++
-        if (added.isOpenBoardRemoved) break
+    // newBoard: a board from add_board, filled by the add_group / add_task after it and saved once at the end
+    const added = { groupId: null, boards: [], isOpenBoardRemoved: false, newBoard: null, newGroupId: null }
+    try {
+        for (const aiAction of aiActions) {
+            if (await _applyAiAction(aiAction, added)) doneCount++
+            if (added.isOpenBoardRemoved) break
+        }
+    } finally {
+        await _saveNewBoard(added)
     }
     return { doneCount, addedBoards: added.boards, isOpenBoardRemoved: added.isOpenBoardRemoved }
 }
@@ -407,10 +412,12 @@ export async function applyAiActions(aiActions) {
 async function _applyAiAction(aiAction, added) {
     const board = _getOpenBoard()
     if (aiAction.type === 'add_board') {
-        const savedBoard = await addBoard({ ...boardService.getEmptyBoard(), title: aiAction.title })
-        added.boards.push({ _id: savedBoard._id, title: savedBoard.title })
+        await _saveNewBoard(added)    // a board added before it in the same command
+        added.newBoard = { ...boardService.getEmptyBoard(), title: aiAction.title }
         return true
     }
+    // After add_board, groups and tasks go into the new board
+    if (added.newBoard && ['add_group', 'add_task'].includes(aiAction.type)) return _addToNewBoard(aiAction, added)
 
     if (aiAction.type === 'update_board' || aiAction.type === 'delete_board') {
         const { boards } = store.getState().boardModule
@@ -487,6 +494,35 @@ async function _applyAiAction(aiAction, added) {
         default:
             return false
     }
+}
+
+// The new board isn't saved yet: its groups and tasks go straight into it
+function _addToNewBoard(aiAction, added) {
+    const { newBoard } = added
+    if (aiAction.type === 'add_group') {
+        const group = { ...boardService.getEmptyGroup(), title: aiAction.title }
+        // The empty board's default group makes way for the first group asked for
+        const groups = added.newGroupId ? newBoard.groups : newBoard.groups.filter(group => group.tasks.length)
+        added.newBoard = { ...newBoard, groups: [...groups, group] }
+        added.newGroupId = group.id
+        return true
+    }
+    const emptyTask = boardService.getEmptyTask(aiAction.title, newBoard)
+    const task = { ...emptyTask, values: _getAiTaskValues(emptyTask.values, aiAction, newBoard.columns) }
+    const groupId = added.newGroupId || newBoard.groups[0].id
+    added.newBoard = {
+        ...newBoard,
+        groups: newBoard.groups.map(group => group.id === groupId ? { ...group, tasks: [...group.tasks, task] } : group),
+    }
+    return true
+}
+
+async function _saveNewBoard(added) {
+    if (!added.newBoard) return
+    const savedBoard = await addBoard(added.newBoard)
+    added.boards.push({ _id: savedBoard._id, title: savedBoard.title })
+    added.newBoard = null
+    added.newGroupId = null
 }
 
 // Fills the first column of each type - the same columns the backend described to the model
