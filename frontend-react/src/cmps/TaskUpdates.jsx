@@ -91,7 +91,7 @@ export function TaskUpdates({ task }) {
                                 <button className="btn-remove-update" title="Delete update" onClick={() => onRemove(comment.id)}>✕</button>
                             )}
                         </header>
-                        <p className="update-txt">{comment.txt}</p>
+                        <p className="update-txt" dir="auto">{comment.txt}</p>
                     </li>
                 ))}
             </ul>

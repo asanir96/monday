@@ -77,7 +77,7 @@ export function BoardHeader({ board, activeView, onToggleViewSettings }) {
                                     aria-haspopup="dialog"
                                     aria-expanded={isInfoOpen}
                                 >
-                                    <span className="board-title">{board.title}</span>
+                                    <span className="board-title" dir="auto">{board.title}</span>
                                     <Icon name="chevronDown" section="boardHeader" className="title-arrow" />
                                 </button>
                             </h1>

@@ -1,5 +1,5 @@
 
 export function BoardPreview({ board }) {
 
-    return <div >{board.title}</div>
+    return <div dir="auto">{board.title}</div>
 }

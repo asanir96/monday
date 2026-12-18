@@ -28,7 +28,7 @@ export function TaskActivityLog({ task }) {
                             <ClockIcon />{timeAgo(activity.createdAt)}
                         </time>
                         <MemberAvatar member={activity.byMember || { fullname: 'Guest' }} />
-                        <span className="activity-task" title={activity.task.title}>{activity.task.title}</span>
+                        <span className="activity-task" title={activity.task.title} dir="auto">{activity.task.title}</span>
                         <span className={`activity-subject${icon ? '' : ' is-wide'}`} title={title}>
                             {icon}<span>{title}</span>
                         </span>

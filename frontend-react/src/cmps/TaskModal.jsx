@@ -63,12 +63,12 @@ export function TaskModal() {
 
                 <section className="task-values">
                     <InlineEdit className="task-modal-title" value={task.title} placeholder="Item name" onSave={onRenameTask} />
-                    <p className="task-board">in → {board.title}</p>
+                    <p className="task-board">in → <span dir="auto">{board.title}</span></p>
 
                     <dl className="value-rows">
                         <div className="value-row">
                             <dt>Group</dt>
-                            <dd className="group-value" style={{ '--group-color': getGroupColor(group) }}>{group.title}</dd>
+                            <dd className="group-value" style={{ '--group-color': getGroupColor(group) }}><span dir="auto">{group.title}</span></dd>
                         </div>
                         <div className="value-row">
                             <dt>Name</dt>
