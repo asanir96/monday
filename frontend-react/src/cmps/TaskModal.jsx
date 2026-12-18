@@ -83,7 +83,8 @@ export function TaskModal() {
                                         options={board.labels}
                                         members={board.members}
                                         value={task.values[column.id]}
-                                        emptyTitle="Not Started"
+                                        // Only a status has a name for "empty", the same as its Kanban column
+                                        emptyTitle={column.type === 'status' ? 'Not started' : ''}
                                         onChange={value => onUpdateTaskField(column, value)} 
                                         groupStyle={group.style}/>
                                 </dd>
