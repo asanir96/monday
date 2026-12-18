@@ -58,6 +58,7 @@ export function PeoplePicker({ value, onChange }) {
                     <div className="board-members">
                         {value.slice(0, MAX_AVATARS).map(member => (
                             <Tooltip
+                                key={member._id}
                                 className="people-column-tooltip"
                                 arrow={false}
                                 classes={{
@@ -94,6 +95,7 @@ export function PeoplePicker({ value, onChange }) {
             <div className="member-selected">
                 {value && value.slice(0, MAX_CHIPS).map(member => {
                     return <Chip
+                        key={member._id}
                         label={member.fullname}
                         onDelete={() => handleUserDeselect(member)}
                     />
@@ -118,6 +120,7 @@ export function PeoplePicker({ value, onChange }) {
 
                         {value.slice(MAX_CHIPS, value.length).map(member => {
                             return <Chip
+                                key={member._id}
                                 label={member.fullname}
                                 onDelete={() => handleUserDeselect(member)}
                             />
