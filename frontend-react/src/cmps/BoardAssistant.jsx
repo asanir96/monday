@@ -27,7 +27,8 @@ export function BoardAssistant({ boardId }) {
     const isWorking = isRecording || isTranscribing || isBusy
 
     useEffect(() => {
-        if (isOpen) txtInputRef.current?.focus()
+        // preventScroll: focusing the field at the bottom would scroll the whole layout up and cut off the header
+        if (isOpen) txtInputRef.current?.focus({ preventScroll: true })
     }, [isOpen])
 
     useEffect(() => {
@@ -71,7 +72,7 @@ export function BoardAssistant({ boardId }) {
             showError(err.response?.data?.err || 'Could not turn the recording into text')
         } finally {
             setIsTranscribing(false)
-            txtInputRef.current?.focus()
+            txtInputRef.current?.focus({ preventScroll: true })
         }
     }
 
@@ -111,7 +112,7 @@ export function BoardAssistant({ boardId }) {
             addMsg('error', err.response?.data?.err || 'The assistant could not do that')
         } finally {
             setIsBusy(false)
-            txtInputRef.current?.focus()
+            txtInputRef.current?.focus({ preventScroll: true })
         }
     }
 
