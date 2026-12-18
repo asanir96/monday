@@ -94,6 +94,9 @@ export function InviteMembers({ board, name, setName, onInvite, onRemoveUser, on
                 filterOptions={(options) => options}
 
                 getOptionLabel={(option) => option.fullname}
+                // By _id, not by name: two people with the same name would share a key and leave stale rows
+                getOptionKey={(option) => option._id}
+                isOptionEqualToValue={(option, value) => option._id === value._id}
                 renderOption={(props, option) => {
                     const isInBoard = board.members?.some(member => member._id === option._id)
                     return <li {...props}>
