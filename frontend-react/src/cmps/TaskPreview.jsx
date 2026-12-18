@@ -87,7 +87,7 @@ export function TaskPreview({ task, idx, groupId,groupStyle }) {
                     {columns.map(column => {
                         const { type, id: columnId } = column
                         const taskValues = task.values
-                        return getDynamicClassName(type) && <td className={`cell cell-${type}`}>
+                        return getDynamicClassName(type) && <td key={columnId} className={`cell cell-${type}`}>
                             <DynamicColumn
                                 cmpType={type}
                                 options={board.labels}

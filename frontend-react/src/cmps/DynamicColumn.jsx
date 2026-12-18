@@ -6,10 +6,12 @@ import { TaskText } from './TaskText'
 import { TaskFile } from './TaskFile'
 import { NumberPicker } from './NumberPicker'
 import { OwnerPicker } from './OwnerPicker'
-import {TimelinePicker} from './TimelinePicker'
+import { TimelinePicker } from './TimelinePicker'
 import { PeoplePicker } from './PeoplePicker'
-// A task's value for one column, with the column type's picker - a table cell (TaskPreview) or a row of TaskModal
-export function DynamicColumn(props) {
+
+// A task's value for one column, with the column type's picker - a table cell (TaskPreview) or a row of TaskModal.
+// cmpType picks the picker; every other prop (value, onChange, options...) goes on to it
+export function DynamicColumn({ cmpType, ...props }) {
     const cmpMap = {
         'status': <StatusPicker {...props} />,
         'priority': <PriorityPicker {...props} />,
@@ -19,9 +21,8 @@ export function DynamicColumn(props) {
         'files': <TaskFile {...props} />,
         'number': <NumberPicker {...props} />,
         'members': <OwnerPicker {...props} />,
-        'timeline':<TimelinePicker {...props}/>,
-        'people':<PeoplePicker {...props}/>
-
+        'timeline': <TimelinePicker {...props} />,
+        'people': <PeoplePicker {...props} />,
     }
-    return cmpMap[props.cmpType]
+    return cmpMap[cmpType]
 }
