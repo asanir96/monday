@@ -31,4 +31,7 @@ loadBoardOptions().then(() => root.render(
 // If you want your app to work offline and load faster, you can change
 // unregister() to register() below. Note this comes with some pitfalls.
 // Learn more about service workers: https://cra.link/PWA
-serviceWorkerRegistration.register()
+// The app has no service-worker.js (a Create React App leftover), and under Vite the starter's
+// process.env.PUBLIC_URL is undefined - register() only logged an error for "/undefined/service-worker.js"
+// serviceWorkerRegistration.register()
+serviceWorkerRegistration.unregister()
