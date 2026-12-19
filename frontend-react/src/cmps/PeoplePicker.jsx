@@ -11,7 +11,6 @@ export function PeoplePicker({ value, onChange }) {
     const onlineUserIds = useSelector(storeState => storeState.userModule.onlineUserIds)
     const board = useSelector(storeState => storeState.boardModule.board)
     const members = board.members || []
-
     const [isOpen, setIsOpen] = useState(false)
     const [isMorePopoverOpen, setIsMorePopoverOpen] = useState(false)
 

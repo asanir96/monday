@@ -20,7 +20,6 @@ import { UserMsg } from './cmps/UserMsg.jsx'
 import { UploadingDialog } from './cmps/UploadingDialog.jsx'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 import { listenToBoardSocketEvents } from './store/actions/board.actions'
-import { listenToUserSocketEvents } from './store/actions/user.actions.js'
 
 export function RootCmp() {
     return (
@@ -79,10 +78,9 @@ function AppLayout() {
     const location = useLocation()
 
     // Other users' changes to our boards come in while the app is open (socket events -> the store)
-    useEffect(() => {
-        listenToBoardSocketEvents()
-        listenToUserSocketEvents()
-    }, [])
+    useEffect(() => { return listenToBoardSocketEvents() }, [])
+
+
 
     // Shrinking to a small screen closes it
     useEffect(() => {
