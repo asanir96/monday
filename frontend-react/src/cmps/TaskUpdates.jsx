@@ -62,6 +62,7 @@ export function TaskUpdates({ task }) {
                     ref={inputRef}
                     value={txt}
                     placeholder="Write an update..."
+                    dir="auto"
                     aria-label="Write an update"
                     rows={4}
                     onChange={ev => setTxt(ev.target.value)}
@@ -91,7 +92,7 @@ export function TaskUpdates({ task }) {
                                 <button className="btn-remove-update" title="Delete update" onClick={() => onRemove(comment.id)}>✕</button>
                             )}
                         </header>
-                        <p className="update-txt">{comment.txt}</p>
+                        <p className="update-txt" dir="auto">{comment.txt}</p>
                     </li>
                 ))}
             </ul>

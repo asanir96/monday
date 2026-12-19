@@ -10,7 +10,7 @@ export function BoardList({ boards }) {
     console.log('isAddingBoard',isAddingBoard)
 
     return <ul className="board-list">
-        {boards && boards.map(board => <BoardListItem board={board} />)}
+        {boards && boards.map(board => <BoardListItem key={board._id} board={board} />)}
         {(isAddingBoard || isSidebarBoardsLoading) &&
             <li className='add-board-loader'>
                 <Skeleton variant="circular" width={14} height={14} />

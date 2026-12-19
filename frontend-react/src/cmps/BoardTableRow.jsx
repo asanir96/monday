@@ -61,6 +61,7 @@ export function BoardTableRow({ board, onRename, onDelete, onToggleStar }) {
                     {isEditing
                         ? <input
                             className="board-title-input"
+                            dir="auto"
                             value={titleDraft}
                             autoFocus
                             onFocus={ev => ev.target.select()}
@@ -68,7 +69,7 @@ export function BoardTableRow({ board, onRename, onDelete, onToggleStar }) {
                             onBlur={onSaveTitle}
                             onKeyDown={onTitleKeyDown}
                         />
-                        : <Link to={`/board/${board._id}`} className="board-link">{board.title}</Link>
+                        : <Link to={`/board/${board._id}`} className="board-link" dir="auto">{board.title}</Link>
                     }
                 </div>
             </td>

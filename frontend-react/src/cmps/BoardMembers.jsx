@@ -141,7 +141,8 @@ export function BoardMembers({ board }) {
                 </button>
 
                 <Dialog
-                    fullWidth={605}
+                    // A boolean - 605 only meant true
+                    fullWidth
                     // maxWidth={605}
                     onClose={closePopover}
                     open={openPopover === 'invite'}

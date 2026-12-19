@@ -28,8 +28,10 @@ export function BoardListItem({ board }) {
     }
 
     async function onDelete(boardId) {
+        setIsPopoverOpen(false)
+        // The same question as the board header's and the boards page's Delete
+        if (!confirm(`Delete board "${board.title}"?`)) return
         try {
-            setIsPopoverOpen(false)
             await onRemoveBoard(boardId)
             showSuccessMsg('Board was deleted')
         } catch (err) {

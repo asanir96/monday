@@ -204,6 +204,8 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        /* dir="auto" would push a Hebrew name to the right of the column */
+        text-align: left;
         color: var(--primary-text-color);
         font-weight: var(--font-weight-bold);
 

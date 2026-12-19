@@ -22,6 +22,7 @@ export function BoardPreviewEdit({ board, onStartEdit, onStopEdit }) {
         ref={inputRef}
         name='title'
         type="text"
+        dir="auto"
         value={boardToEdit.title}
         onKeyDown={ev => onStopEdit(boardToEdit, ev)}
         onChange={handleChange}
