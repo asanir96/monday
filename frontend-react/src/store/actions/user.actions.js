@@ -21,24 +21,14 @@ export function listenToUserSocketEvents() {
         store.dispatch({ type: SET_ONLINE_USER_IDS, onlineUserIds })
     }
 
-    // While the connection was down, changes were missed - load again what's on the screen
-    function onReconnect() {
-        const openBoard = store.getState().boardModule.board
-        if (openBoard) loadBoard(openBoard._id).catch(() => { })
-        loadBoards().catch(() => { })
-    }
-
     socketService.on(SOCKET_EVENT_USER_ONLINE, onAddOnlineUser)
     socketService.on(SOCKET_EVENT_USER_OFFLINE, onRemoveOnlineUser)
     socketService.on(SOCKET_EVENT_ONLINE_USERS, onSetOnlineUsers)
-    const stopOnReconnect = socketService.onReconnect(onReconnect)
 
     return () => {
         socketService.off(SOCKET_EVENT_USER_ONLINE, onAddOnlineUser)
-        socketService.on(SOCKET_EVENT_USER_OFFLINE, onRemoveOnlineUser)
-        socketService.on(SOCKET_EVENT_ONLINE_USERS, onSetOnlineUsers)
-
-        stopOnReconnect()
+        socketService.off(SOCKET_EVENT_USER_OFFLINE, onRemoveOnlineUser)
+        socketService.off(SOCKET_EVENT_ONLINE_USERS, onSetOnlineUsers)
     }
 }
 export async function loadUsers(filterBy = { name: '' }) {
