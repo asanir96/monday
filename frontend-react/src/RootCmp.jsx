@@ -20,7 +20,7 @@ import { UserMsg } from './cmps/UserMsg.jsx'
 import { UploadingDialog } from './cmps/UploadingDialog.jsx'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 import { listenToBoardSocketEvents } from './store/actions/board.actions'
-
+import { listenToUserSocketEvents } from './store/actions/user.actions.js'
 
 export function RootCmp() {
     return (
@@ -31,9 +31,9 @@ export function RootCmp() {
             <Routes>
                 {/* The home page (landing page) - full screen, outside the app's header and sidebars */}
                 <Route path="/" element={<HomePage />} />
-                <Route path="auth/login" element={<LoginSignup />}/>
-                <Route path="auth/signup" element={<LoginSignup />}/>
-                    {/* <Route path="login" element={<Login />} />
+                <Route path="auth/login" element={<LoginSignup />} />
+                <Route path="auth/signup" element={<LoginSignup />} />
+                {/* <Route path="login" element={<Login />} />
                     <Route path="signup" element={<Signup />} /> */}
                 {/* </Route> */}
                 {/* The app pages: they share the header + sidebars (AppLayout), and render in its <Outlet />.
@@ -79,7 +79,10 @@ function AppLayout() {
     const location = useLocation()
 
     // Other users' changes to our boards come in while the app is open (socket events -> the store)
-    useEffect(() => listenToBoardSocketEvents(), [])
+    useEffect(() => {
+        listenToBoardSocketEvents()
+        listenToUserSocketEvents()
+    }, [])
 
     // Shrinking to a small screen closes it
     useEffect(() => {

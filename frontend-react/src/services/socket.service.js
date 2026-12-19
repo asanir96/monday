@@ -18,6 +18,11 @@ export const SOCKET_EVENT_BOARD_REMOVED = 'board-removed' // its id - deleted, o
 export const SOCKET_EVENT_TASK_COMMENT_ADDED = 'task-comment-added' // { boardId, taskId, comment, rev }
 export const SOCKET_EVENT_TASK_COMMENT_REMOVED = 'task-comment-removed' // { boardId, taskId, commentId, rev }
 
+
+export const SOCKET_EVENT_ONLINE_USERS= 'online-users'
+export const SOCKET_EVENT_USER_ONLINE= 'user-online'
+export const SOCKET_EVENT_USER_OFFLINE= 'user-offline'
+
 const SOCKET_EMIT_BOARD_WATCH = 'board-watch'
 const SOCKET_EMIT_BOARD_UNWATCH = 'board-unwatch'
 

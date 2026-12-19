@@ -116,12 +116,13 @@
     }
 
     /* Below the cell, not over its avatars (GroupList.css styles every .popover in a group and loads after this) */
-    .popover-wrapper > .people-picker-popover.popover {
+    .popover-wrapper>.people-picker-popover.popover {
         top: 36px;
     }
 
     .popover-wrapper {
-        display: block; /* inline-block adds a pixel or two under it, which made the rows taller */
+        display: block;
+        /* inline-block adds a pixel or two under it, which made the rows taller */
         width: 100%;
 
         .board-members {
@@ -191,9 +192,20 @@
         border: none;
 
         .tooltip-avatar {
+            border-radius: 50%;
             grid-column: 1;
             width: 70px;
             height: 70px
+        }
+
+        .online-status{
+            font-size: 12px;
+           color: var(--secondary-text-color);
+            /* background-color: green;
+            width:12px;
+            height:12px;
+
+            border-radius:50%; */
         }
 
         .tooltip-info {
@@ -221,8 +233,7 @@
     }
 
 
-    .tooltip-admin {
-        background-color: var(--primary-selected-color);
+    .tooltip-role {
         border-radius: 5px;
         font-size: 12px;
         padding-inline: 0.5em;
@@ -231,9 +242,19 @@
         text-align: center;
     }
 
+    .tooltip-role.admin {
+        background-color: var(--primary-selected-color);
+
+    }
+
+    .tooltip-role.member {
+        background-color: var( --ui-background-color);
+
+    }
+
     .MuiTooltip-tooltip {
         background-color: white !important;
-        padding-inline: 30px !important;
+        padding-inline: 15px !important;
         padding-block: 15px !important;
         margin: 1em;
         margin-top: 0 !important;

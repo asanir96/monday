@@ -8,17 +8,30 @@ export const SET_WATCHED_USER = 'SET_WATCHED_USER'
 export const REMOVE_USER = 'REMOVE_USER'
 export const SET_USERS = 'SET_USERS'
 export const SET_SCORE = 'SET_SCORE'
+export const ADD_ONLINE_USER_ID = 'ADD_ONLINE_USER_ID'
+export const REMOVE_ONLINE_USER_ID = 'REMOVE_ONLINE_USER_ID'
+export const SET_ONLINE_USER_IDS = 'SET_ONLINE_USER_IDS'
 
 const initialState = {
     count: 10,
     user: userService.getLoggedinUser(),
     users: [],
-    watchedUser : null
+    watchedUser: null,
+    onlineUserIds: []
 }
 
 export function userReducer(state = initialState, action) {
     var newState = state
     switch (action.type) {
+        case SET_ONLINE_USER_IDS:
+            newState = { ...state, onlineUserIds: action.onlineUserIds }
+            break
+        case ADD_ONLINE_USER_ID:
+            newState = { ...state, onlineUserIds: [...state.onlineUserIds, action.userId] }
+            break
+        case REMOVE_ONLINE_USER_ID:
+            newState = { ...state, onlineUserIds: state.onlineUserIds.filter(id => id !== action.userId) }
+            break
         case INCREMENT:
             newState = { ...state, count: state.count + 1 }
             break

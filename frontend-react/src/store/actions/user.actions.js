@@ -6,7 +6,41 @@ import { showErrorMsg } from '../../services/event-bus.service'
 import { LOADING_DONE, LOADING_START } from '../reducers/system.reducer'
 import { REMOVE_USER, SET_USER, SET_USERS, SET_WATCHED_USER } from '../reducers/user.reducer'
 import { SET_BOARDS, SET_BOARDS_FILTER_BY, SET_INDEX_BOARDS } from '../reducers/board.reducer'
+import { SOCKET_EVENT_ONLINE_USERS, SOCKET_EVENT_USER_ONLINE, SOCKET_EVENT_USER_OFFLINE } from '../../services/socket.service'
+import { ADD_ONLINE_USER_ID, SET_ONLINE_USER_IDS, REMOVE_ONLINE_USER_ID } from '../reducers/user.reducer'
+import { loadBoard, loadBoards } from './board.actions'
 
+export function listenToUserSocketEvents() {
+    function onAddOnlineUser(userId) {
+        store.dispatch({ type: ADD_ONLINE_USER_ID, userId })
+    }
+    function onRemoveOnlineUser(userId) {
+        store.dispatch({ type: REMOVE_ONLINE_USER_ID, userId })
+    }
+    function onSetOnlineUsers(onlineUserIds) {
+        store.dispatch({ type: SET_ONLINE_USER_IDS, onlineUserIds })
+    }
+
+    // While the connection was down, changes were missed - load again what's on the screen
+    function onReconnect() {
+        const openBoard = store.getState().boardModule.board
+        if (openBoard) loadBoard(openBoard._id).catch(() => { })
+        loadBoards().catch(() => { })
+    }
+
+    socketService.on(SOCKET_EVENT_USER_ONLINE, onAddOnlineUser)
+    socketService.on(SOCKET_EVENT_USER_OFFLINE, onRemoveOnlineUser)
+    socketService.on(SOCKET_EVENT_ONLINE_USERS, onSetOnlineUsers)
+    const stopOnReconnect = socketService.onReconnect(onReconnect)
+
+    return () => {
+        socketService.off(SOCKET_EVENT_USER_ONLINE, onAddOnlineUser)
+        socketService.on(SOCKET_EVENT_USER_OFFLINE, onRemoveOnlineUser)
+        socketService.on(SOCKET_EVENT_ONLINE_USERS, onSetOnlineUsers)
+
+        stopOnReconnect()
+    }
+}
 export async function loadUsers(filterBy = { name: '' }) {
     try {
         store.dispatch({ type: LOADING_START })

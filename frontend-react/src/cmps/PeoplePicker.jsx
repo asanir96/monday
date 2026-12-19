@@ -5,8 +5,10 @@ import { Popover } from "./Popover"
 import Chip from '@mui/material/Chip';
 import { MemberAvatar } from "./MemberAvatar";
 import { Tooltip } from "@mui/material";
+import Badge from '@mui/material/Badge';
 
 export function PeoplePicker({ value, onChange }) {
+    const onlineUserIds = useSelector(storeState => storeState.userModule.onlineUserIds)
     const board = useSelector(storeState => storeState.boardModule.board)
     const members = board.members || []
 
@@ -56,8 +58,10 @@ export function PeoplePicker({ value, onChange }) {
                 {value && value.length ?
 
                     <div className="board-members">
-                        {value.slice(0, MAX_AVATARS).map(member => (
-                            <Tooltip
+                        {value.slice(0, MAX_AVATARS).map(member => {
+                            const isOnline = !!onlineUserIds.find(userId => userId === member._id)
+
+                            return <Tooltip
                                 className="people-column-tooltip"
                                 arrow={false}
                                 classes={{
@@ -65,13 +69,40 @@ export function PeoplePicker({ value, onChange }) {
                                 }}
                                 title={
                                     <div className="people-column-tooltip-preview">
-                                        <MemberAvatar key={member._id} member={member} className="tooltip-avatar" initialsClassName="" />
+                                        <Badge
+                                            variant="dot"
+                                            overlap="circular"
+                                            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                                            sx={{
+                                                '& .MuiBadge-badge': {
+                                                    backgroundColor: isOnline ? '#00c875' : '#c4c4c4',
+                                                    width: 20,
+                                                    height: 20,
+                                                    minWidth: 10,
+                                                    borderRadius: '50%',
+                                                    border: '2px solid #fff', // ring so it stands out on the avatar
+                                                },
+                                            }}
+                                        >
+                                            <MemberAvatar key={member._id} member={member} className="tooltip-avatar" initialsClassName="" />
+
+                                        </Badge>
                                         <div className="tooltip-info">
+
                                             <div className="tooltip-fullname">{member.fullname}</div>
+
+
+                                            <div className="online-status">{isOnline ? 'Online' : 'Offline'}</div>
+
+
+
                                             {(board.owners?.find(owner => owner._id === member._id)
                                                 || board.createdBy?._id === member._id)
-                                                &&
-                                                <div className="tooltip-admin">Admin</div>
+                                                ?
+                                                <div className="tooltip-role admin">Owner</div>
+                                                :
+                                                <div className="tooltip-role member">Member</div>
+
                                             }
                                         </div>
 
@@ -81,7 +112,7 @@ export function PeoplePicker({ value, onChange }) {
                                     <MemberAvatar key={member._id} member={member} className="avatar" initialsClassName="avatar-placeholder" />
                                 </span>
                             </Tooltip>
-                        ))}
+                        })}
                         {value.length > MAX_AVATARS && <span className="avatar board-members-more">+{value.length - MAX_AVATARS}</span>}
                     </div> :
 
@@ -130,7 +161,7 @@ export function PeoplePicker({ value, onChange }) {
             </div>
 
             <input
-            placeholder="Enter member name"
+                placeholder="Enter member name"
                 value={textFilter}
                 onChange={ev => setTextFilter(ev.target.value)}
                 type="search"
