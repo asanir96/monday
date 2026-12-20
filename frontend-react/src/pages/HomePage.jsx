@@ -29,15 +29,18 @@ const FEATURES = [
 export function HomePage() {
     useEffect(() => {
         clearBoards()
-    },[])
-    
+    }, [])
+
     return (
         <section className="home-page">
             <header className="home-header">
                 <Link to="/" className="home-logo">
                     <Logo className="home-logo-icon" />
-                    <span>monday</span>
-                    <span className="home-logo-sub">work management</span>
+                    <div className='logo-titles'>
+                        <span>doneday</span>
+                        <span className="home-logo-sub">work management</span>
+                    </div>
+
                 </Link>
 
                 <nav className="home-nav">

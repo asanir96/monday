@@ -147,14 +147,14 @@
         border-bottom: 1px solid var(--ui-background-color);
 
         /* The 3 window dots */
-        > span {
+        >span {
             width: 10px;
             height: 10px;
             border-radius: 50%;
             background-color: var(--ui-border-color);
         }
 
-        > strong {
+        >strong {
             margin-inline-start: var(--spacing-small);
             font-weight: var(--font-weight-bold);
         }
@@ -181,7 +181,7 @@
         border-inline-start: 6px solid var(--group-color);
         font-size: var(--font-size-subtext);
 
-        > span {
+        >span {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -193,7 +193,7 @@
             }
         }
 
-        > .home-preview-title {
+        >.home-preview-title {
             justify-content: start;
             padding-inline: var(--spacing-small);
             overflow: hidden;
@@ -301,6 +301,8 @@
             padding: var(--spacing-small) var(--spacing-medium);
         }
 
+
+
         .home-logo-sub,
         .home-login {
             display: none;
@@ -317,12 +319,12 @@
         .home-preview-row {
             grid-template-columns: minmax(0, 1fr) 7.5rem;
 
-            > span:nth-child(2),
-            > span:nth-child(4) {
+            >span:nth-child(2),
+            >span:nth-child(4) {
                 display: none;
             }
 
-            > span:nth-child(3) {
+            >span:nth-child(3) {
                 border-inline-end: none;
             }
         }
@@ -332,4 +334,12 @@
             padding: 3rem var(--spacing-medium);
         }
     }
+}
+
+
+.home-logo span {
+    margin-inline-end: 0.25em;
+    line-height: 1;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
 }
