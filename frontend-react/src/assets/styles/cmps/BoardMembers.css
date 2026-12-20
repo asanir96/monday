@@ -303,6 +303,7 @@ ul.invite-dropdown-list {
     .member-avatar {
         width: auto;
         height: 32px;
+        border-radius: 50%;
     }
 
     .option-fullname {
